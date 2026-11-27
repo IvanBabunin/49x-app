@@ -1,0 +1,5 @@
+# Secret scan (scripts/ci.sh "Secret scan"). The default rules. Allow fake values
+# tests use on purpose with [[allowlists]] regexes — values, not whole files, so
+# a real secret pasted into a test is still caught.
+[extend]
+useDefault = true

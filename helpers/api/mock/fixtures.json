@@ -1,0 +1,191 @@
+{
+  "anchorDay": "2026-12-02",
+  "driver": {
+    "id": "drv-014",
+    "name": "Test Driver",
+    "email": "driver@dispatch.test",
+    "phone": "+31612345678",
+    "dispatchPhone": "+31201234567"
+  },
+  "password": "driver123",
+  "assignments": [
+    {
+      "id": "asg-1039",
+      "type": "transfer",
+      "client": "Meridian Travel",
+      "bus": { "plate": "TCX-302", "seats": 57 },
+      "start": { "time": "2026-12-01T19:00:00+01:00", "place": "Hotel Okura, Main Entrance" },
+      "end": { "time": "2026-12-01T20:15:00+01:00", "place": "Royal Concertgebouw" },
+      "passengers": 38,
+      "itinerary": [
+        { "time": "2026-12-01T19:00:00+01:00", "stop": "Hotel Okura" },
+        { "time": "2026-12-01T19:25:00+01:00", "stop": "Museumplein" },
+        { "time": "2026-12-01T20:15:00+01:00", "stop": "Royal Concertgebouw" }
+      ],
+      "status": "cancelled",
+      "statusHistory": [],
+      "revision": 2,
+      "pendingChange": {
+        "revision": 2,
+        "changedAt": "2026-12-01T16:40:00+01:00",
+        "kind": "cancelled",
+        "changes": [{ "field": "status", "from": "not_started", "to": "cancelled" }]
+      },
+      "updatedAt": "2026-12-01T16:40:00+01:00"
+    },
+    {
+      "id": "asg-1042",
+      "type": "shuttle",
+      "client": "Northfield Manufacturing",
+      "bus": { "plate": "ABC-123", "seats": 49 },
+      "start": { "time": "2026-12-02T05:20:00+01:00", "place": "Central Bus Station, Bay 4" },
+      "end": { "time": "2026-12-02T06:10:00+01:00", "place": "Northfield Plant, Gate 2" },
+      "passengers": 42,
+      "itinerary": [
+        { "time": "2026-12-02T05:20:00+01:00", "stop": "Central Bus Station" },
+        { "time": "2026-12-02T05:35:00+01:00", "stop": "Market Square" },
+        { "time": "2026-12-02T06:10:00+01:00", "stop": "Northfield Plant" }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "revision": 1,
+      "pendingChange": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1043",
+      "type": "transfer",
+      "client": "Alpine Tours · Group 12B",
+      "bus": { "plate": "TOR-874", "seats": 53 },
+      "start": { "time": "2026-12-02T07:45:00+01:00", "place": "Hotel Krasnapolsky, Dam Square" },
+      "end": { "time": "2026-12-02T11:30:00+01:00", "place": "Keukenhof, Coach Park P3" },
+      "passengers": 48,
+      "itinerary": [
+        { "time": "2026-12-02T07:45:00+01:00", "stop": "Hotel Krasnapolsky" },
+        { "time": "2026-12-02T08:30:00+01:00", "stop": "Schiphol Plaza, Bus Bay B12" },
+        { "time": "2026-12-02T09:40:00+01:00", "stop": "Zaanse Schans" },
+        { "time": "2026-12-02T11:30:00+01:00", "stop": "Keukenhof" }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "revision": 1,
+      "pendingChange": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1044",
+      "type": "shuttle",
+      "client": "Northfield Manufacturing",
+      "bus": { "plate": "ABC-123", "seats": 49 },
+      "start": { "time": "2026-12-02T15:40:00+01:00", "place": "Northfield Plant, Gate 2" },
+      "end": { "time": "2026-12-02T16:30:00+01:00", "place": "Central Bus Station, Bay 4" },
+      "passengers": 40,
+      "itinerary": [
+        { "time": "2026-12-02T15:40:00+01:00", "stop": "Northfield Plant" },
+        { "time": "2026-12-02T16:10:00+01:00", "stop": "Market Square" },
+        { "time": "2026-12-02T16:30:00+01:00", "stop": "Central Bus Station" }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "revision": 1,
+      "pendingChange": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1045",
+      "type": "shuttle",
+      "client": "Harbor Logistics · Night shift",
+      "bus": { "plate": "NGT-410", "seats": 35 },
+      "start": { "time": "2026-12-02T23:40:00+01:00", "place": "Central Bus Station, Bay 1" },
+      "end": { "time": "2026-12-03T00:55:00+01:00", "place": "Harbor Terminal, Gate 5" },
+      "passengers": 27,
+      "itinerary": [
+        { "time": "2026-12-02T23:40:00+01:00", "stop": "Central Bus Station" },
+        { "time": "2026-12-03T00:10:00+01:00", "stop": "Westpoort Station" },
+        { "time": "2026-12-03T00:55:00+01:00", "stop": "Harbor Terminal" }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "revision": 1,
+      "pendingChange": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1046",
+      "type": "shuttle",
+      "client": "Northfield Manufacturing",
+      "bus": { "plate": "ABC-123", "seats": 49 },
+      "start": { "time": "2026-12-03T05:20:00+01:00", "place": "Central Bus Station, Bay 4" },
+      "end": { "time": "2026-12-03T06:10:00+01:00", "place": "Northfield Plant, Gate 2" },
+      "passengers": 44,
+      "itinerary": [
+        { "time": "2026-12-03T05:20:00+01:00", "stop": "Central Bus Station" },
+        { "time": "2026-12-03T05:35:00+01:00", "stop": "Market Square" },
+        { "time": "2026-12-03T06:10:00+01:00", "stop": "Northfield Plant" }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "revision": 1,
+      "pendingChange": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1047",
+      "type": "transfer",
+      "client": "Meridian Travel · City tour",
+      "bus": { "plate": "TCX-302", "seats": 57 },
+      "start": { "time": "2026-12-03T09:00:00+01:00", "place": "Cruise Terminal Amsterdam" },
+      "end": { "time": "2026-12-03T17:30:00+01:00", "place": "Cruise Terminal Amsterdam" },
+      "passengers": 52,
+      "itinerary": [
+        { "time": "2026-12-03T09:00:00+01:00", "stop": "Cruise Terminal" },
+        { "time": "2026-12-03T10:15:00+01:00", "stop": "Volendam Harbour" },
+        { "time": "2026-12-03T13:00:00+01:00", "stop": "Edam Cheese Market" },
+        { "time": "2026-12-03T15:30:00+01:00", "stop": "Rijksmuseum" },
+        { "time": "2026-12-03T17:30:00+01:00", "stop": "Cruise Terminal" }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "revision": 1,
+      "pendingChange": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1048",
+      "type": "shuttle",
+      "client": "Eastgate Hospital · Staff",
+      "bus": { "plate": "EGH-118", "seats": 33 },
+      "start": { "time": "2026-12-04T06:00:00+01:00", "place": "Amstel Station, Bay 7" },
+      "end": { "time": "2026-12-04T06:45:00+01:00", "place": "Eastgate Hospital, Staff Entrance" },
+      "passengers": 29,
+      "itinerary": [
+        { "time": "2026-12-04T06:00:00+01:00", "stop": "Amstel Station" },
+        { "time": "2026-12-04T06:20:00+01:00", "stop": "Watergraafsmeer" },
+        { "time": "2026-12-04T06:45:00+01:00", "stop": "Eastgate Hospital" }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "revision": 1,
+      "pendingChange": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    },
+    {
+      "id": "asg-1049",
+      "type": "transfer",
+      "client": "Alpine Tours · Group 12B",
+      "bus": { "plate": "TOR-874", "seats": 53 },
+      "start": { "time": "2026-12-05T08:00:00+01:00", "place": "Hotel Krasnapolsky, Dam Square" },
+      "end": { "time": "2026-12-05T09:15:00+01:00", "place": "Schiphol Departures, Door 2" },
+      "passengers": 48,
+      "itinerary": [
+        { "time": "2026-12-05T08:00:00+01:00", "stop": "Hotel Krasnapolsky" },
+        { "time": "2026-12-05T09:15:00+01:00", "stop": "Schiphol Departures" }
+      ],
+      "status": "not_started",
+      "statusHistory": [],
+      "revision": 1,
+      "pendingChange": null,
+      "updatedAt": "2026-12-01T18:00:00+01:00"
+    }
+  ]
+}

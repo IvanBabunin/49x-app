@@ -1,0 +1,34 @@
+import { createSyncStoragePersister } from '@tanstack/query-sync-storage-persister';
+import type { PersistQueryClientOptions } from '@tanstack/react-query-persist-client';
+import Constants from 'expo-constants';
+
+import { storage } from '@/helpers/storage';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/**
+ * Query keys (first segment, e.g. `queryKeys.feed.all()[0]`) whose data survives a cold start:
+ * the screen shows the last rows at once and refetches behind them. Add only public,
+ * non-personal data — MMKV is not encrypted. Empty: nothing is persisted.
+ */
+export const PERSISTED_QUERY_ROOTS: readonly string[] = [];
+
+export const persistOptions: Omit<PersistQueryClientOptions, 'queryClient'> = {
+  persister: createSyncStoragePersister({
+    key: 'query-cache',
+    storage: {
+      getItem: (key) => storage.getString(key) ?? null,
+      setItem: (key, value) => storage.set(key, value),
+      removeItem: (key) => {
+        storage.remove(key);
+      },
+    },
+  }),
+  maxAge: DAY_MS,
+  // A new app version may read the API differently: drop what the old one stored.
+  buster: Constants.expoConfig?.version ?? '',
+  dehydrateOptions: {
+    shouldDehydrateQuery: (query) =>
+      PERSISTED_QUERY_ROOTS.includes(String(query.queryKey[0])) && query.state.status === 'success',
+  },
+};

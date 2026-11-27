@@ -1,215 +1,177 @@
-# starter — збирання проєкту з референсів
+# Project rules
 
-Порожнє монорепо. Проєкт збирається з моїх референсів — готових зразків, які я вже
-використовую. Референси потрібні, щоб не придумувати все заново: структура, патерни й готові
-файли беруться звідти.
+@AGENTS.md
 
-## Склад проєкту
+`AGENTS.md` above is Expo's general guidance. Where the two disagree, **this file wins**.
 
-> Заповнюється під час збирання. Поки порожньо — проєкт ще не зібраний.
+Use the `expo` plugin skills (enabled in `.claude/settings.json`) for Expo, EAS and native UI work before writing code from memory.
 
-- **Застосунки:** —
-- **Рівень бекенду:** —
-- **Модулі бекенду:** —
-- **Розділи фронту:** —
+**Navigation: B — stack (levels): one Stack for every level; group `(main)`**
 
-## Референси
+**Language: code, comments, docs and commit messages are English. UI strings go through i18n (`en` default).**
 
-| Референс | Репозиторій | Куди в проєкті |
-|---|---|---|
-| бекенд — NestJS, Prisma, Redis, BullMQ, Socket.IO | `IvanBabunin/api-reference` | `apps/api` |
-| веб — Vite, React, MUI, SWR | `IvanBabunin/web-reference` | `apps/web` |
-| мобільний — Expo | `IvanBabunin/expo-template` | `apps/mobile` |
+## Stack
 
-У кожного референсу свій CLAUDE.md з правилами. Усередині `apps/<name>` діють правила
-того референсу, з якого застосунок зібраний. Цей файл описує лише те, що їх об'єднує.
+Expo SDK 57 · Expo Router · TypeScript strict · TanStack Query (server state) · Zustand (client state) · react-hook-form + zod · i18next (`en` default, `uk`) · MMKV + expo-secure-store · Reanimated + Worklets · `@react-native-vector-icons/*` · EAS Build / Update. Development builds only (no Expo Go).
 
-## Головне правило
+Install native packages with `npx expo install <pkg>`, never plain `npm i`.
 
-**Бери з референсу, а не пиши заново.**
+## Structure
 
-- Файл, який є в референсі (фільтр помилок, конфіг, лейаути, таблиці, форми, axios),
-  копіюється і за потреби адаптується.
-- Новий модуль, розділ чи екран пишеться за зразком `example` з референсу
-  (модуль на бекенді, розділ на вебі), з тими самими назвами файлів і шарами.
-- Якщо в референсі немає потрібного патерну, спершу запропонуй, як він має виглядати,
-  і лише потім пиши.
+One rule everywhere: **folder by type first, then by domain/section inside it.**
 
-## Крок 1. Склад проєкту
-
-За брифом визнач склад і покажи його мені **до** збирання.
-
-**Чи потрібен бекенд?**
-Так, якщо є хоч щось із цього: акаунти, дані мають зберігатися між пристроями,
-кілька користувачів бачать спільні дані, оплати, адмінка, інтеграції з зовнішніми сервісами.
-Ні — якщо це особистий інструмент, дані якого можуть жити на пристрої.
-
-**Який фронт?**
-
-| Ситуація | Фронт |
-|---|---|
-| кабінет, адмінка, дашборд, багато таблиць і форм, переважно з комп'ютера | `web` |
-| використовують переважно з телефона, потрібен застосунок у сторах | `mobile` |
-| переважно з телефона, але потрібна ще й веб-версія | `mobile` з web-таргетом |
-| клієнтський застосунок + адмінка для власника | `mobile` + `web` |
-
-**Одна частина чи кілька?**
-
-- Одна частина (лише бекенд, лише веб, лише мобільний) — цей starter не потрібен.
-  Проєкт — це копія референсу як окремий репозиторій.
-- Кілька частин — збираємо в цьому starter.
-
-**Рівень бекенду** (деталі — розділ «Рівні бекенду» в CLAUDE.md api-reference):
-
-| Потреба | Що лишити |
-|---|---|
-| завжди | config, prisma, common, health |
-| модулі реагують на події одне одного | + events (`EventEmitterModule`) |
-| кеш, rate limit | + redis |
-| пошта, нагадування, фонові задачі | + queue, worker, mail |
-| realtime | + websocket (потребує redis) |
-| файли | + storage |
-
-**Модулі і розділи:** перелічи бізнес-модулі бекенду і розділи/екрани фронту.
-
-Результат — розділ «Склад проєкту» вгорі цього файлу. Показую його і чекаю підтвердження.
-
-## Крок 2. Збирання
-
-1. Скопіювати потрібні референси в `apps/<name>` (без `.git`, `node_modules`, lock-файлів,
-   `.tool-versions`, `.env`, `src/generated`). Версія Node — у кореневому `.tool-versions`.
-2. У `package.json` кожного застосунку:
-   - `name` — `api`, `web` або `mobile`;
-   - прибрати поля `packageManager`, `pnpm` і `engines` (у монорепо вони задаються в корені).
-3. Бекенд урізати до обраного рівня (розділ «Рівні бекенду» в CLAUDE.md api-reference):
-   прибрати непотрібне з `infra/`, імпорти в `app.module.ts`, змінні в `env.schema.ts`,
-   залежності, сервіси в `docker-compose.yml`. Опційні файли модуля `example`
-   (`events`, `listener`, `jobs`, `processor`, `gateway`) лишаються лише там, де вони потрібні.
-   У `docker-compose.yml` поле `name` — назва проєкту.
-4. Фронт: лишити лейаут, спільні компоненти й хуки; компоненти, яких проєкт не використовує, прибрати.
-5. Зразок `example` — у бекенді, фронті й contracts — перейменувати в першу реальну сутність
-   або видалити, коли з'явиться перший реальний модуль.
-6. Підключити фронти до бекенду (нижче).
-7. Якщо є `mobile` — додати в корінь `.npmrc` з `node-linker=hoisted` (Metro так надійніше
-   знаходить залежності в pnpm-монорепо).
-8. Видалити з `.claude/agents/` агентів застосунків, яких у проєкті немає.
-9. `pnpm install` і `pnpm typecheck` з кореня.
-10. Заповнити «Склад проєкту».
-
-Далі — бізнес-модулі й розділи за порядком з кроку 1: спершу contracts і схема БД,
-потім модулі бекенду, потім розділи фронту. Цю роботу ведуть агенти (нижче).
-
-Mobile у монорепо бере типи з `api/contracts`, як і веб. Інструкції `apps/mobile/CLAUDE.md` про
-`npm run api:types` і `helpers/api/schema.d.ts` (Swagger) тут не діють: у api-reference Swagger немає.
-
-## Робота після збирання — через агентів
-
-Збирання (крок 2) робиться напряму. Після нього в кожного застосунку свій агент у `.claude/agents/`,
-і кожен змінює лише свій застосунок:
-
-| Агент | Володіє |
-| --- | --- |
-| `api-agent` | `apps/api`, разом з `src/contracts` і схемою Prisma |
-| `web-agent` | `apps/web` |
-| `mobile-agent` | `apps/mobile` |
-| оркестратор (головна сесія) | корінь: `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `.tool-versions`, лок-файл, встановлення залежностей |
-
-Будь-яка фіча, зміна чи виправлення після збирання — через агентів, навіть якщо зачіпає один
-застосунок. Головна сесія працює як оркестратор і файли застосунків сама не редагує:
-
-1. **Окреслити.** Назвати всі застосунки, яких стосується зміна, до початку роботи. Питати лише
-   тоді, коли два прочитання дають суттєво різну роботу.
-2. **Запускати в порядку залежностей.** Фронти компілюються проти `api/contracts`, тому:
-   - спершу `api-agent`, якщо змінюється контракт, ендпоінт, колонка БД чи realtime-подія;
-   - потім `web-agent` і `mobile-agent` паралельно — спільних файлів у них немає;
-   - кожному фронт-агенту — потрібна частина звіту `api-agent`: назви експортів contracts,
-     метод і шлях ендпоінтів, коди помилок, назви realtime-подій.
-3. **Пропускати непотрібні етапи.** Правка стилю на вебі — один виклик `web-agent`, а не конвеєр.
-4. **Залежності ставить оркестратор.** Агенти пакети не встановлюють (лок-файл спільний, паралельні
-   install його ламають): агент зупиняється і повертає, що поставити. Оркестратор ставить
-   (`pnpm --filter <app> add …`, для mobile — `npx expo install …` в `apps/mobile`) і продовжує
-   того самого агента.
-5. **Перевірити наприкінці** з кореня: `pnpm typecheck` і перевірки кожного застосунку. Typecheck —
-   не доказ, що екран працює. У агентів немає браузера й симулятора, тому екрани з їхніх звітів
-   проходить оркестратор — у браузері чи на пристрої — або прямо каже, що не проходив.
-
-Агенти не можуть спитати користувача. Якщо щось неоднозначне або потрібне за межами свого
-застосунку — агент зупиняється і повертає це у звіті, а не вгадує і не лізе в чужий застосунок.
-Звіт одного агента — вхід для наступного.
-
-## Підключення фронтів до бекенду
-
-Contracts (zod-схеми, типи відповідей, коди помилок) живуть у бекенді, у `apps/api/src/contracts`.
-Фронти беруть їх звідти, а не пишуть руками.
-
-**У `apps/api/package.json`** — відкрити contracts назовні:
-
-```json
-"exports": {
-  "./contracts": "./src/contracts/index.ts"
-}
+```
+app/                 routes only (Expo Router)
+components/
+  shared/ui/         base building blocks, props only, no business logic
+  shared/layout/     Screen, EmptyState, ErrorState, TabBarIcon
+  shared/forms/      inputs wired to react-hook-form
+  screens/<section>/ components used by ONE section, mirrors app/
+hooks/
+  api/<domain>/      TanStack Query hooks (useX, useCreateX)
+  ui/                UI behaviour hooks
+  utils/             generic hooks (useDebounce, useAppState)
+api/<domain>.ts      request functions only, one file per domain
+store/<domain>.ts    Zustand, one file per domain
+types/models/        the API contract, hand-written (no backend, no Swagger)
+types/forms/         zod schemas for forms + z.infer types
+providers/           AppProviders, ThemeProvider
+theme/               tokens, makeStyles, useTheme
+i18n/locales/<lang>/<section>.json
+helpers/api/         client, errors, endpoints, query-keys
+helpers/api/mock/    the in-app mock server (axios adapter) and its fixtures
+helpers/format/      pure formatters
+helpers/             routes, storage, logger, query-client
+config/env.ts        EXPO_PUBLIC_* validated with zod
 ```
 
-Назовні видно лише contracts, решта бекенду фронту недоступна.
+**Sections vs domains.** Sections are the first-level folders of the navigation group in `app/` (a tab, or a first stack level). They name `components/screens/<section>` and `i18n/locales/*/<section>.json`. Domains are backend entities, plural (`orders`, `users`, `auth`). They name `api/`, `hooks/api/`, `store/`, `types/`, and query keys.
 
-**У `package.json` фронта:**
+A component in `screens/<section>` is used by that section only. The moment a second section needs it, move it to `shared/`.
 
-```json
-"dependencies": {
-  "api": "workspace:*"
-}
-```
+## Layers (enforced by ESLint — do not disable the rule)
 
-**У коді фронта** — типи беруться лише в одному місці, у `types/<entity>.ts`,
-і реекспортуються з contracts під іменами, які вже використовує фронт:
+| Folder               | May import from                                                                         |
+| -------------------- | --------------------------------------------------------------------------------------- |
+| `app`                | everything                                                                              |
+| `providers`          | everything except `app`                                                                 |
+| `components/screens` | `components/shared`, `hooks`, `store`, `theme`, `i18n`, `helpers`, `types`              |
+| `components/shared`  | `components/shared`, `theme`, `i18n`, `helpers`, `types` (no data fetching, props only) |
+| `hooks`              | `api`, `store`, `helpers`, `types`, `config`, `theme`, `i18n`                           |
+| `api`                | `helpers`, `types`, `config`                                                            |
+| `store`              | `helpers`, `types`                                                                      |
+| `theme`, `i18n`      | own files only                                                                          |
+| `helpers`            | `helpers`, `config`, `types`                                                            |
+| `types`              | `types`                                                                                 |
 
-```ts
-// apps/web/src/types/order.ts
-import type { OrdersListQuery } from 'api/contracts';
+- Cross-folder imports use the `@/` alias. `../` is forbidden.
+- Nothing imports from `app/`.
 
-export type {
-  OrderResponse as IOrder,
-  CreateOrderInput as OrderCreatePayload,
-  UpdateOrderInput as OrderUpdatePayload,
-} from 'api/contracts';
+## Routes (`app/`)
 
-export type OrdersListFilter = OrdersListQuery['filter'];
-```
+- `app/` contains routes only. Every file there becomes a screen, so never put components or utils in it.
+- A route file IS the screen: data from `hooks/api`, markup from `components/`. Keep it under ~150 lines.
+- Navigate with `ROUTES` (`helpers/routes.ts`): `router.push(ROUTES.SETTINGS)`, `router.push(ROUTES.DETAILS(id))`. Never inline paths.
+- `_layout.tsx` only where navigation behaviour changes (navigator type, header). Not one per folder.
+- Auth guarding lives only in `app/_layout.tsx` via `Stack.Protected`. Screens never check auth.
+- Screens that open over the current one and close with ✕ go to `app/(modals)/`.
+- Nesting depth ≤ 2 by ownership. An entity with a unique id gets a short route (`lockers/[lockerId]`), not a chain of parent params.
+- In-screen tabs: a `_layout.tsx` at that level using `expo-router/js-top-tabs`.
+- Never import `@react-navigation/*` directly (SDK 56+). Use `expo-router` entry points (`expo-router/react-navigation`, `expo-router/js-top-tabs`, …).
+- Navigation patterns: **A tabs** — `(tabs)/<tab>/_layout.tsx + index.tsx`, first tab as a group `(home)` so it lives at `/`. **B stack** — `(main)/` with one Stack for all levels. **C mixed** — tabs whose tab Stacks contain levels.
 
-Секції, репозиторії й форми імпортують типи з цих файлів, як і в референсі. Тому код фронта
-однаковий і в проєкті з бекендом, і без нього.
+## Data
 
-Zod-схеми форм, що збігаються із запитами бекенду, можна брати з contracts
-(`import { createOrderSchema } from 'api/contracts'`). Якщо формі потрібні свої повідомлення
-чи поля, яких немає в запиті, — схема лишається в `sections/<entity>/schemas/`.
+- Server data lives in TanStack Query only. Never copy it into Zustand.
+- Zustand holds client state only: session status, settings, drafts.
+- Chain is always `api/<domain>.ts` → `hooks/api/<domain>/useX.ts` → component. Components never call `http` or `fetch`.
+- Query keys come from `helpers/api/query-keys.ts`, never inline arrays.
+- Endpoint paths come from `ENDPOINTS` (`helpers/api/endpoints.ts`), never inline strings.
+- There is no backend: `helpers/api/mock/` answers every request through `httpAdapters`. `types/models/*` are the hand-written API contract; the mock validates its seed with zod. Business rules both sides need (status transitions) live in `helpers/` and are imported by the mock and the UI.
+- Errors are `ApiError` (`helpers/api/errors.ts`). 401 signs the user out globally.
 
-**Формат API** однаковий для всіх бекендів (розділ «Формат API» в CLAUDE.md api-reference):
+## Security
 
-- успіх: `{ data }`, список: `{ data, metadata: { total, offset, limit } }`;
-- помилка: `{ code, message, details? }`, фронт показує переклад за `code`;
-- списки: `offset` (номер сторінки з 0), `limit`, `sort` (`-поле` — за спаданням), `filter[...]`.
+- Tokens and secrets: `tokenStorage` (expo-secure-store) only. Never MMKV, Zustand persist, or logs.
+- Only `EXPO_PUBLIC_*` variables reach the app, and they are public. No secrets there.
 
-**Адреса API** у фронта — з env (`VITE_API_URL` / `EXPO_PUBLIC_API_URL`),
-локально `http://localhost:3000/api`. У `apps/api/.env` — `CORS_ORIGINS` з адресою фронта.
+## UI
 
-## Команди
+- Colors, spacing, radius, typography come from `theme` tokens only. No hex values or magic numbers in components.
+- Styles: `const useStyles = makeStyles((t) => ({ … }))` at the bottom of the file. Inline styles only for dynamic values.
+- Every screen is wrapped in `<Screen>`.
+- Every loading, empty and error state is handled (`EmptyState`, `ErrorState`, `loading` on `Button`).
+- Every user-facing string goes through `t()`. Namespaces are sections: `useTranslation('orders')`, shared strings in `common`. Need keys from several namespaces → `useTranslation(['orders', 'common'])` and prefix the non-first ones: `t('common:actions.save')`. Add keys to **every** locale (`en`, `uk`), and register new namespaces in `i18n/resources.ts`.
+- zod error messages are translation keys (`'auth:errors.emailInvalid'`); `FormInput` translates them.
+- Icons: `@react-native-vector-icons/material-design-icons`.
 
-Node — з `.tool-versions` (asdf), мінімум 22.12: на старіших версіях Prisma 7 не встановлюється.
+## Native UI first
 
-```bash
-pnpm install
-pnpm --filter api db:up            # postgres + redis у docker
-cp apps/api/.env.example apps/api/.env
-pnpm --filter api prisma:migrate
-pnpm --filter api prisma:seed
-pnpm dev                           # усі застосунки паралельно
-pnpm --filter api dev:worker       # воркер, якщо бекенд з чергами
-pnpm typecheck
-```
+If Expo ships a native component for it, use that. Never fake native look (glass, blur, tab bars, pickers) with Views, gradients, opacity or Reanimated.
 
-## Коли проєкт уже зібраний
+| Need                                                           | Use                                                                                      |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Liquid Glass (iOS 26)                                          | `expo-glass-effect`: `GlassView`, `GlassContainer`; gate with `isLiquidGlassAvailable()` |
+| Tab bar (native, Liquid Glass on iOS 26)                       | `NativeTabs` from `expo-router/unstable-native-tabs`                                     |
+| Segmented control                                              | `SegmentedControl` from `@expo/ui/community/segmented-control`                           |
+| Blur                                                           | `expo-blur`                                                                              |
+| Switch, slider, picker, menu, bottom sheet, date picker, pager | `@expo/ui` (`community/*`, `swift-ui`, `jetpack-compose`)                                |
+| Animation                                                      | `react-native-reanimated`                                                                |
 
-- Новий застосунок (наприклад, пізніше знадобився `mobile`) — кроки 1–9 збирання лише для нього,
-  плюс його агент, скопійований зі starter у `.claude/agents/`.
-- Якщо в проєкті з'явилось щось, що варто мати завжди (кращий компонент, виправлення в auth,
-  новий патерн), — окремо перенести в референс, щоб наступні проєкти вже мали це.
+- Not in the table? Check the `expo` plugin skills and the SDK docs for a native module before building one.
+- A new native package needs `npx expo install` and a new development build.
+
+## Naming
+
+- Components and screens components: `PascalCase.tsx`, one component per file, `type XProps` in the same file.
+- Hooks: `useSomething.ts`. Everything else: `kebab-case.ts`. Route files follow Expo Router.
+- Named exports everywhere; `export default` only in route files.
+- Barrel `index.ts` only in `components/shared/*` and `theme/`.
+- Tests sit next to the file: `format-price.test.ts`.
+
+## Adding a feature (e.g. `orders`)
+
+1. Contract in `types/models/order.ts`; routes in `helpers/api/mock/`.
+2. Paths in `helpers/api/endpoints.ts` → `api/orders.ts` → keys in `helpers/api/query-keys.ts` → `hooks/api/orders/useOrders.ts`.
+3. Route files in `app/` + paths in `helpers/routes.ts` → components in `components/screens/orders/`.
+4. `i18n/locales/{en,uk}/orders.json` → register in `i18n/resources.ts`.
+5. Form? zod schema in `types/forms/`.
+
+## Done means
+
+`npm run ci` passes. No new warnings.
+
+## Checks
+
+Checks run locally only — there is no CI on GitHub. The EAS workflows in `.github/workflows/` are manual-only; they need the `EXPO_TOKEN` secret.
+
+- Pre-commit (husky): lint-staged (`eslint --fix`, `prettier --write`), then `typecheck`.
+- Pre-push: refuses a dirty working tree, then `scripts/ci.sh` — task key in the branch
+  name (prefix from `productCode` in `.sdos.json`, e.g. `Feat/APP-18-login`; skipped without
+  it), no focused tests, lint, formatting, type check, tests in random order, `npm audit`,
+  gitleaks when installed. A push that changes only `docs/`, `.knowledge/`, `.claude/` or
+  root `*.md` skips the app checks.
+- `npm run ci` runs everything by hand. Never `--no-verify`.
+
+## Long lists
+
+A `FlatList` is fine for short lists. For long or image-heavy lists use FlashList v2
+(`npx expo install @shopify/flash-list`) — read `.knowledge/decisions/flashlist-for-long-lists.md`
+first: v2 anchors scroll position by default, ignores `gap`, and recycles rows.
+
+## Knowledge base (`.knowledge/`)
+
+Rules: `.claude/rules/knowledge-base.md` — updating it is part of the task. Permanent
+engineering memory, tracked in git, except `.knowledge/local/` (credentials, gitignored).
+Search `.knowledge/INDEX.md` before investigating a bug or making a non-trivial decision.
+Plans for non-trivial tasks go to `docs/plans/` (format: `docs/plans/README.md`).
+
+## Never
+
+- Components, hooks or utils inside `app/`.
+- `fetch`/`http` in components, or server data in Zustand.
+- Tokens outside secure-store.
+- Hardcoded colors, spacing or UI strings.
+- `@react-navigation/*` or `@expo/vector-icons` imports.
+- `../` imports across folders, or disabling the layer lint rule.
+- Creating or editing `ios/` / `android/` by hand.

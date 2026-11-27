@@ -1,0 +1,10 @@
+{
+  "title": "Профіль",
+  "settings": "Налаштування",
+  "language": "Мова",
+  "logout": "Вийти",
+  "version": {
+    "title": "Версія",
+    "embedded": "збірка"
+  }
+}

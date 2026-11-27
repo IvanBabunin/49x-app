@@ -1,0 +1,36 @@
+name: EAS Update
+
+# Manual runs only (Actions → EAS Update → Run workflow). To publish main to preview on
+# every merge, add:
+#   push:
+#     branches: [main]
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Channel
+        required: true
+        default: production
+        type: choice
+        options: [preview, production]
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      CHANNEL: ${{ inputs.channel || 'preview' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      # App env comes from the EAS environment of the same name, not from GitHub vars.
+      - run: eas update --channel "$CHANNEL" --environment "$CHANNEL" --auto --non-interactive
+        env:
+          APP_VARIANT: ${{ env.CHANNEL }}

@@ -236,7 +236,7 @@ flowchart TB
   U8 --> U9[9 README, verification, demo]
 ```
 
-- [ ] **Unit 1: Bootstrap the template at the repo root**
+- [x] **Unit 1: Bootstrap the template at the repo root**
 
 **Goal:** Working template app at the root that runs on web and an iOS simulator.
 
@@ -272,7 +272,7 @@ flowchart TB
 - `npm run web` renders the template login screen in a browser, including a vector icon (not an empty box).
 - `npx expo run:ios` launches the template on a simulator.
 
-- [ ] **Unit 2: Design system — tokens, fonts, primitives**
+- [x] **Unit 2: Design system — tokens, fonts, primitives**
 
 **Goal:** Departure-board look in tokens and a few shared primitives, before any screen is built.
 
@@ -314,7 +314,7 @@ flowchart TB
 
 - A throwaway screen or Storybook-free check in the browser shows primitives in light and dark; removed before commit.
 
-- [ ] **Unit 3: Domain model, fixtures, time and status logic**
+- [x] **Unit 3: Domain model, fixtures, time and status logic**
 
 **Goal:** Typed models and pure helpers that own every rule about time, grouping and status.
 
@@ -364,7 +364,7 @@ flowchart TB
 - All helper tests pass with `TZ` set to a non-operator zone.
 - Hermes `Intl` `timeZone` support confirmed on the simulator; if not, the helper falls back to the ISO offset and tests still pass.
 
-- [ ] **Unit 4: Mock server behind the HTTP client**
+- [x] **Unit 4: Mock server behind the HTTP client**
 
 **Goal:** In-app mock API with persistence, auth, status rules, change/acknowledge and demo scenarios.
 
@@ -412,7 +412,7 @@ flowchart TB
 
 - Route tests pass; the request log in the template DEV menu shows mock calls with latency.
 
-- [ ] **Unit 5: Login with email or phone**
+- [x] **Unit 5: Login with email or phone**
 
 **Goal:** Adapt the template login to an email-or-phone identifier and the mock auth.
 
@@ -448,7 +448,7 @@ flowchart TB
 
 - In the browser: sign in with email, sign out, sign in with phone; reload page stays signed in.
 
-- [ ] **Unit 6: My assignments screen**
+- [x] **Unit 6: My assignments screen**
 
 **Goal:** Grouped, glanceable list with a Next-up hero carrying the status action.
 
@@ -490,7 +490,7 @@ flowchart TB
 
 - Browser: three day groups in order, after-midnight job in the right group, pull to refresh shows latency, empty state reachable via demo controls.
 
-- [ ] **Unit 7: Assignment details, status updates, change acknowledgement**
+- [x] **Unit 7: Assignment details, status updates, change acknowledgement**
 
 **Goal:** Full detail view, one-tap status progression with Undo, dispatcher-change banner with diff and Acknowledge, maps and call actions.
 
@@ -536,7 +536,7 @@ flowchart TB
 
 - Browser and iOS simulator: full walk from Not started to Completed in four taps from the detail screen; kill and relaunch shows the same status; simulate a change, see the badge on the list, review and acknowledge, relaunch, badge gone.
 
-- [ ] **Unit 8: Profile and demo controls**
+- [x] **Unit 8: Profile and demo controls**
 
 **Goal:** Driver profile, theme mode, sign out, and the dispatcher simulator controls.
 

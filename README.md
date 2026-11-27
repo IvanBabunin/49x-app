@@ -1,84 +1,196 @@
 # Dispatch Driver
 
-Expo SDK 57 · Expo Router · TypeScript · TanStack Query · Zustand.
+A mobile app where coach and shuttle drivers see their assignments, see what dispatch changed, and
+report their progress. It is built with Expo (SDK 57) and runs on iOS, Android and in a browser.
+There is no backend: the app ships with an in-app mock server.
 
-## New project from the template
+**Demo account:** `+31 6 1234 5678` (or `driver@dispatch.test`), password `driver123`. The sign-in
+screen has a "Demo account" button that fills these in.
 
-1. GitHub → **Use this template** → clone it.
-2. `npm install` (also installs the git hooks).
-3. `npm run setup` — asks for the app name, bundle id and navigation:
-   - **tabs** — tab bar; every tab is a folder with `_layout.tsx` and `index.tsx`;
-   - **stack** — levels without tabs (list → details → …);
-   - **mixed** — tabs, with levels inside each tab.
+## Run it
 
-   No questions: `npm run setup -- --name "My App" --bundle-id com.me.myapp --nav stack`
+You need Node 22.12 or newer (`.tool-versions` pins 24.21).
 
-   It writes `.env`, `.env.preview` and `.env.production` (dev and preview get `.dev` /
-   `.preview` bundle ids and a name suffix), then removes itself and `navigation/`.
+**In a browser** (the quickest way):
 
-4. Set `EXPO_PUBLIC_API_URL` in the three `.env` files.
-5. `npx eas-cli@latest init` → put the project id into `EAS_PROJECT_ID` and the account into
-   `EXPO_OWNER` in every `.env` file.
-6. Copy the variables to EAS, one environment per profile (`development`, `preview`,
-   `production`): `npx eas-cli@latest env:create`. EAS builds read them from there.
-7. `npx expo run:ios` (or `run:android`) → development build on a simulator or device.
-8. `npm start`
+```bash
+npm install
+cp .env.example .env
+```
 
-Optional: `.sdos.json` with `"productCode": "APP"` makes the pre-push check require a task key
-in branch names (`Feat/APP-18-login`).
-
-## Commands
-
-| Command             | What it does                                                                    |
-| ------------------- | ------------------------------------------------------------------------------- |
-| `npm start`         | dev server for the development build                                            |
-| `npm run ci`        | every check: lint, formatting, types, tests (random order), audit, secrets      |
-| `npm run lint`      | ESLint, including the layer rules                                               |
-| `npm run typecheck` | TypeScript                                                                      |
-| `npm test`          | Jest                                                                            |
-| `npm run api:types` | types from the NestJS Swagger → `helpers/api/schema.d.ts` (needs `SWAGGER_URL`) |
-| `npm run doctor`    | Expo dependency check                                                           |
-
-## Environments
-
-`APP_VARIANT` = `development` / `preview` / `production` (set by the profiles in `eas.json`).
-`app.config.ts` reads the app identity from the environment: locally from `.env` /
-`.env.<variant>`, on EAS from the EAS environment of the same name.
-
-| Profile       | Distribution          | Used for                            |
-| ------------- | --------------------- | ----------------------------------- |
-| `development` | internal              | team builds; Release, no dev client |
-| `preview`     | internal (AdHoc link) | installs on registered devices      |
-| `production`  | store                 | App Store / Google Play             |
-
-OTA updates: runtime version is the fingerprint, so an update reaches only builds with the
-same native code. Publish with `npx eas-cli@latest update --channel <profile> --environment <profile>`;
-see `.knowledge/solutions/eas-update-publish-rollback.md`.
-
-## Checks
-
-No CI on GitHub: checks run locally through husky.
-
-- **pre-commit:** lint-staged (`eslint --fix`, `prettier --write`), then `typecheck` (skipped
-  when only docs change).
-- **pre-push:** refuses uncommitted changes, then `scripts/ci.sh`.
-
-`.github/workflows/` has manual-only EAS Build and EAS Update workflows; they need the
-`EXPO_TOKEN` secret.
-
-## Dev menu
-
-In Metro builds (`__DEV__`) a DEV badge on the left opens a panel: session, token previews,
-expire the access token, offline mode, clear the query cache, the last 30 requests, open any
-route, build and update info. Release builds never include it.
-
-## For Claude Code
-
-Project rules are in `CLAUDE.md` (it includes `AGENTS.md`). Engineering memory is in
-`.knowledge/` (`INDEX.md`), plans in `docs/plans/`. The `expo@claude-plugins-official` plugin is
-enabled in `.claude/settings.json` — Claude Code offers to install it the first time the
-project is opened. By hand:
+`.env.example` ships empty on purpose. Fill `.env` with any placeholder values; nothing real is
+needed, because the app never calls a server:
 
 ```
-claude plugin install expo@claude-plugins-official --scope project
+APP_NAME="Dispatch Driver"
+APP_SLUG=dispatch-driver
+APP_SCHEME=dispatch-driver
+IOS_BUNDLE_IDENTIFIER=com.example.dispatchdriver
+ANDROID_PACKAGE=com.example.dispatchdriver
+EXPO_PUBLIC_API_URL=http://localhost:3000/api
 ```
+
+Then start it:
+
+```bash
+npm run web
+```
+
+**On a simulator** (iOS needs Xcode, Android needs Android Studio), with the same `.env`. This is
+a development build, not Expo Go, because MMKV is a native module:
+
+```bash
+npx expo run:ios        # or: npx expo run:android
+```
+
+**Checks:**
+
+```bash
+npm run ci   # lint, formatting, types, tests in random order, audit
+npm test     # tests only
+```
+
+The tests run in the `America/New_York` time zone on purpose. If a time leaks from the device
+time zone instead of the operator's, a test fails.
+
+## What it does
+
+- **Sign in** with a phone number or an email and a password. Phone numbers can be typed with
+  spaces, dashes or brackets. The check is mocked. The session survives restarts.
+- **My assignments** groups jobs by day in start-time order:
+  - **Needs attention** (pinned at the top) holds jobs from earlier days that still need the
+    driver: an unfinished job, or a change or cancellation not yet acknowledged.
+  - **Today** is always shown, even when it is empty.
+  - Later days follow.
+  - Every row shows the start time in large type, the end time with a `+1` when it falls after
+    midnight, the pickup, the client, the bus plate, the passenger count and the status.
+- **Next up** is a panel at the bottom of the list, within thumb reach. It shows the active job,
+  or the next one, with its status button. A driver can move a job to the next status from the
+  list in one tap.
+- **Assignment details** shows:
+  - pickup and drop-off times and places (tap a place to open maps);
+  - the bus plate, drawn as a licence plate;
+  - passengers against seats;
+  - the client;
+  - the itinerary as a route line (passed stops are greyed out while a job is in progress);
+  - a log of status changes with times;
+  - a call-dispatch button.
+- **Live status:** Not started → On the way → Arrived at pickup → In progress → Completed. One
+  large button names the next step. After each step there is a 5-second **Undo** for mis-taps.
+- **Dispatcher changes:** a changed job gets a CHANGED badge, and the list shows a notice when a
+  change arrives. The details screen shows each changed field, the old value struck through next
+  to the new one, and an **Acknowledge** button. A changed job cannot be started until the change
+  is acknowledged. Cancellations need acknowledging too, so a cancelled job never silently
+  disappears.
+- **Rules that prevent mistakes:**
+  - Only one job can be active at a time: one driver, one bus.
+  - A blocked button says why and links to the job that is blocking it ("Finish ASG-1043 first →").
+- **No signal:** the last schedule stays readable when the app starts without a connection. A
+  status tap that cannot be sent is rolled back, with "Not sent — no signal" and a Retry button.
+- **Profile:** driver details, Day / Night / Auto theme, sign out, and the demo controls.
+
+### Demo controls (Profile screen)
+
+These stand in for the dispatcher and the network:
+
+- **Simulate dispatcher change:** each tap runs the next scripted change, in this order:
+  1. moves the next job's start time by 30 minutes;
+  2. changes the next job's pickup;
+  3. adds a late-night job that runs past midnight;
+  4. cancels the next job.
+- **Simulate no signal:** every request fails until you switch it off.
+- **Reset demo data** and **Empty schedule:** the empty schedule shows the empty state.
+
+## Key decisions and trade-offs
+
+- **The mock server sits behind the real HTTP client.** The template's axios client has an
+  adapter seam. The app routes every request through it to an in-app server whose state is stored
+  in MMKV (`helpers/api/mock/`). Screens, hooks and request functions are the same code a real
+  backend would use. Moving to a real API means removing the adapter and the demo module (the
+  `/dev/*` routes, `api/demo.ts`, `DemoControls`); nothing else changes. Because the server's
+  state is persisted, statuses and acknowledgements survive restarts the way they would on a
+  server.
+- **One set of status rules for both sides.** `helpers/assignment/status.ts` decides which steps
+  are allowed (advance, undo, one active job, acknowledge before starting). The UI and the mock
+  server both use it, so the app never offers a step the server would reject.
+- **Server state lives in TanStack Query, client state in Zustand.** Status updates are
+  optimistic: the button reacts at once, and if the request fails the old status comes back. The
+  schedule query is saved to device storage, so a cold start without signal still shows the day.
+  The cost is that MMKV is not encrypted. That is acceptable for a work schedule, but a real
+  product would encrypt it.
+- **Times are shown in the operator's time zone, not the device's.** Every time is shown and
+  grouped in `Europe/Amsterdam`. The `+01:00` in the brief is my assumption about the zone, and it
+  is one constant to change. A driver whose phone is set to another zone, or a reviewer in another
+  country, sees the same times as dispatch. All date logic is in one file,
+  `helpers/format/assignment-time.ts`, and it handles DST.
+- **Demo dates follow the calendar.** The fixture's dates are moved so that its main day is
+  always today. On a new day the mock data is rebuilt (you stay signed in), so the demo always has
+  a Today section. The catch: statuses and acknowledgements are kept only within the same day.
+- **Design: a departure board.** The app is dark first, because shifts start at 5 am, and has a
+  Day theme for sunlight:
+  - Times use a condensed face with fixed-width digits (Sofia Sans Extra Condensed).
+  - Body text uses Atkinson Hyperlegible Next, a face designed for legibility.
+  - Rows are separated by thin lines, not drawn as cards.
+  - Amber is used only for "act now".
+  - Status colours are muted, and every status also has an icon and a label, so colour is never
+    the only signal.
+  - Tap targets are at least 48 pt; status buttons are 64 pt.
+- **One action per screen.** The status button is the only large control at the bottom. Calling
+  dispatch is a separate icon at the top, so a gloved mis-tap cannot place a call.
+- **English only.** I removed the template's second language; every string still goes through
+  i18n.
+
+### Changes to the data shape in the brief
+
+| Change                                                                               | Why                                                                                                            |
+| ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| `itinerary[].time` is a full ISO timestamp instead of `"HH:mm"`                      | `"00:10"` cannot say which day it belongs to; stops after midnight need a date                                 |
+| `status` can also be `cancelled`                                                     | Dispatch can cancel a job; the driver never sets it                                                            |
+| `statusHistory: { status, at }[]`                                                    | When each step happened, shown in the status log                                                               |
+| `revision`                                                                           | Increases with each dispatcher change, never with the driver's own updates                                     |
+| `pendingChange: { revision, changedAt, kind, changes[{ field, from, to }] } \| null` | What changed since the driver last acknowledged; the server works it out, so the app does not compare versions |
+| `driver.phone`, `driver.email`, `driver.dispatchPhone`                               | Sign-in and "Call dispatch"                                                                                    |
+
+The brief's `asg-1042` is in the fixture unchanged, apart from the fields above
+(`helpers/api/mock/fixtures.json`).
+
+## Project structure
+
+The app is built on my Expo template, and `CLAUDE.md` describes its rules. Code is grouped by
+type first, then by section. ESLint enforces which layers may import which, and all imports use
+the `@/` alias.
+
+```
+app/                      routes: (auth)/login, (main)/index, (main)/assignments/[id], (main)/profile
+api/                      request functions (assignments, auth, demo)
+hooks/api/                TanStack Query hooks (schedule, status, acknowledge, demo)
+helpers/assignment/       status rules and schedule grouping (pure, tested)
+helpers/format/           operator-time-zone date helpers
+helpers/api/mock/         the mock server: adapter, routes, persisted state, scenarios, fixtures
+components/shared/        design system: LicencePlate, StatusPill, BigTime, Snackbar, …
+components/screens/       components used by one section
+types/models/             the API contract (hand-written)
+```
+
+## Left out
+
+- A real backend, real authentication and push notifications.
+- Offline writes: a status tap made without signal is rolled back, not queued.
+- Measured Android verification: the app was run in a browser and on the iOS simulator. Android
+  uses the same code, but I have not run it on an emulator yet.
+- Screen-level tests for the list's empty and error states. The logic under them is tested, and
+  both states were checked by hand.
+- A dispatcher UI.
+
+## What I would do next
+
+1. **An offline queue for status updates.** Keep the optimistic status, persist the request, and
+   replay it when the signal returns. This would also survive restarts, using TanStack's
+   persisted paused mutations.
+2. **Push notifications for dispatcher changes**, with acknowledgement from the notification.
+3. **"Complete the previous job and start this one"** as a single action, for a driver who forgot
+   to close the last job.
+4. **A real API.** Swap the adapter for the backend, and share the request and response types (for
+   example zod schemas or OpenAPI) instead of maintaining them by hand.
+5. **End-to-end tests** (Maestro) for sign-in, a full status run, and acknowledging a change.
+6. Location-aware hints, such as suggesting "Arrived at pickup" near the pickup point.

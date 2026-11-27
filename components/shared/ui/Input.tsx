@@ -21,15 +21,15 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
   return (
     <View style={styles.wrapper}>
       {label ? (
-        <Text variant="eyebrow" color="textMuted">
+        <Text variant="small" color="textMuted">
           {label}
         </Text>
       ) : null}
       <TextInput
         ref={ref}
         placeholderTextColor={theme.colors.textMuted}
-        selectionColor={theme.colors.action}
-        cursorColor={theme.colors.text}
+        selectionColor={theme.colors.primary}
+        cursorColor={theme.colors.primary}
         style={[
           styles.input,
           focused && styles.inputFocused,
@@ -47,7 +47,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
         {...props}
       />
       {error ? (
-        <Text variant="label" color="danger">
+        <Text variant="label" color="notice">
           {error}
         </Text>
       ) : null}
@@ -61,12 +61,13 @@ const useStyles = makeStyles((t) => ({
     minHeight: t.tapTarget.action,
     paddingHorizontal: t.spacing.lg,
     borderRadius: t.radius.md,
+    borderCurve: 'continuous',
     borderWidth: 1,
     borderColor: t.colors.border,
     backgroundColor: t.colors.surface,
     color: t.colors.text,
     ...t.typography.body,
   },
-  inputFocused: { borderColor: t.colors.text },
-  inputError: { borderColor: t.colors.danger },
+  inputFocused: { borderColor: t.colors.primary },
+  inputError: { borderColor: t.colors.notice },
 }));

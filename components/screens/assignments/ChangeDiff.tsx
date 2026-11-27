@@ -41,7 +41,7 @@ export function ChangeDiff({ changes }: ChangeDiffProps) {
   };
 
   return (
-    <View style={styles.root}>
+    <View>
       {changes.map((change) => {
         const from = show(change.field, change.from);
         return (
@@ -53,12 +53,11 @@ export function ChangeDiff({ changes }: ChangeDiffProps) {
               <Text
                 variant={
                   isTime(change.field)
-                    ? 'plate'
+                    ? 'timeRow'
                     : change.field === 'itinerary'
                       ? 'label'
                       : 'subtitle'
                 }
-                style={isTime(change.field) && styles.time}
               >
                 {show(change.field, change.to)}
               </Text>
@@ -79,16 +78,14 @@ export function ChangeDiff({ changes }: ChangeDiffProps) {
 }
 
 const useStyles = makeStyles((t) => ({
-  root: { borderTopWidth: 1, borderTopColor: t.colors.border },
   row: {
     flexDirection: 'row',
     gap: t.spacing.md,
-    paddingVertical: t.spacing.sm,
-    borderBottomWidth: 1,
-    borderBottomColor: t.colors.border,
+    paddingVertical: t.spacing.md,
+    borderTopWidth: 1,
+    borderTopColor: t.colors.border,
   },
   label: { width: t.spacing.xxl * 3, paddingTop: t.spacing.xs / 2 },
   values: { flex: 1, gap: t.spacing.xs / 2 },
-  time: { fontSize: t.typography.timeRow.fontSize, lineHeight: t.typography.timeRow.lineHeight },
   old: { textDecorationLine: 'line-through' },
 }));

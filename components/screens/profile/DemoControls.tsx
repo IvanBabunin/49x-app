@@ -36,51 +36,57 @@ export function DemoControls({ onResult }: DemoControlsProps) {
 
   return (
     <View style={styles.root}>
-      <Text variant="eyebrow" color="action">
+      <Text variant="small" color="textMuted" accessibilityRole="header" style={styles.inset}>
         {t('demo.eyebrow')}
       </Text>
-      <Text variant="caption" color="textMuted">
+      <View style={styles.card}>
+        <SettingsItem
+          title={t('demo.dispatchChange')}
+          hint={t('demo.dispatchChangeHint')}
+          onPress={() => run('dispatchChange')}
+          disabled={action.isPending}
+        />
+        <SettingsItem
+          divided
+          title={t('demo.offline')}
+          hint={t('demo.offlineHint')}
+          accessory={
+            <Switch
+              accessibilityLabel={t('demo.offline')}
+              value={offline.data ?? false}
+              onValueChange={(enabled) => action.mutate({ type: 'offline', enabled })}
+              trackColor={{ true: theme.colors.primary, false: theme.colors.border }}
+            />
+          }
+        />
+        <SettingsItem
+          divided
+          title={t('demo.reset')}
+          onPress={() => run('reset')}
+          disabled={action.isPending}
+        />
+        <SettingsItem
+          divided
+          title={t('demo.empty')}
+          onPress={() => run('empty')}
+          disabled={action.isPending}
+        />
+      </View>
+      <Text variant="caption" color="textMuted" style={styles.inset}>
         {t('demo.intro')}
       </Text>
-      <SettingsItem
-        title={t('demo.dispatchChange')}
-        hint={t('demo.dispatchChangeHint')}
-        onPress={() => run('dispatchChange')}
-        disabled={action.isPending}
-      />
-      <SettingsItem
-        title={t('demo.offline')}
-        hint={t('demo.offlineHint')}
-        accessory={
-          <Switch
-            accessibilityLabel={t('demo.offline')}
-            value={offline.data ?? false}
-            onValueChange={(enabled) => action.mutate({ type: 'offline', enabled })}
-            trackColor={{ true: theme.colors.action, false: theme.colors.border }}
-          />
-        }
-      />
-      <SettingsItem
-        title={t('demo.reset')}
-        onPress={() => run('reset')}
-        disabled={action.isPending}
-      />
-      <SettingsItem
-        title={t('demo.empty')}
-        onPress={() => run('empty')}
-        disabled={action.isPending}
-      />
     </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  root: {
-    gap: t.spacing.sm,
-    padding: t.spacing.lg,
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: t.colors.border,
-    borderRadius: t.radius.md,
+  root: { gap: t.spacing.sm },
+  inset: { paddingHorizontal: t.spacing.lg },
+  card: {
+    borderRadius: t.radius.lg,
+    borderCurve: 'continuous',
+    backgroundColor: t.colors.surface,
+    boxShadow: t.shadows.card,
+    overflow: 'hidden',
   },
 }));

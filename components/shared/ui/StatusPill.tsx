@@ -40,10 +40,10 @@ export function StatusPill({ status }: StatusPillProps) {
       <MaterialDesignIcons
         testID={`status-icon-${status}`}
         name={ICONS[status]}
-        size={theme.typography.eyebrow.lineHeight}
+        size={theme.typography.small.lineHeight}
         color={tint.fg}
       />
-      <Text variant="eyebrow" style={[styles.label, { color: tint.fg }]} numberOfLines={1}>
+      <Text variant="small" style={[styles.label, { color: tint.fg }]} numberOfLines={1}>
         {label}
       </Text>
     </View>
@@ -57,8 +57,8 @@ const useStyles = makeStyles((t) => ({
     alignSelf: 'flex-start',
     gap: t.spacing.xs,
     paddingVertical: t.spacing.xs,
-    paddingHorizontal: t.spacing.sm,
-    borderRadius: t.radius.sm,
+    paddingHorizontal: t.spacing.sm + t.spacing.xs,
+    borderRadius: t.radius.full,
   },
   label: { flexShrink: 1 },
 }));

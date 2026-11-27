@@ -1,0 +1,182 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        width: 390px;
+        height: 844px;
+        overflow: hidden;
+        background: #ffffff;
+        font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+        color: #14213d;
+      }
+      .top {
+        padding: 58px 20px 12px;
+        border-bottom: 1px solid #e4e8ef;
+      }
+      .top h1 {
+        font-weight: 800;
+        font-size: 28px;
+      }
+      .top p {
+        color: #5c6b82;
+        font-size: 14px;
+        margin-top: 2px;
+      }
+      .dayhead {
+        display: flex;
+        justify-content: space-between;
+        padding: 16px 20px 6px;
+        font-size: 13px;
+        font-weight: 700;
+        color: #5c6b82;
+        letter-spacing: 0.4px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        padding: 0 20px;
+      }
+      .hour {
+        font-weight: 800;
+        font-size: 30px;
+        font-variant-numeric: tabular-nums;
+        color: #1d4ed8;
+        padding-top: 10px;
+        border-right: 2px solid #1d4ed8;
+      }
+      .jobs {
+        padding-left: 14px;
+      }
+      .job {
+        padding: 12px 0;
+        border-bottom: 1px solid #eef1f5;
+      }
+      .job:last-child {
+        border-bottom: 0;
+      }
+      .l1 {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+      }
+      .min {
+        font-weight: 800;
+        font-size: 22px;
+        font-variant-numeric: tabular-nums;
+      }
+      .place {
+        font-weight: 700;
+        font-size: 16px;
+      }
+      .l2 {
+        font-size: 13px;
+        color: #5c6b82;
+        margin-top: 3px;
+        padding-left: 44px;
+      }
+      .state {
+        display: inline-block;
+        font-size: 12px;
+        font-weight: 700;
+        color: #1d4ed8;
+        margin-left: 44px;
+        margin-top: 4px;
+      }
+      .chg {
+        color: #b42318;
+      }
+      .bar {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: 14px 20px 34px;
+        border-top: 1px solid #e4e8ef;
+        background: #fff;
+      }
+      .bar p {
+        font-size: 13px;
+        color: #5c6b82;
+        margin-bottom: 8px;
+      }
+      .btn {
+        height: 58px;
+        border-radius: 12px;
+        background: #1d4ed8;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <h1>My shifts</h1>
+      <p>Test Driver · Fri 27 Nov</p>
+    </div>
+    <div class="dayhead"><span>TODAY</span><span>4 JOBS</span></div>
+    <div class="row">
+      <div class="hour">05</div>
+      <div class="jobs">
+        <div class="job">
+          <div class="l1">
+            <span class="min">:20</span><span class="place">Central Bus Station, Bay 4</span>
+          </div>
+          <div class="l2">to Northfield Plant 06:10 · ABC-123 · 42 pax</div>
+          <span class="state">On the way</span>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="hour">07</div>
+      <div class="jobs">
+        <div class="job">
+          <div class="l1">
+            <span class="min">:45</span><span class="place">Hotel Krasnapolsky</span>
+          </div>
+          <div class="l2">to Keukenhof 11:30 · TOR-874 · 48 pax</div>
+          <span class="state chg">Changed by dispatch · review</span>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="hour">15</div>
+      <div class="jobs">
+        <div class="job">
+          <div class="l1">
+            <span class="min">:40</span><span class="place">Northfield Plant, Gate 2</span>
+          </div>
+          <div class="l2">to Central Bus Station 16:30 · ABC-123</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="hour">23</div>
+      <div class="jobs">
+        <div class="job">
+          <div class="l1">
+            <span class="min">:40</span><span class="place">Central Bus Station, Bay 1</span>
+          </div>
+          <div class="l2">to Harbor Terminal 00:55 +1 · NGT-410</div>
+        </div>
+      </div>
+    </div>
+    <div class="bar">
+      <p>Next · 05:20 Central Bus Station</p>
+      <div class="btn">Arrived at pickup</div>
+    </div>
+  </body>
+</html>

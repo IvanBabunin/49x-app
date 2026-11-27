@@ -1,0 +1,177 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        width: 390px;
+        height: 844px;
+        overflow: hidden;
+        background: #f4f6f5;
+        font-family: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+        color: #17211d;
+      }
+      .top {
+        padding: 58px 20px 10px;
+      }
+      .top h1 {
+        font-weight: 800;
+        font-size: 30px;
+      }
+      .sec {
+        font-size: 13px;
+        font-weight: 700;
+        color: #5e6b66;
+        padding: 14px 20px 8px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .card {
+        margin: 0 16px 10px;
+        background: #fff;
+        border-radius: 16px;
+        padding: 16px;
+      }
+      .l1 {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .time {
+        font-weight: 800;
+        font-size: 28px;
+        font-variant-numeric: tabular-nums;
+      }
+      .plate {
+        font-weight: 700;
+        font-size: 13px;
+        color: #5e6b66;
+      }
+      .place {
+        font-weight: 700;
+        font-size: 16px;
+        margin-top: 4px;
+      }
+      .sub {
+        font-size: 13px;
+        color: #5e6b66;
+        margin-top: 2px;
+      }
+      .strip {
+        position: relative;
+        margin: 16px 6px 6px;
+        height: 20px;
+      }
+      .strip .line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 9px;
+        height: 3px;
+        background: #d3dad7;
+        border-radius: 2px;
+      }
+      .strip .done {
+        position: absolute;
+        left: 0;
+        top: 9px;
+        height: 3px;
+        background: #0f7b5f;
+        border-radius: 2px;
+      }
+      .strip i {
+        position: absolute;
+        top: 4px;
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #fff;
+        border: 3px solid #d3dad7;
+        margin-left: -6px;
+      }
+      .strip i.p {
+        border-color: #0f7b5f;
+      }
+      .strip i.now {
+        background: #0f7b5f;
+        border-color: #0f7b5f;
+        box-shadow: 0 0 0 4px rgba(15, 123, 95, 0.18);
+      }
+      .stops {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: #5e6b66;
+      }
+      .alert {
+        margin: 0 16px 10px;
+        background: #fff1ee;
+        color: #9c2a12;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .bar {
+        position: absolute;
+        left: 16px;
+        right: 16px;
+        bottom: 32px;
+      }
+      .btn {
+        height: 58px;
+        border-radius: 16px;
+        background: #0f7b5f;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="top"><h1>My shifts</h1></div>
+    <div class="alert">Dispatch cancelled ASG-1039 (Thu) · Review</div>
+    <div class="sec"><span>TODAY · FRI 27 NOV</span><span>4 jobs</span></div>
+    <div class="card">
+      <div class="l1">
+        <span class="time">05:20 – 06:10</span><span class="plate">ABC-123</span>
+      </div>
+      <div class="place">Central Bus Station → Northfield Plant</div>
+      <div class="sub">Northfield Manufacturing · 42 passengers</div>
+      <div class="strip">
+        <div class="line"></div>
+        <div class="done" style="width: 50%"></div>
+        <i class="p" style="left: 0"></i><i class="now" style="left: 50%"></i
+        ><i style="left: 100%"></i>
+      </div>
+      <div class="stops"><span>Central</span><span>Market Sq.</span><span>Northfield</span></div>
+    </div>
+    <div class="card">
+      <div class="l1">
+        <span class="time">07:45 – 11:30</span><span class="plate">TOR-874</span>
+      </div>
+      <div class="place">Hotel Krasnapolsky → Keukenhof</div>
+      <div class="sub">Alpine Tours · Group 12B · 48 passengers</div>
+      <div class="strip">
+        <div class="line"></div>
+        <i style="left: 0"></i><i style="left: 33%"></i><i style="left: 66%"></i
+        ><i style="left: 100%"></i>
+      </div>
+      <div class="stops">
+        <span>Hotel</span><span>Schiphol</span><span>Zaanse S.</span><span>Keukenhof</span>
+      </div>
+    </div>
+    <div class="bar"><div class="btn">Arrived at pickup</div></div>
+  </body>
+</html>

@@ -22,7 +22,7 @@ export function DevNetworkLog({
 
   const renderRow = (request: LoggedRequest) => (
     <View key={request.id} style={styles.row}>
-      <Text variant="caption" color={isFailure(request) ? 'danger' : 'text'} style={styles.status}>
+      <Text variant="caption" color={isFailure(request) ? 'notice' : 'text'} style={styles.status}>
         {request.status ?? 'ERR'}
       </Text>
       <Text variant="caption" style={styles.method}>

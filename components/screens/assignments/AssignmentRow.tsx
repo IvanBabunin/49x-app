@@ -1,101 +1,47 @@
-import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
 import { useTranslation } from 'react-i18next';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 
-import { BigTime, LicencePlate, StatusPill, Text } from '@/components/shared/ui';
+import { BigTime, StopStrip, Text } from '@/components/shared/ui';
 import {
   dayDiff,
   formatClock,
   formatDayLabel,
   operatorDayKey,
 } from '@/helpers/format/assignment-time';
-import { makeStyles, stackedFontScale, useTheme } from '@/theme';
+import { makeStyles, stackedFontScale } from '@/theme';
 import type { Assignment } from '@/types/models/assignment';
 
 import { ChangedBadge } from './ChangedBadge';
 
 type AssignmentRowProps = {
   assignment: Assignment;
+  now: Date;
   /** Rows outside their day section (Needs attention) carry their date. */
   showDay?: boolean;
+  /** Needs attention: the card sits on the soft notice tint. */
+  notice?: boolean;
   onPress: () => void;
 };
 
-/** One board line: time column, pickup and client, bus plate and passengers. */
-export function AssignmentRow({ assignment, showDay = false, onPress }: AssignmentRowProps) {
+/** One job card: time range and bus, from → to, client and load, then its stop strip. */
+export function AssignmentRow({
+  assignment,
+  now,
+  showDay = false,
+  notice = false,
+  onPress,
+}: AssignmentRowProps) {
   const { t } = useTranslation(['assignments', 'common']);
   const styles = useStyles();
-  const theme = useTheme();
   const { start, end, status, pendingChange } = assignment;
   const cancelled = status === 'cancelled';
   const faded = cancelled || status === 'completed';
   const startTime = formatClock(start.time);
   const endTime = formatClock(end.time);
   const endOffset = dayDiff(start.time, end.time);
-  // Large system text: time and bus on one line, place and client below at full width.
+  const tag = cancelled ? 'cancelled' : pendingChange?.kind;
+  // Large system text: the bus drops under the times instead of squeezing them.
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
-
-  const timeColumn = (
-    <View style={[styles.timeColumn, faded && styles.faded]}>
-      <BigTime time={startTime} size="row" color={cancelled ? 'textMuted' : 'text'} />
-      <View style={styles.endTime}>
-        <MaterialDesignIcons
-          name="arrow-right-bottom"
-          size={theme.typography.caption.lineHeight}
-          color={theme.colors.textMuted}
-        />
-        <Text variant="label" color="textMuted" style={styles.tabular}>
-          {endTime}
-        </Text>
-        {endOffset > 0 ? <Text variant="eyebrow" color="textMuted">{`+${endOffset}`}</Text> : null}
-      </View>
-      {showDay ? (
-        <Text variant="caption" color="textMuted">
-          {formatDayLabel(operatorDayKey(start.time))}
-        </Text>
-      ) : null}
-    </View>
-  );
-  const main = (
-    <View style={styles.main}>
-      <Text
-        variant="subtitle"
-        numberOfLines={2}
-        style={[faded && styles.faded, cancelled && styles.struckText]}
-      >
-        {start.place}
-      </Text>
-      <Text variant="caption" color="textMuted" numberOfLines={1} style={faded && styles.faded}>
-        {assignment.client}
-      </Text>
-      <View style={styles.badges}>
-        <StatusPill status={status} />
-        {pendingChange ? <ChangedBadge change={pendingChange} /> : null}
-      </View>
-    </View>
-  );
-  const side = (
-    <View style={[styles.side, faded && styles.faded]}>
-      <LicencePlate plate={assignment.bus.plate} />
-      <View
-        style={styles.passengers}
-        accessible
-        accessibilityLabel={t('row.passengers', { count: assignment.passengers })}
-      >
-        <MaterialDesignIcons
-          name="account-multiple"
-          size={theme.typography.label.lineHeight}
-          color={theme.colors.textMuted}
-        />
-        <Text variant="label" color="textMuted" style={styles.tabular}>
-          {assignment.passengers}
-        </Text>
-      </View>
-      <Text variant="caption" color="textMuted">
-        {assignment.id.toUpperCase()}
-      </Text>
-    </View>
-  );
 
   return (
     <Pressable
@@ -111,54 +57,68 @@ export function AssignmentRow({ assignment, showDay = false, onPress }: Assignme
         status: t(`common:status.${status}`),
       })}
       onPress={onPress}
-      style={({ pressed }) => [styles.root, stacked && styles.stacked, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.root, notice && styles.notice, pressed && styles.pressed]}
     >
-      {stacked ? (
-        <>
-          <View style={styles.stackedTop}>
-            {timeColumn}
-            {side}
-          </View>
-          {main}
-        </>
-      ) : (
-        <>
-          {timeColumn}
-          {main}
-          {side}
-        </>
-      )}
+      <View style={[styles.topLine, stacked && styles.stacked]}>
+        <View style={[styles.times, faded && styles.faded]}>
+          <BigTime time={startTime} size="row" />
+          <Text variant="title" color="textMuted" style={styles.tabular} numberOfLines={1}>
+            {`– ${endTime}`}
+          </Text>
+          {endOffset > 0 ? (
+            <Text variant="small" color="textMuted" style={styles.marker}>
+              {`+${endOffset}`}
+            </Text>
+          ) : null}
+        </View>
+        <Text variant="small" color="textMuted" numberOfLines={1} style={styles.bus}>
+          {showDay
+            ? `${formatDayLabel(operatorDayKey(start.time))} · ${assignment.bus.plate}`
+            : assignment.bus.plate}
+        </Text>
+      </View>
+      <View style={[styles.text, faded && styles.faded]}>
+        <Text variant="subtitle" numberOfLines={2} style={cancelled && styles.struck}>
+          {`${start.place} → ${end.place}`}
+        </Text>
+        <Text variant="caption" color="textMuted" numberOfLines={1}>
+          {`${assignment.client} · ${t('row.passengers', { count: assignment.passengers })}`}
+        </Text>
+      </View>
+      {tag ? <ChangedBadge kind={tag} /> : null}
+      <View style={styles.strip}>
+        <StopStrip stops={assignment.itinerary} status={status} now={now} />
+      </View>
     </Pressable>
   );
 }
 
 const useStyles = makeStyles((t) => ({
   root: {
-    flexDirection: 'row',
-    gap: t.spacing.md,
-    paddingVertical: t.spacing.lg,
-    paddingHorizontal: t.spacing.lg,
-    minHeight: t.tapTarget.action * 2,
-    borderBottomWidth: 1,
-    borderBottomColor: t.colors.border,
-    backgroundColor: t.colors.background,
-  },
-  pressed: { backgroundColor: t.colors.surface },
-  faded: { opacity: 0.55 },
-  // Natural width, never shrunk: tabular digits keep every row the same, and iOS draws the
-  // condensed face wider than the browser.
-  timeColumn: { flexShrink: 0, minWidth: t.spacing.xxl * 2 + t.spacing.sm, gap: t.spacing.xs },
-  struckText: { textDecorationLine: 'line-through' },
-  endTime: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs / 2 },
-  tabular: { fontVariant: ['tabular-nums'] },
-  main: { flex: 1, gap: t.spacing.xs },
-  stacked: { flexDirection: 'column' },
-  stackedTop: { flexDirection: 'row', justifyContent: 'space-between', width: '100%' },
-  badges: {
-    flexDirection: 'row',
+    marginHorizontal: t.spacing.lg,
+    marginBottom: t.spacing.md,
+    padding: t.spacing.lg,
     gap: t.spacing.xs,
-    marginTop: t.spacing.xs,
+    borderRadius: t.radius.lg,
+    borderCurve: 'continuous',
+    backgroundColor: t.colors.surface,
+    boxShadow: t.shadows.card,
   },
-  side: { alignItems: 'flex-end', gap: t.spacing.sm },
-  passengers: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs },
+  notice: { backgroundColor: t.colors.noticeSurface },
+  pressed: { opacity: 0.85, transform: [{ scale: 0.99 }] },
+  faded: { opacity: 0.6 },
+  topLine: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    justifyContent: 'space-between',
+    gap: t.spacing.md,
+  },
+  stacked: { flexDirection: 'column', alignItems: 'flex-start', gap: 0 },
+  times: { flexDirection: 'row', alignItems: 'baseline', gap: t.spacing.sm, flexShrink: 0 },
+  tabular: { fontVariant: ['tabular-nums'] },
+  marker: { marginLeft: -t.spacing.xs },
+  bus: { flexShrink: 1, fontVariant: ['tabular-nums'] },
+  text: { gap: t.spacing.xs / 2 },
+  struck: { textDecorationLine: 'line-through' },
+  strip: { marginTop: t.spacing.md },
 }));

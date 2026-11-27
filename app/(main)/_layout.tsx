@@ -15,11 +15,18 @@ export default function MainLayout() {
     <Stack
       screenOptions={{
         headerStyle: { backgroundColor: theme.colors.background },
-        headerTintColor: theme.colors.text,
+        headerTintColor: theme.colors.primary,
         headerTitleStyle: {
-          fontFamily: theme.typography.actionLabel.fontFamily,
-          fontSize: theme.typography.actionLabel.fontSize,
+          fontFamily: theme.typography.subtitle.fontFamily,
+          fontSize: theme.typography.subtitle.fontSize,
+          color: theme.colors.text,
         },
+        headerLargeStyle: { backgroundColor: theme.colors.background },
+        headerLargeTitleStyle: {
+          fontFamily: theme.typography.largeTitle.fontFamily,
+          color: theme.colors.text,
+        },
+        headerLargeTitleShadowVisible: false,
         headerShadowVisible: false,
         headerBackButtonDisplayMode: 'minimal',
         contentStyle: { backgroundColor: theme.colors.background },
@@ -30,6 +37,7 @@ export default function MainLayout() {
             <WebHeader
               title={typeof options.title === 'string' ? options.title : ''}
               onBack={back ? navigation.goBack : undefined}
+              large={options.headerLargeTitle}
               right={options.headerRight?.({ canGoBack: !!back, tintColor: theme.colors.text })}
             />
           ),
@@ -38,7 +46,12 @@ export default function MainLayout() {
     >
       <Stack.Screen
         name="index"
-        options={{ title: t('title'), headerRight: () => <ProfileButton /> }}
+        options={{
+          title: t('title'),
+          // iOS large title, collapsing on scroll; the web header mirrors it.
+          headerLargeTitle: true,
+          headerRight: () => <ProfileButton />,
+        }}
       />
       <Stack.Screen name="assignments/[id]" options={{ title: '' }} />
       <Stack.Screen name="profile/index" options={{ title: t('profile:title') }} />

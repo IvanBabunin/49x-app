@@ -26,7 +26,10 @@ export function ThemeModePicker() {
             onPress={() => setMode(option)}
             style={[styles.option, selected && styles.selected]}
           >
-            <Text variant="label" color={selected ? 'onPrimary' : 'text'}>
+            <Text
+              variant={selected ? 'subtitle' : 'label'}
+              color={selected ? 'primary' : 'textMuted'}
+            >
               {t(`theme.${option}`)}
             </Text>
           </Pressable>
@@ -39,16 +42,19 @@ export function ThemeModePicker() {
 const useStyles = makeStyles((t) => ({
   root: {
     flexDirection: 'row',
-    borderWidth: 1,
-    borderColor: t.colors.border,
+    padding: t.spacing.xs,
+    gap: t.spacing.xs,
     borderRadius: t.radius.md,
-    overflow: 'hidden',
+    borderCurve: 'continuous',
+    backgroundColor: t.colors.surfaceMuted,
   },
   option: {
     flex: 1,
-    minHeight: t.tapTarget.min,
+    minHeight: t.tapTarget.min - t.spacing.xs,
     alignItems: 'center',
     justifyContent: 'center',
+    borderRadius: t.radius.sm,
+    borderCurve: 'continuous',
   },
-  selected: { backgroundColor: t.colors.primary },
+  selected: { backgroundColor: t.colors.surface, boxShadow: t.shadows.card },
 }));

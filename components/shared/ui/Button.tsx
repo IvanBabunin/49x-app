@@ -6,7 +6,7 @@ import { Text } from './Text';
 
 type ButtonProps = Omit<PressableProps, 'children'> & {
   title: string;
-  /** `action` is the one amber "act now" control per screen: full width, thumb-zone height. */
+  /** `action` is the one green status control per screen: full width, thumb-zone height. */
   variant?: 'primary' | 'secondary' | 'ghost' | 'action';
   loading?: boolean;
 };
@@ -15,7 +15,7 @@ const TEXT_COLOR: Record<NonNullable<ButtonProps['variant']>, keyof Colors> = {
   primary: 'onPrimary',
   secondary: 'text',
   ghost: 'text',
-  action: 'onAction',
+  action: 'onPrimary',
 };
 
 export function Button({
@@ -49,9 +49,8 @@ export function Button({
         <ActivityIndicator color={theme.colors[textColor]} />
       ) : (
         <Text
-          variant={variant === 'action' ? 'actionLabel' : 'label'}
+          variant={variant === 'action' ? 'actionLabel' : 'subtitle'}
           color={textColor}
-
           numberOfLines={1}
         >
           {title}
@@ -66,18 +65,24 @@ const useStyles = makeStyles((t) => ({
     minHeight: t.tapTarget.min,
     paddingHorizontal: t.spacing.lg,
     borderRadius: t.radius.md,
+    borderCurve: 'continuous',
     alignItems: 'center',
     justifyContent: 'center',
   },
   primary: { backgroundColor: t.colors.primary },
-  secondary: { borderWidth: 1, borderColor: t.colors.border, backgroundColor: t.colors.surface },
+  secondary: {
+    borderWidth: 1,
+    borderColor: t.colors.border,
+    backgroundColor: t.colors.surface,
+  },
   ghost: { backgroundColor: 'transparent' },
   action: {
     alignSelf: 'stretch',
-    minHeight: t.tapTarget.action + t.spacing.sm,
+    minHeight: t.tapTarget.action + t.spacing.xs,
     paddingVertical: t.spacing.md,
-    backgroundColor: t.colors.action,
+    borderRadius: t.radius.lg,
+    backgroundColor: t.colors.primary,
   },
-  pressed: { opacity: 0.75 },
+  pressed: { opacity: 0.8 },
   disabled: { opacity: 0.45 },
 }));

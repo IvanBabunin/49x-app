@@ -30,9 +30,7 @@ export function ProfileButton() {
       onPress={() => router.push(ROUTES.PROFILE)}
       style={({ pressed }) => [styles.root, pressed && styles.pressed]}
     >
-      <Text variant="plate" style={styles.text}>
-        {initials(name)}
-      </Text>
+      <Text variant="small">{initials(name)}</Text>
     </Pressable>
   );
 }
@@ -44,9 +42,8 @@ const useStyles = makeStyles((t) => ({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: t.radius.full,
-    borderWidth: 1,
-    borderColor: t.colors.textMuted,
+    backgroundColor: t.colors.surface,
+    boxShadow: t.shadows.card,
   },
-  text: { letterSpacing: 0 },
-  pressed: { backgroundColor: t.colors.surface },
+  pressed: { backgroundColor: t.colors.surfaceMuted },
 }));

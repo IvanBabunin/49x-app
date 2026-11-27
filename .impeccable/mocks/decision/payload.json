@@ -1,0 +1,113 @@
+{
+  "title": "Choose the new look for Dispatch Driver",
+  "question": "The roll assigned the Depot Planning Board. Keep it, take the pick or the plain native standard, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "kind": "assigned",
+      "label": "Depot Planning Board",
+      "kicker": "THE ROLL",
+      "lineage": "the depot's magnetic planning board, where dispatch slides a coloured tile per job along its row",
+      "thesis": "Each assignment is a calm white tile with a colour strip for its job type; status is a five-step track the tile fills as the driver reports progress.",
+      "palette": ["#ECEEEA", "#FFFFFF", "#1C2321", "#2E8C7E", "#3D5CC4", "#C8462A"],
+      "materials": [
+        "whiteboard ground",
+        "white tiles with soft depth",
+        "colour strip per job type"
+      ],
+      "viewport": "Large title 'My shifts', a pinned cancellation notice, today's tiles with time, plate, place and a five-segment progress track; a white bottom sheet holds the next job and one big teal status button.",
+      "risk": "Tiles can drift toward a generic card list if the track and type strip are timid.",
+      "raised": [
+        {
+          "from": "challenger-saville",
+          "raise": "Nothing is labelled twice: no status pill and no ID on the row, the track says the status and the ID moves to details."
+        },
+        {
+          "from": "challenger-specimen",
+          "raise": "Hierarchy by scale alone: the time is the only large thing on a row, no badges stacked under it."
+        },
+        {
+          "from": "challenger-acetate",
+          "raise": "Each job type owns one full-strength hue used consistently on strip, track and button."
+        }
+      ],
+      "html": ".impeccable/mocks/decision/assigned.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "model-pick",
+      "kind": "pick",
+      "label": "Duty Card",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "the printed duty card drivers carry, amended by dispatch in red pen",
+      "thesis": "The day as one clean printed card; every dispatcher change appears as a red-pen correction over the old value until confirmed.",
+      "palette": ["#F6F7F8", "#FFFFFF", "#15181C", "#C8281E", "#0B6BCB"],
+      "materials": ["white card stock", "ink", "red pen amendment"],
+      "viewport": "Title 'Duty card' with the date, one card per day listing jobs as ruled lines, a changed time struck through with the new one in red handwriting, and a dark full-width button.",
+      "risk": "Familiar list layout; the handwriting accent can look gimmicky if overused.",
+      "html": ".impeccable/mocks/decision/model-pick.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "challenger-saville",
+      "kind": "challenger",
+      "catalogId": "brand-identity-canon-saville-catalog-sleeve",
+      "label": "Catalog Sleeve",
+      "verdict": "declined",
+      "lineage": "factory records catalog sleeves",
+      "palette": ["#0B0B0B", "#FFFFFF"],
+      "materials": ["matte black", "coded colour strip"],
+      "case": "Black and coded labels contradict the light, readable brief.",
+      "kept": "Nothing is labelled twice."
+    },
+    {
+      "id": "challenger-specimen",
+      "kind": "challenger",
+      "catalogId": "variable-font-specimen",
+      "label": "Type Specimen",
+      "verdict": "declined",
+      "lineage": "interactive type specimens",
+      "palette": ["#FAFAF8", "#111111"],
+      "materials": ["paper", "ink"],
+      "case": "Drivers do not identify with type foundry material.",
+      "kept": "Hierarchy by scale contrast alone."
+    },
+    {
+      "id": "challenger-acetate",
+      "kind": "challenger",
+      "catalogId": "rw-manual-acetate-tab-board",
+      "label": "Manual Tab Board",
+      "verdict": "declined",
+      "lineage": "boxed-software manuals with tab dividers",
+      "palette": ["#E8761F", "#F2C318", "#2E9E5B", "#2B4FC2"],
+      "materials": ["acetate leaf", "coloured divider board"],
+      "case": "Strong system, but the manual metaphor is foreign to drivers and loud for a calm app.",
+      "kept": "One full-strength hue per division, used consistently."
+    },
+    {
+      "id": "challenger-console",
+      "kind": "challenger",
+      "catalogId": "digital-design-canon-dark-first-developer-console",
+      "label": "Developer Console",
+      "verdict": "declined",
+      "lineage": "dark-first developer consoles",
+      "palette": ["#1E2125", "#8BD49C"],
+      "materials": ["graphite", "hairline seams"],
+      "case": "Dark and technical: exactly what the brief asks to leave behind.",
+      "kept": "Irreversible actions stand apart from their neighbours."
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Native iOS standard",
+    "thesis": "A plain grouped-list app in system type and system blue, executed cleanly.",
+    "palette": ["#F2F2F7", "#FFFFFF", "#000000", "#007AFF"],
+    "materials": ["grouped inset lists", "SF Pro"],
+    "viewport": "Large title, grouped Today / Tomorrow lists with time and place, a blue button at the bottom.",
+    "risk": "Correct but anonymous: the brief asks for something less generic.",
+    "html": ".impeccable/mocks/decision/canon.html",
+    "htmlFrame": "390x844"
+  }
+}

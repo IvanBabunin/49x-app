@@ -2,11 +2,8 @@ import {
   AtkinsonHyperlegibleNext_400Regular,
   AtkinsonHyperlegibleNext_600SemiBold,
   AtkinsonHyperlegibleNext_700Bold,
+  AtkinsonHyperlegibleNext_800ExtraBold,
 } from '@expo-google-fonts/atkinson-hyperlegible-next';
-import {
-  SofiaSansExtraCondensed_700Bold,
-  SofiaSansExtraCondensed_800ExtraBold,
-} from '@expo-google-fonts/sofia-sans-extra-condensed';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -29,11 +26,10 @@ export default function RootLayout() {
   // Keys are the family names in `fonts` (theme/tokens.ts). The icon font is loaded here so
   // icons render on web before first paint.
   const [fontsLoaded, fontError] = useFonts({
-    SofiaSansExtraCondensed_700Bold,
-    SofiaSansExtraCondensed_800ExtraBold,
     AtkinsonHyperlegibleNext_400Regular,
     AtkinsonHyperlegibleNext_600SemiBold,
     AtkinsonHyperlegibleNext_700Bold,
+    AtkinsonHyperlegibleNext_800ExtraBold,
     MaterialDesignIcons: require('@react-native-vector-icons/material-design-icons/fonts/MaterialDesignIcons.ttf'),
   });
 

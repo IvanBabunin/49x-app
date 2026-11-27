@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { Platform, ScrollView, View, type ViewStyle } from 'react-native';
+import { ScrollView, View, type ViewStyle } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { contentMaxWidth, makeStyles } from '@/theme';
@@ -42,20 +42,9 @@ export function Screen({
   );
 }
 
-const DOT_GRID = 6;
-
 const useStyles = makeStyles((t) => ({
-  // On wide screens (web, tablets) the app sits in a phone-width column on a dot-matrix board.
-  backdrop: {
-    flex: 1,
-    backgroundColor: t.colors.backdrop,
-    ...Platform.select<ViewStyle>({
-      web: {
-        backgroundImage: `radial-gradient(${t.colors.border} 1px, transparent 1.5px)`,
-        backgroundSize: `${DOT_GRID}px ${DOT_GRID}px`,
-      } as ViewStyle,
-    }),
-  },
+  // On wide screens (web, tablets) the app sits in a phone-width column on the same ground.
+  backdrop: { flex: 1, backgroundColor: t.colors.background },
   root: {
     flex: 1,
     width: '100%',

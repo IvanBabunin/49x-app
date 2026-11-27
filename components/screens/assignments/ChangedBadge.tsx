@@ -6,28 +6,28 @@ import { makeStyles } from '@/theme';
 import type { PendingChange } from '@/types/models/assignment';
 
 type ChangedBadgeProps = {
-  change: PendingChange;
+  kind: PendingChange['kind'];
 };
 
-/** Amber: an unacknowledged dispatcher change is something to act on. */
-export function ChangedBadge({ change }: ChangedBadgeProps) {
-  const { t } = useTranslation('assignments');
+/** One quiet red line: dispatch changed, added or cancelled this job. */
+export function ChangedBadge({ kind }: ChangedBadgeProps) {
+  const { t } = useTranslation(['assignments', 'common']);
   const styles = useStyles();
+  const label =
+    kind === 'added'
+      ? t('row.added')
+      : kind === 'cancelled'
+        ? t('common:status.cancelled')
+        : t('row.changed');
   return (
     <View style={styles.root}>
-      <Text variant="eyebrow" color="onAction" numberOfLines={1}>
-        {change.kind === 'added' ? t('row.added') : t('row.changed')}
+      <Text variant="small" color="notice" numberOfLines={1}>
+        {label}
       </Text>
     </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  root: {
-    alignSelf: 'flex-start',
-    paddingVertical: t.spacing.xs,
-    paddingHorizontal: t.spacing.sm,
-    borderRadius: t.radius.sm,
-    backgroundColor: t.colors.action,
-  },
+  root: { alignSelf: 'flex-start', marginTop: t.spacing.xs },
 }));

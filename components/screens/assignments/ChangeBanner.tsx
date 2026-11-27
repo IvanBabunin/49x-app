@@ -13,6 +13,8 @@ type ChangeBannerProps = {
   change: PendingChange;
   loading: boolean;
   error?: string | null;
+  /** False while the job's own status button is live, so the screen keeps one primary action. */
+  primary: boolean;
   onAcknowledge: () => void;
 };
 
@@ -23,7 +25,13 @@ const ICON = {
 } as const;
 
 /** A dispatcher change the driver has not confirmed yet: what changed, and Acknowledge. */
-export function ChangeBanner({ change, loading, error, onAcknowledge }: ChangeBannerProps) {
+export function ChangeBanner({
+  change,
+  loading,
+  error,
+  primary,
+  onAcknowledge,
+}: ChangeBannerProps) {
   const { t } = useTranslation('assignments');
   const styles = useStyles();
   const theme = useTheme();
@@ -34,19 +42,24 @@ export function ChangeBanner({ change, loading, error, onAcknowledge }: ChangeBa
         <MaterialDesignIcons
           name={ICON[change.kind]}
           size={theme.typography.subtitle.lineHeight}
-          color={theme.colors.action}
+          color={theme.colors.notice}
         />
-        <Text variant="subtitle" style={styles.grow}>
+        <Text variant="subtitle" color="notice" style={styles.grow}>
           {t(`change.${change.kind}`, { time: formatClock(change.changedAt) })}
         </Text>
       </View>
       {change.changes.length ? <ChangeDiff changes={change.changes} /> : null}
       {error ? (
-        <Text variant="label" color="danger">
+        <Text variant="label" color="notice">
           {error}
         </Text>
       ) : null}
-      <Button title={t('change.acknowledge')} loading={loading} onPress={onAcknowledge} />
+      <Button
+        title={t('change.acknowledge')}
+        variant={primary ? 'primary' : 'secondary'}
+        loading={loading}
+        onPress={onAcknowledge}
+      />
     </View>
   );
 }
@@ -55,10 +68,9 @@ const useStyles = makeStyles((t) => ({
   root: {
     gap: t.spacing.md,
     padding: t.spacing.lg,
-    borderRadius: t.radius.md,
-    borderWidth: 1,
-    borderColor: t.colors.action,
-    backgroundColor: t.colors.surface,
+    borderRadius: t.radius.lg,
+    borderCurve: 'continuous',
+    backgroundColor: t.colors.noticeSurface,
   },
   title: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm },
   grow: { flex: 1 },

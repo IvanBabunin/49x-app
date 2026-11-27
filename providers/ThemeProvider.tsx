@@ -1,3 +1,4 @@
+import { StatusBar } from 'expo-status-bar';
 import type { ReactNode } from 'react';
 import { useColorScheme } from 'react-native';
 import {
@@ -31,7 +32,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   return (
     <ThemeContext.Provider value={theme}>
-      <NavigationThemeProvider value={navigationTheme}>{children}</NavigationThemeProvider>
+      <NavigationThemeProvider value={navigationTheme}>
+        <StatusBar style={isDark ? 'light' : 'dark'} />
+        {children}
+      </NavigationThemeProvider>
     </ThemeContext.Provider>
   );
 }

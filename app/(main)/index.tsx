@@ -2,6 +2,7 @@ import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { InlineNotice } from '@/components/screens/assignments/InlineNotice';
 import { NextUpCard } from '@/components/screens/assignments/NextUpCard';
@@ -30,6 +31,7 @@ export default function AssignmentsScreen() {
   const notice = useChangeNotice(list.data);
   const [refreshing, setRefreshing] = useState(false);
   const [barHeight, setBarHeight] = useState(0);
+  const insets = useSafeAreaInsets();
 
   const open = (id: string) => router.push(ROUTES.ASSIGNMENT(id));
   const refresh = async () => {
@@ -77,7 +79,7 @@ export default function AssignmentsScreen() {
   const changed = notice.assignment;
 
   return (
-    <Screen padded={false}>
+    <Screen padded={false} edges={nextUp ? [] : ['bottom']}>
       <ScheduleList
         schedule={schedule}
         now={now}
@@ -108,12 +110,13 @@ export default function AssignmentsScreen() {
         }
       />
       {nextUp ? (
-        <View onLayout={(e) => setBarHeight(e.nativeEvent.layout.height)}>
+        <View onLayout={(e) => setBarHeight(e.nativeEvent.layout.height - insets.bottom)}>
           <NextUpCard
             assignment={nextUp}
             all={all}
             now={now}
             loading={step.pendingId === nextUp.id}
+            bottomInset={insets.bottom}
             onAdvance={() => step.advance(nextUp)}
             onOpen={open}
           />

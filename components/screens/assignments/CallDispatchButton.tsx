@@ -24,7 +24,7 @@ export function CallDispatchButton() {
       <MaterialDesignIcons
         name="phone-outline"
         size={theme.typography.subtitle.lineHeight}
-        color={theme.colors.text}
+        color={theme.colors.primary}
       />
     </Pressable>
   );
@@ -32,13 +32,12 @@ export function CallDispatchButton() {
 
 const useStyles = makeStyles((t) => ({
   root: {
-    width: t.tapTarget.min,
-    height: t.tapTarget.min - t.spacing.sm,
+    width: t.tapTarget.min - t.spacing.xs,
+    height: t.tapTarget.min - t.spacing.xs,
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: t.radius.full,
-    borderWidth: 1,
-    borderColor: t.colors.textMuted,
+    backgroundColor: t.colors.surface,
   },
-  pressed: { backgroundColor: t.colors.surface },
+  pressed: { backgroundColor: t.colors.surfaceMuted },
 }));

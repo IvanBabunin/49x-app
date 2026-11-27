@@ -44,7 +44,7 @@ export function StatusAction({
         <MaterialDesignIcons
           name="check-circle"
           size={theme.typography.subtitle.lineHeight}
-          color={theme.status.completed.fg}
+          color={theme.colors.primary}
         />
         <Text variant="subtitle" color="textMuted">
           {done ? t('action.completedAt', { time: formatClock(done.at) }) : t('action.completed')}
@@ -74,9 +74,11 @@ export function StatusAction({
         <MaterialDesignIcons
           name="arrow-up"
           size={theme.typography.subtitle.lineHeight}
-          color={theme.colors.action}
+          color={theme.colors.notice}
         />
-        <Text variant="label">{t('action.reviewFirst')}</Text>
+        <Text variant="label" color="notice">
+          {t('action.reviewFirst')}
+        </Text>
       </View>
     );
   }
@@ -114,11 +116,10 @@ const useStyles = makeStyles((t) => ({
     paddingHorizontal: t.spacing.lg,
   },
   blocked: {
-    borderRadius: t.radius.md,
-    borderWidth: 1,
-    borderColor: t.colors.border,
-    borderStyle: 'dashed',
+    borderRadius: t.radius.lg,
+    borderCurve: 'continuous',
+    backgroundColor: t.colors.surfaceMuted,
   },
   grow: { flex: 1 },
-  pressed: { backgroundColor: t.colors.surface },
+  pressed: { opacity: 0.75 },
 }));

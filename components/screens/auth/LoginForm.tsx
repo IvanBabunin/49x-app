@@ -1,18 +1,20 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { useTranslation } from 'react-i18next';
+import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
 import { Pressable, View } from 'react-native';
 
 import { FormInput } from '@/components/shared/forms';
 import { Button, Text } from '@/components/shared/ui';
 import { isApiError } from '@/helpers/api/errors';
 import { useLogin } from '@/hooks/api/auth/useLogin';
-import { makeStyles } from '@/theme';
+import { makeStyles, useTheme } from '@/theme';
 import { DEMO_LOGIN, loginSchema, type LoginForm as LoginFormValues } from '@/types/forms/login';
 
 export function LoginForm() {
   const { t } = useTranslation(['auth', 'common']);
   const styles = useStyles();
+  const theme = useTheme();
   const login = useLogin();
   const { control, handleSubmit, setValue } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -56,7 +58,7 @@ export function LoginForm() {
         onSubmitEditing={onSubmit}
       />
       {errorText ? (
-        <Text color="danger" accessibilityRole="alert">
+        <Text color="notice" accessibilityRole="alert">
           {errorText}
         </Text>
       ) : null}
@@ -66,10 +68,17 @@ export function LoginForm() {
         accessibilityRole="button"
         style={({ pressed }) => [styles.demo, pressed && styles.pressed]}
       >
-        <Text variant="label">{t('login.demo')}</Text>
-        <Text variant="caption" color="textMuted">
-          {t('login.demoHint', DEMO_LOGIN)}
-        </Text>
+        <MaterialDesignIcons
+          name="account-circle-outline"
+          size={theme.typography.title.lineHeight}
+          color={theme.colors.primary}
+        />
+        <View style={styles.demoText}>
+          <Text variant="label">{t('login.demo')}</Text>
+          <Text variant="caption" color="textMuted">
+            {t('login.demoHint', DEMO_LOGIN)}
+          </Text>
+        </View>
       </Pressable>
     </View>
   );
@@ -79,14 +88,17 @@ const useStyles = makeStyles((t) => ({
   root: { gap: t.spacing.lg },
   demo: {
     minHeight: t.tapTarget.min,
-    justifyContent: 'center',
-    gap: t.spacing.xs,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: t.spacing.md,
+    marginTop: t.spacing.sm,
     paddingVertical: t.spacing.md,
     paddingHorizontal: t.spacing.lg,
-    borderRadius: t.radius.md,
-    borderWidth: 1,
-    borderStyle: 'dashed',
-    borderColor: t.colors.border,
+    borderRadius: t.radius.lg,
+    borderCurve: 'continuous',
+    backgroundColor: t.colors.surface,
+    boxShadow: t.shadows.card,
   },
+  demoText: { flex: 1, gap: t.spacing.xs / 2 },
   pressed: { opacity: 0.7 },
 }));

@@ -1,62 +1,75 @@
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 
-import { LicencePlate, Text } from '@/components/shared/ui';
-import { makeStyles } from '@/theme';
+import { Text } from '@/components/shared/ui';
+import { makeStyles, stackedFontScale } from '@/theme';
 import type { Assignment } from '@/types/models/assignment';
 
 type DetailFactsProps = {
   assignment: Assignment;
 };
 
-/** Bus, load and client: what the driver checks at the depot. */
+/** Bus, load and client: what the driver checks at the depot, as calm label-value rows. */
 export function DetailFacts({ assignment }: DetailFactsProps) {
   const { t } = useTranslation('assignments');
   const styles = useStyles();
+  // Large system text: the value moves under its label and keeps the full width.
+  const stacked = useWindowDimensions().fontScale >= stackedFontScale;
+  const seats = t('details.seats', { seats: assignment.bus.seats });
+  const rows = [
+    { key: 'bus', label: t('details.bus'), value: assignment.bus.plate },
+    {
+      key: 'passengers',
+      label: t('details.passengers'),
+      value: `${assignment.passengers} ${seats}`,
+      a11y: `${t('details.passengers')}: ${assignment.passengers} ${seats}`,
+    },
+    { key: 'client', label: t('details.client'), value: assignment.client },
+  ];
 
   return (
     <View style={styles.root}>
-      <View style={styles.row}>
-        <View style={styles.cell}>
-          <Text variant="label" color="textMuted">
-            {t('details.bus')}
-          </Text>
-          <LicencePlate plate={assignment.bus.plate} />
-        </View>
+      {rows.map((row, index) => (
         <View
-          style={[styles.cell, styles.divided]}
+          key={row.key}
           accessible
-          accessibilityLabel={`${t('details.passengers')}: ${assignment.passengers} ${t('details.seats', { seats: assignment.bus.seats })}`}
+          accessibilityLabel={row.a11y ?? `${row.label}: ${row.value}`}
+          style={[styles.row, stacked && styles.stacked, index > 0 && styles.divided]}
         >
           <Text variant="label" color="textMuted">
-            {t('details.passengers')}
+            {row.label}
           </Text>
-          <View style={styles.load}>
-            <Text variant="plate" style={styles.big}>
-              {assignment.passengers}
-            </Text>
-            <Text variant="label" color="textMuted">
-              {t('details.seats', { seats: assignment.bus.seats })}
-            </Text>
-          </View>
+          <Text
+            variant="subtitle"
+            align={stacked ? 'left' : 'right'}
+            style={[styles.value, styles.tabular]}
+          >
+            {row.value}
+          </Text>
         </View>
-      </View>
-      <View style={styles.client}>
-        <Text variant="label" color="textMuted">
-          {t('details.client')}
-        </Text>
-        <Text variant="subtitle">{assignment.client}</Text>
-      </View>
+      ))}
     </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  root: { borderBottomWidth: 1, borderBottomColor: t.colors.border },
-  row: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: t.colors.border },
-  cell: { flex: 1, gap: t.spacing.sm, paddingVertical: t.spacing.md },
-  divided: { borderLeftWidth: 1, borderLeftColor: t.colors.border, paddingLeft: t.spacing.lg },
-  load: { flexDirection: 'row', alignItems: 'baseline', gap: t.spacing.xs },
-  big: { fontSize: t.typography.timeRow.fontSize, lineHeight: t.typography.timeRow.lineHeight },
-  client: { gap: t.spacing.xs, paddingVertical: t.spacing.md },
+  root: {
+    paddingHorizontal: t.spacing.lg,
+    borderRadius: t.radius.lg,
+    borderCurve: 'continuous',
+    backgroundColor: t.colors.surface,
+    boxShadow: t.shadows.card,
+  },
+  row: {
+    minHeight: t.tapTarget.min + t.spacing.xs,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: t.spacing.lg,
+    paddingVertical: t.spacing.md,
+  },
+  stacked: { flexDirection: 'column', alignItems: 'flex-start', gap: t.spacing.xs },
+  divided: { borderTopWidth: 1, borderTopColor: t.colors.border },
+  value: { flexShrink: 1 },
+  tabular: { fontVariant: ['tabular-nums'] },
 }));

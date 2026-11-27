@@ -47,7 +47,9 @@ const useStyles = makeStyles((t) => ({
     gap: t.spacing.md,
     padding: t.spacing.md,
     borderRadius: t.radius.lg,
+    borderCurve: 'continuous',
     backgroundColor: t.colors.inverse,
+    boxShadow: t.shadows.card,
   },
   text: { flex: 1 },
 }));

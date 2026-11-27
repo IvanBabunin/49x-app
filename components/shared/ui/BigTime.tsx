@@ -35,16 +35,11 @@ export function BigTime({
 
   return (
     <View accessible accessibilityRole="text" accessibilityLabel={spoken} style={styles.root}>
-      <Text
-        variant={size === 'hero' ? 'time' : 'timeRow'}
-        color={color}
-
-        numberOfLines={1}
-      >
+      <Text variant={size === 'hero' ? 'time' : 'timeRow'} color={color} numberOfLines={1}>
         {time}
       </Text>
       {dayOffset > 0 ? (
-        <Text variant="eyebrow" color={color} style={styles.marker}>
+        <Text variant="small" color="textMuted" style={styles.marker}>
           {`+${dayOffset}`}
         </Text>
       ) : null}

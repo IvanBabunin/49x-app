@@ -12,6 +12,8 @@ type SettingsItemProps = {
   accessory?: ReactNode;
   onPress?: () => void;
   disabled?: boolean;
+  /** A hairline above it, for every item after the first in a group card. */
+  divided?: boolean;
 };
 
 export function SettingsItem({
@@ -21,6 +23,7 @@ export function SettingsItem({
   accessory,
   onPress,
   disabled,
+  divided = false,
 }: SettingsItemProps) {
   const styles = useStyles();
   return (
@@ -29,7 +32,12 @@ export function SettingsItem({
       accessibilityHint={hint}
       onPress={onPress}
       disabled={disabled || !onPress}
-      style={({ pressed }) => [styles.root, pressed && styles.pressed, disabled && styles.disabled]}
+      style={({ pressed }) => [
+        styles.root,
+        divided && styles.divided,
+        pressed && styles.pressed,
+        disabled && styles.disabled,
+      ]}
     >
       <View style={styles.text}>
         <Text variant="label">{title}</Text>
@@ -48,14 +56,14 @@ const useStyles = makeStyles((t) => ({
   root: {
     minHeight: t.tapTarget.action,
     paddingVertical: t.spacing.md,
+    paddingHorizontal: t.spacing.lg,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: t.spacing.md,
-    borderBottomWidth: 1,
-    borderBottomColor: t.colors.border,
   },
-  text: { flex: 1, gap: t.spacing.xs },
-  pressed: { opacity: 0.6 },
+  divided: { borderTopWidth: 1, borderTopColor: t.colors.border },
+  text: { flex: 1, gap: t.spacing.xs / 2 },
+  pressed: { backgroundColor: t.colors.surfaceMuted },
   disabled: { opacity: 0.4 },
 }));

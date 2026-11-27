@@ -32,11 +32,19 @@
     "cancelled": "Cancelled",
     "a11y": "Status: {{status}}"
   },
-  "plate": {
-    "a11y": "Plate {{plate}}"
-  },
   "time": {
     "laterDay_one": "next day",
     "laterDay_other": "{{count}} days later"
+  },
+  "strip": {
+    "a11y": "Route from {{first}} to {{last}}, {{total}} stops. {{progress}}",
+    "progress": {
+      "not_started": "Not started",
+      "on_the_way": "Heading to {{stop}}",
+      "arrived_at_pickup": "At {{stop}}",
+      "in_progress": "Next stop {{stop}}",
+      "completed": "All stops done",
+      "cancelled": "Cancelled"
+    }
   }
 }

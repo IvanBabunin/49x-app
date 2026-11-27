@@ -22,7 +22,7 @@ type ScheduleListProps = {
 
 type Section = { key: string; title: string; date?: string; urgent: boolean; data: Assignment[] };
 
-/** The board: Needs attention pinned first, then Today (always) and the following days. */
+/** The day as cards: Needs attention pinned first, then Today (always) and the following days. */
 export function ScheduleList({
   schedule,
   now,
@@ -79,22 +79,31 @@ export function ScheduleList({
       renderSectionFooter={({ section }) =>
         section.data.length ? null : (
           <View style={styles.nothing}>
-            <Text color="textMuted">{t('days.nothingToday')}</Text>
+            <Text variant="label" color="textMuted">
+              {t('days.nothingToday')}
+            </Text>
           </View>
         )
       }
       renderItem={({ item, section }) => (
-        <AssignmentRow assignment={item} showDay={section.urgent} onPress={() => onOpen(item.id)} />
+        <AssignmentRow
+          assignment={item}
+          now={now}
+          showDay={section.urgent}
+          notice={section.urgent}
+          onPress={() => onOpen(item.id)}
+        />
       )}
       refreshControl={
         <RefreshControl
           refreshing={refreshing}
           onRefresh={onRefresh}
           tintColor={theme.colors.textMuted}
-          colors={[theme.colors.action]}
+          colors={[theme.colors.primary]}
         />
       }
       stickySectionHeadersEnabled
+      contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={styles.content}
     />
   );
@@ -103,9 +112,12 @@ export function ScheduleList({
 const useStyles = makeStyles((t) => ({
   content: { paddingBottom: t.spacing.xl },
   nothing: {
+    marginHorizontal: t.spacing.lg,
+    marginBottom: t.spacing.md,
     paddingVertical: t.spacing.lg,
     paddingHorizontal: t.spacing.lg,
-    borderBottomWidth: 1,
-    borderBottomColor: t.colors.border,
+    borderRadius: t.radius.lg,
+    borderWidth: 1,
+    borderColor: t.colors.border,
   },
 }));

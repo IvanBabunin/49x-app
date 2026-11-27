@@ -57,19 +57,21 @@ time zone instead of the operator's, a test fails.
 
 - **Sign in** with a phone number or an email and a password. Phone numbers can be typed with
   spaces, dashes or brackets. The check is mocked. The session survives restarts.
-- **My assignments** groups jobs by day in start-time order:
+- **My shifts** groups jobs by day in start-time order:
   - **Needs attention** (pinned at the top) holds jobs from earlier days that still need the
     driver: an unfinished job, or a change or cancellation not yet acknowledged.
   - **Today** is always shown, even when it is empty.
   - Later days follow.
-  - Every row shows the start time in large type, the end time with a `+1` when it falls after
-    midnight, the pickup, the client, the bus plate, the passenger count and the status.
+  - Every job is a card: the start time in large type, the end time with a `+1` when it falls
+    after midnight, the bus plate, "from → to", the client and passengers, and a **stop strip**:
+    a small line diagram of the job's stops that fills as the driver reports progress. The strip
+    is the status; there are no separate status badges on the list.
 - **Next up** is a panel at the bottom of the list, within thumb reach. It shows the active job,
   or the next one, with its status button. A driver can move a job to the next status from the
   list in one tap.
 - **Assignment details** shows:
   - pickup and drop-off times and places (tap a place to open maps);
-  - the bus plate, drawn as a licence plate;
+  - the bus plate;
   - passengers against seats;
   - the client;
   - the itinerary as a route line (passed stops are greyed out while a job is in progress);
@@ -126,15 +128,20 @@ These stand in for the dispatcher and the network:
 - **Demo dates follow the calendar.** The fixture's dates are moved so that its main day is
   always today. On a new day the mock data is rebuilt (you stay signed in), so the demo always has
   a Today section. The catch: statuses and acknowledgements are kept only within the same day.
-- **Design: a departure board.** The app is dark first, because shifts start at 5 am, and has a
-  Day theme for sunlight:
-  - Times use a condensed face with fixed-width digits (Sofia Sans Extra Condensed).
-  - Body text uses Atkinson Hyperlegible Next, a face designed for legibility.
-  - Rows are separated by thin lines, not drawn as cards.
-  - Amber is used only for "act now".
-  - Status colours are muted, and every status also has an icon and a label, so colour is never
-    the only signal.
-  - Tap targets are at least 48 pt; status buttons are 64 pt.
+- **Design: the route strip.** The look borrows from the line diagram above a bus's doors,
+  which shows every stop and where you are. It is calm and light, with a night theme of the same
+  design:
+  - White cards on a soft grey-green ground; one green for progress and the single primary
+    button; a soft red only for dispatcher changes and cancellations.
+  - One typeface, Atkinson Hyperlegible Next, designed for legibility, with fixed-width digits
+    for every time.
+  - Each job's stops are drawn as a strip that fills as the job progresses; the details screen
+    shows the same strip vertically as the itinerary. Colour is never the only signal: the
+    strip has a spoken summary, and statuses also have labels.
+  - Rows carry less: no badges, IDs or icons on the list.
+  - Tap targets are at least 48 pt; the status button is full width in the thumb zone.
+  - An earlier version was a dark "departure board" with amber and condensed type. I replaced
+    it because it read as a generic template.
 - **One action per screen.** The status button is the only large control at the bottom. Calling
   dispatch is a separate icon at the top, so a gloved mis-tap cannot place a call.
 - **English only.** I removed the template's second language; every string still goes through
@@ -167,7 +174,7 @@ hooks/api/                TanStack Query hooks (schedule, status, acknowledge, d
 helpers/assignment/       status rules and schedule grouping (pure, tested)
 helpers/format/           operator-time-zone date helpers
 helpers/api/mock/         the mock server: adapter, routes, persisted state, scenarios, fixtures
-components/shared/        design system: LicencePlate, StatusPill, BigTime, Snackbar, …
+components/shared/        design system: StopStrip, StatusPill, BigTime, Snackbar, …
 components/screens/       components used by one section
 types/models/             the API contract (hand-written)
 ```

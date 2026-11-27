@@ -2,6 +2,7 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AssignmentDetails } from '@/components/screens/assignments/AssignmentDetails';
 import { CallDispatchButton } from '@/components/screens/assignments/CallDispatchButton';
@@ -10,6 +11,7 @@ import { StatusAction } from '@/components/screens/assignments/StatusAction';
 import { EmptyState, ErrorState, Screen } from '@/components/shared/layout';
 import { Button, Snackbar } from '@/components/shared/ui';
 import { isApiError } from '@/helpers/api/errors';
+import { isActive } from '@/helpers/assignment/status';
 import { ROUTES } from '@/helpers/routes';
 import { useAcknowledgeChange } from '@/hooks/api/assignments/useAcknowledgeChange';
 import { useAssignments } from '@/hooks/api/assignments/useAssignments';
@@ -29,6 +31,7 @@ export default function AssignmentScreen() {
   const step = useStatusStep(all);
   const acknowledge = useAcknowledgeChange();
   const [barHeight, setBarHeight] = useState(0);
+  const insets = useSafeAreaInsets();
 
   const header = (
     <Stack.Screen
@@ -82,8 +85,11 @@ export default function AssignmentScreen() {
         : t('change.failed')
     : null;
 
+  const hasBar = assignment.status !== 'cancelled';
+
   return (
-    <Screen padded={false}>
+    // The bar's white sheet runs under the home indicator, so it takes the bottom inset itself.
+    <Screen padded={false} edges={hasBar ? [] : ['bottom']}>
       {header}
       <ScrollView contentContainerStyle={styles.content}>
         {change ? (
@@ -91,6 +97,7 @@ export default function AssignmentScreen() {
             change={change}
             loading={acknowledge.isPending}
             error={ackError}
+            primary={!isActive(assignment.status)}
             onAcknowledge={() =>
               acknowledge.mutate({ id: assignment.id, revision: change.revision })
             }
@@ -98,8 +105,11 @@ export default function AssignmentScreen() {
         ) : null}
         <AssignmentDetails assignment={assignment} now={now} />
       </ScrollView>
-      {assignment.status !== 'cancelled' ? (
-        <View style={styles.bar} onLayout={(e) => setBarHeight(e.nativeEvent.layout.height)}>
+      {hasBar ? (
+        <View
+          style={[styles.bar, { paddingBottom: styles.bar.paddingBottom + insets.bottom }]}
+          onLayout={(e) => setBarHeight(e.nativeEvent.layout.height - insets.bottom)}
+        >
           <StatusAction
             assignment={assignment}
             all={all}
@@ -109,7 +119,7 @@ export default function AssignmentScreen() {
           />
         </View>
       ) : null}
-      <Snackbar {...step.snackbar} offset={assignment.status !== 'cancelled' ? barHeight : 0} />
+      <Snackbar {...step.snackbar} offset={hasBar ? barHeight : 0} />
     </Screen>
   );
 }
@@ -119,10 +129,12 @@ const useStyles = makeStyles((t) => ({
   content: { padding: t.spacing.lg, gap: t.spacing.lg, paddingBottom: t.spacing.xxl },
   bar: {
     paddingHorizontal: t.spacing.lg,
-    paddingTop: t.spacing.md,
+    paddingTop: t.spacing.lg,
     paddingBottom: t.spacing.lg,
-    borderTopWidth: 1,
-    borderTopColor: t.colors.border,
-    backgroundColor: t.colors.background,
+    borderTopLeftRadius: t.radius.xl,
+    borderTopRightRadius: t.radius.xl,
+    borderCurve: 'continuous',
+    backgroundColor: t.colors.surface,
+    boxShadow: t.shadows.sheet,
   },
 }));

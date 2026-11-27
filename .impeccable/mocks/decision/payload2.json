@@ -1,0 +1,46 @@
+{
+  "title": "Choose the new look for Dispatch Driver",
+  "question": "Safer hand: three familiar directions and the plain driver-app standard. Pick one, or re-roll.",
+  "followup": true,
+  "options": [
+    {
+      "id": "timetable",
+      "kind": "grounded",
+      "label": "Stop Timetable",
+      "lineage": "the printed timetable at every bus stop: bold hours in a column, minutes beside them",
+      "thesis": "The driver's day set in timetable rhythm: a bold blue hour column, each job's minutes and pickup beside it, white and quiet.",
+      "palette": ["#FFFFFF", "#14213D", "#1D4ED8", "#5C6B82", "#B42318"],
+      "materials": ["white sheet", "one transit blue", "hairline rules"],
+      "viewport": "Title and date, Today with jobs grouped under bold hour numbers on a blue rule, minutes + pickup per line, a quiet changed notice in red, white bottom bar with one blue status button.",
+      "risk": "Very calm; the hour column is the only signature, so spacing and type must be exact.",
+      "html": ".impeccable/mocks/decision/timetable.html",
+      "htmlFrame": "390x844"
+    },
+    {
+      "id": "routestrip",
+      "kind": "grounded",
+      "label": "Route Strip",
+      "lineage": "the line diagram above the bus doors showing every stop and where you are",
+      "thesis": "Soft grey-green ground, white cards; each job carries its stops as a small line diagram that fills as the driver reports status.",
+      "palette": ["#F4F6F5", "#FFFFFF", "#17211D", "#0F7B5F", "#D3DAD7", "#9C2A12"],
+      "materials": ["white cards", "line diagram", "one green"],
+      "viewport": "Title, a soft red notice for a cancellation, Today with two cards: time range, plate, 'from → to', client, and a stop strip with the current position glowing; one green button pinned at the bottom.",
+      "risk": "Cards are familiar; the strip has to stay small or rows get busy again.",
+      "html": ".impeccable/mocks/decision/routestrip.html",
+      "htmlFrame": "390x844"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "canon": true,
+  "canonCard": {
+    "kind": "canon",
+    "label": "Driver-app standard (Uber Driver, Bolt Driver)",
+    "thesis": "White screen, black type, a black 'next job' block and a plain list; system font, black primary button.",
+    "palette": ["#FFFFFF", "#000000", "#757575", "#F0F0F0"],
+    "materials": ["system type", "black hero block", "plain list"],
+    "viewport": "'Today' title, a black card with the next job's big time and place, 'Later today' list, black button at the bottom.",
+    "risk": "Clean and trusted, but looks like every ride-hailing driver app.",
+    "html": ".impeccable/mocks/decision/canon-driver.html",
+    "htmlFrame": "390x844"
+  }
+}

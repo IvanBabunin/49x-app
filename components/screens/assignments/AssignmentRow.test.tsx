@@ -3,20 +3,26 @@ import '@/i18n';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
 import { makeAssignment } from '@/helpers/assignment/test-utils';
+import type { Assignment } from '@/types/models/assignment';
 
 import { AssignmentRow } from './AssignmentRow';
 
+const NOW = new Date('2026-12-02T04:55:00+01:00');
+const renderRow = (assignment: Assignment, onPress = jest.fn()) =>
+  render(<AssignmentRow assignment={assignment} now={NOW} onPress={onPress} />);
+
 describe('AssignmentRow', () => {
-  it('shows start time, client, plate, passengers and status', () => {
+  it('shows the time range, plate, route, client, passengers and status strip', () => {
     const onPress = jest.fn();
-    render(<AssignmentRow assignment={makeAssignment()} onPress={onPress} />);
+    renderRow(makeAssignment(), onPress);
 
     expect(screen.getByText('05:20')).toBeTruthy();
-    expect(screen.getByText('Northfield Manufacturing')).toBeTruthy();
+    expect(screen.getByText('– 06:10')).toBeTruthy();
     expect(screen.getByText('ABC-123')).toBeTruthy();
-    expect(screen.getByText('42')).toBeTruthy();
-    expect(screen.getByText('Not started')).toBeTruthy();
-    fireEvent.press(screen.getByText('Central Bus Station, Bay 4'));
+    expect(screen.getByText('Northfield Manufacturing · 42 passengers')).toBeTruthy();
+    expect(screen.getByLabelText(/^Route from .*Not started$/)).toBeTruthy();
+    expect(screen.getByTestId('stop-dot-0-upcoming')).toBeTruthy();
+    fireEvent.press(screen.getByText('Central Bus Station, Bay 4 → Northfield Plant, Gate 2'));
     expect(onPress).toHaveBeenCalled();
   });
 
@@ -25,14 +31,14 @@ describe('AssignmentRow', () => {
       start: { time: '2026-12-02T23:40:00+01:00', place: 'Central Bus Station, Bay 1' },
       end: { time: '2026-12-03T00:55:00+01:00', place: 'Harbor Depot' },
     });
-    render(<AssignmentRow assignment={assignment} onPress={jest.fn()} />);
+    renderRow(assignment);
 
-    expect(screen.getByText('00:55')).toBeTruthy();
+    expect(screen.getByText('– 00:55')).toBeTruthy();
     expect(screen.getByText('+1')).toBeTruthy();
   });
 
   it('shows no +1 when the job ends the same day', () => {
-    render(<AssignmentRow assignment={makeAssignment()} onPress={jest.fn()} />);
+    renderRow(makeAssignment());
     expect(screen.queryByText('+1')).toBeNull();
   });
 
@@ -51,15 +57,15 @@ describe('AssignmentRow', () => {
         ],
       },
     });
-    render(<AssignmentRow assignment={assignment} onPress={jest.fn()} />);
+    renderRow(assignment);
     expect(screen.getByText('Changed')).toBeTruthy();
   });
 
-  it('stamps a cancelled job', () => {
-    render(
-      <AssignmentRow assignment={makeAssignment({ status: 'cancelled' })} onPress={jest.fn()} />,
-    );
-    expect(screen.getByText('Cancelled')).toBeTruthy();
-    expect(screen.getByTestId('status-icon-cancelled')).toBeTruthy();
+  it('stamps a cancelled job with one tag and a struck red strip', () => {
+    renderRow(makeAssignment({ status: 'cancelled' }));
+
+    expect(screen.getAllByText('Cancelled')).toHaveLength(1);
+    expect(screen.getByLabelText(/^Route from .*Cancelled$/)).toBeTruthy();
+    expect(screen.getByTestId('stop-dot-0-cancelled')).toBeTruthy();
   });
 });

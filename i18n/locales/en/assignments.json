@@ -1,5 +1,5 @@
 {
-  "title": "My assignments",
+  "title": "My shifts",
   "profileButton": "Profile, {{name}}",
   "days": {
     "today": "Today",
@@ -16,7 +16,8 @@
     "a11y": "{{time}} to {{end}}, {{place}}, {{client}}, {{status}}",
     "changed": "Changed",
     "added": "New",
-    "passengers": "{{count}} passengers"
+    "passengers_one": "{{count}} passenger",
+    "passengers_other": "{{count}} passengers"
   },
   "nextUp": {
     "title": "Next up",
@@ -81,7 +82,7 @@
   "notFound": {
     "title": "Assignment not found",
     "description": "Dispatch may have removed it from your schedule.",
-    "back": "Back to my assignments"
+    "back": "Back to my shifts"
   },
   "change": {
     "updated": "Changed by dispatch at {{time}}",

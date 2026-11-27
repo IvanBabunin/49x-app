@@ -34,15 +34,17 @@ export function AssignmentDetails({ assignment, now }: AssignmentDetailsProps) {
       <TripTimes start={assignment.start} end={assignment.end} onOpenPlace={openPlace} />
       <DetailFacts assignment={assignment} />
       <View style={styles.section}>
-        <Text variant="subtitle" accessibilityRole="header">
+        <Text variant="title" accessibilityRole="header">
           {t('details.route')}
         </Text>
-        <RouteLine
-          stops={assignment.itinerary}
-          startTime={assignment.start.time}
-          status={assignment.status}
-          now={now}
-        />
+        <View style={styles.card}>
+          <RouteLine
+            stops={assignment.itinerary}
+            startTime={assignment.start.time}
+            status={assignment.status}
+            now={now}
+          />
+        </View>
       </View>
       <StatusLog events={assignment.statusHistory} />
     </View>
@@ -52,5 +54,13 @@ export function AssignmentDetails({ assignment, now }: AssignmentDetailsProps) {
 const useStyles = makeStyles((t) => ({
   root: { gap: t.spacing.lg },
   statusRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: t.spacing.md },
-  section: { gap: t.spacing.sm },
+  section: { gap: t.spacing.sm, marginTop: t.spacing.sm },
+  card: {
+    paddingVertical: t.spacing.sm,
+    paddingHorizontal: t.spacing.lg,
+    borderRadius: t.radius.lg,
+    borderCurve: 'continuous',
+    backgroundColor: t.colors.surface,
+    boxShadow: t.shadows.card,
+  },
 }));

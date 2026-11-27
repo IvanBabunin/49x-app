@@ -18,7 +18,7 @@ export function StatusLog({ events }: StatusLogProps) {
 
   return (
     <View style={styles.root}>
-      <Text variant="subtitle" accessibilityRole="header">
+      <Text variant="title" accessibilityRole="header">
         {t('details.log')}
       </Text>
       {events.map((event) => (
@@ -36,7 +36,7 @@ export function StatusLog({ events }: StatusLogProps) {
 }
 
 const useStyles = makeStyles((t) => ({
-  root: { gap: t.spacing.xs },
+  root: { gap: t.spacing.sm, marginTop: t.spacing.sm },
   row: { flexDirection: 'row', gap: t.spacing.md },
-  time: { width: t.spacing.xxl * 2, fontVariant: ['tabular-nums'] },
+  time: { width: t.spacing.xxl * 2 - t.spacing.xs, fontVariant: ['tabular-nums'] },
 }));

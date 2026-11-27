@@ -2,9 +2,9 @@ import { View } from 'react-native';
 
 import { makeStyles } from '@/theme';
 
-const ROWS = [0, 1, 2, 3];
+const CARDS = [0, 1, 2];
 
-/** Board-shaped placeholder while the first schedule loads. */
+/** Card-shaped placeholder while the first schedule loads. */
 export function ScheduleSkeleton() {
   const styles = useStyles();
   return (
@@ -12,14 +12,15 @@ export function ScheduleSkeleton() {
       <View style={styles.header}>
         <View style={[styles.block, styles.headerBlock]} />
       </View>
-      {ROWS.map((row) => (
-        <View key={row} style={styles.row}>
-          <View style={[styles.block, styles.time]} />
-          <View style={styles.main}>
-            <View style={[styles.block, styles.line]} />
-            <View style={[styles.block, styles.shortLine]} />
+      {CARDS.map((card) => (
+        <View key={card} style={styles.card}>
+          <View style={styles.topLine}>
+            <View style={[styles.block, styles.time]} />
+            <View style={[styles.block, styles.plate]} />
           </View>
-          <View style={[styles.block, styles.plate]} />
+          <View style={[styles.block, styles.line]} />
+          <View style={[styles.block, styles.shortLine]} />
+          <View style={[styles.block, styles.strip]} />
         </View>
       ))}
     </View>
@@ -28,24 +29,26 @@ export function ScheduleSkeleton() {
 
 const useStyles = makeStyles((t) => ({
   header: {
-    paddingTop: t.spacing.xl,
+    paddingTop: t.spacing.lg,
     paddingBottom: t.spacing.sm,
-    paddingHorizontal: t.spacing.lg,
-    borderBottomWidth: 1,
-    borderBottomColor: t.colors.border,
+    paddingHorizontal: t.spacing.lg + t.spacing.xs,
   },
-  block: { backgroundColor: t.colors.surface, borderRadius: t.radius.sm },
-  headerBlock: { width: t.spacing.xxl * 3, height: t.typography.actionLabel.lineHeight },
-  row: {
-    flexDirection: 'row',
-    gap: t.spacing.md,
+  block: { backgroundColor: t.colors.surfaceMuted, borderRadius: t.radius.sm },
+  headerBlock: { width: t.spacing.xxl * 4, height: t.typography.label.lineHeight },
+  card: {
+    marginHorizontal: t.spacing.lg,
+    marginBottom: t.spacing.md,
     padding: t.spacing.lg,
-    borderBottomWidth: 1,
-    borderBottomColor: t.colors.border,
+    gap: t.spacing.sm,
+    borderRadius: t.radius.lg,
+    borderCurve: 'continuous',
+    backgroundColor: t.colors.surface,
+    boxShadow: t.shadows.card,
   },
-  time: { width: t.spacing.xxl * 2 + t.spacing.sm, height: t.typography.timeRow.lineHeight },
-  main: { flex: 1, gap: t.spacing.sm },
-  line: { height: t.typography.subtitle.lineHeight },
-  shortLine: { width: '60%', height: t.typography.caption.lineHeight },
-  plate: { width: t.spacing.xxl * 3, height: t.typography.plate.lineHeight + t.spacing.xs },
+  topLine: { flexDirection: 'row', justifyContent: 'space-between' },
+  time: { width: t.spacing.xxl * 4, height: t.typography.timeRow.lineHeight },
+  plate: { width: t.spacing.xxl * 2, height: t.typography.small.lineHeight },
+  line: { width: '80%', height: t.typography.subtitle.lineHeight },
+  shortLine: { width: '50%', height: t.typography.caption.lineHeight },
+  strip: { marginTop: t.spacing.md, height: t.stopStrip.line },
 }));

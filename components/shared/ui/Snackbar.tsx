@@ -36,7 +36,7 @@ export function Snackbar({ visible, message, actionLabel, onAction, offset = 0 }
           hitSlop={spacing.sm}
           style={({ pressed }) => [styles.action, pressed && styles.pressed]}
         >
-          <Text variant="subtitle" color="onInverse">
+          <Text variant="subtitle" color="onInverse" style={styles.actionText}>
             {actionLabel}
           </Text>
         </Pressable>
@@ -57,8 +57,10 @@ const useStyles = makeStyles((t) => ({
     paddingLeft: t.spacing.lg,
     paddingRight: t.spacing.sm,
     minHeight: t.tapTarget.action + t.spacing.sm,
-    borderRadius: t.radius.md,
+    borderRadius: t.radius.lg,
+    borderCurve: 'continuous',
     backgroundColor: t.colors.inverse,
+    boxShadow: t.shadows.card,
   },
   message: { flex: 1 },
   action: {
@@ -68,8 +70,7 @@ const useStyles = makeStyles((t) => ({
     alignItems: 'center',
     justifyContent: 'center',
     borderRadius: t.radius.sm,
-    borderWidth: 1,
-    borderColor: t.colors.onInverse,
   },
+  actionText: { textDecorationLine: 'underline' },
   pressed: { opacity: 0.7 },
 }));

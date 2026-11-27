@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
-import { BigTime, LicencePlate, StatusPill, Text } from '@/components/shared/ui';
+import { BigTime, Text } from '@/components/shared/ui';
 import { isActive } from '@/helpers/assignment/status';
 import { dayDiff, formatClock } from '@/helpers/format/assignment-time';
 import { makeStyles } from '@/theme';
@@ -15,6 +15,8 @@ type NextUpCardProps = {
   all: readonly Assignment[];
   now: Date;
   loading?: boolean;
+  /** The sheet runs under the home indicator, so it pads itself by the bottom inset. */
+  bottomInset?: number;
   onAdvance: () => void;
   onOpen: (id: string) => void;
 };
@@ -27,12 +29,21 @@ const COUNTDOWN_MAX_MINUTES = 12 * 60;
  * The job to do now, pinned in the thumb zone with its status step: from launch, a status
  * update is one tap. Tapping the summary opens the details.
  */
-export function NextUpCard({ assignment, all, now, loading, onAdvance, onOpen }: NextUpCardProps) {
+export function NextUpCard({
+  assignment,
+  all,
+  now,
+  loading,
+  bottomInset = 0,
+  onAdvance,
+  onOpen,
+}: NextUpCardProps) {
   const { t } = useTranslation('assignments');
   const styles = useStyles();
   const { start, end, pendingChange } = assignment;
   const minutes = Math.round((Date.parse(start.time) - now.getTime()) / MINUTE_MS);
   const id = assignment.id.toUpperCase();
+  const endOffset = dayDiff(start.time, end.time);
 
   const when = isActive(assignment.status)
     ? t('nextUp.now')
@@ -48,40 +59,29 @@ export function NextUpCard({ assignment, all, now, loading, onAdvance, onOpen }:
           : null;
 
   return (
-    <View style={styles.root}>
+    <View style={[styles.root, { paddingBottom: styles.root.paddingBottom + bottomInset }]}>
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t('nextUp.open', { id })}
         onPress={() => onOpen(assignment.id)}
         style={({ pressed }) => [styles.summary, pressed && styles.pressed]}
       >
-        <View style={styles.topLine}>
-          <Text variant="label" color="textMuted">
+        <BigTime
+          time={formatClock(start.time)}
+          accessibilityLabel={t('details.pickup')}
+          size="hero"
+        />
+        <View style={styles.place}>
+          <Text variant="label" color="textMuted" numberOfLines={1}>
             {[t('nextUp.title'), when].filter(Boolean).join(' · ')}
           </Text>
-          <Text variant="label" color="textMuted" style={styles.id}>
-            {id}
+          <Text variant="subtitle" numberOfLines={2}>
+            {start.place}
           </Text>
-        </View>
-        <View style={styles.body}>
-          <BigTime
-            time={formatClock(start.time)}
-            accessibilityLabel={t('details.pickup')}
-            size="hero"
-          />
-          <View style={styles.place}>
-            <Text variant="subtitle" numberOfLines={2}>
-              {start.place}
-            </Text>
-            <Text variant="caption" color="textMuted" numberOfLines={1}>
-              {`→ ${formatClock(end.time)}${dayDiff(start.time, end.time) > 0 ? ' +1' : ''} · ${end.place}`}
-            </Text>
-          </View>
-        </View>
-        <View style={styles.meta}>
-          <LicencePlate plate={assignment.bus.plate} />
-          <StatusPill status={assignment.status} />
-          {pendingChange ? <ChangedBadge change={pendingChange} /> : null}
+          <Text variant="caption" color="textMuted" numberOfLines={1}>
+            {`→ ${formatClock(end.time)}${endOffset > 0 ? ` +${endOffset}` : ''} · ${end.place}`}
+          </Text>
+          {pendingChange ? <ChangedBadge kind={pendingChange.kind} /> : null}
         </View>
       </Pressable>
       <StatusAction
@@ -98,19 +98,23 @@ export function NextUpCard({ assignment, all, now, loading, onAdvance, onOpen }:
 
 const useStyles = makeStyles((t) => ({
   root: {
-    gap: t.spacing.md,
-    paddingTop: t.spacing.md,
+    gap: t.spacing.lg,
+    paddingTop: t.spacing.xl,
     paddingBottom: t.spacing.lg,
     paddingHorizontal: t.spacing.lg,
-    borderTopWidth: 2,
-    borderTopColor: t.colors.text,
+    borderTopLeftRadius: t.radius.xl,
+    borderTopRightRadius: t.radius.xl,
+    borderCurve: 'continuous',
     backgroundColor: t.colors.surface,
+    boxShadow: t.shadows.sheet,
   },
-  summary: { gap: t.spacing.sm, borderRadius: t.radius.md },
+  summary: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: t.spacing.lg,
+    borderRadius: t.radius.md,
+  },
   pressed: { opacity: 0.75 },
-  topLine: { flexDirection: 'row', alignItems: 'center' },
-  id: { marginLeft: 'auto' },
-  body: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.md },
-  place: { flex: 1, gap: t.spacing.xs },
-  meta: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: t.spacing.sm },
+  place: { flex: 1, minWidth: t.spacing.xxl * 5, gap: t.spacing.xs / 2 },
 }));

@@ -14,7 +14,7 @@ export function EmptyState({ title, description, action }: EmptyStateProps) {
   const styles = useStyles();
   return (
     <View style={styles.root}>
-      <Text variant="subtitle" align="center">
+      <Text variant="title" align="center" accessibilityRole="header">
         {title}
       </Text>
       {description ? (
@@ -22,7 +22,7 @@ export function EmptyState({ title, description, action }: EmptyStateProps) {
           {description}
         </Text>
       ) : null}
-      {action}
+      {action ? <View style={styles.actions}>{action}</View> : null}
     </View>
   );
 }
@@ -32,7 +32,8 @@ const useStyles = makeStyles((t) => ({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: t.spacing.md,
+    gap: t.spacing.sm,
     padding: t.spacing.xl,
   },
+  actions: { alignSelf: 'stretch', gap: t.spacing.sm, marginTop: t.spacing.lg },
 }));

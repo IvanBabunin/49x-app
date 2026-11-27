@@ -43,16 +43,18 @@ export default function ProfileScreen() {
       <Screen scroll contentStyle={styles.content}>
         {user ? <ProfileHeader user={user} /> : null}
         <View style={styles.section}>
-          <Text variant="eyebrow" color="textMuted">
+          <Text variant="small" color="textMuted" accessibilityRole="header" style={styles.inset}>
             {t('appearance')}
           </Text>
           <ThemeModePicker />
         </View>
-        <SettingsItem
-          title={t('version.title')}
-          value={version}
-          onPress={() => void update.check()}
-        />
+        <View style={styles.card}>
+          <SettingsItem
+            title={t('version.title')}
+            value={version}
+            onPress={() => void update.check()}
+          />
+        </View>
         <Button
           title={t('logout')}
           variant="secondary"
@@ -67,6 +69,14 @@ export default function ProfileScreen() {
 }
 
 const useStyles = makeStyles((t) => ({
-  content: { gap: t.spacing.xl },
+  content: { gap: t.spacing.xl, paddingBottom: t.spacing.xxl },
   section: { gap: t.spacing.sm },
+  inset: { paddingHorizontal: t.spacing.lg },
+  card: {
+    borderRadius: t.radius.lg,
+    borderCurve: 'continuous',
+    backgroundColor: t.colors.surface,
+    boxShadow: t.shadows.card,
+    overflow: 'hidden',
+  },
 }));

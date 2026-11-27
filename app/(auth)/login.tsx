@@ -12,7 +12,7 @@ export default function LoginScreen() {
   return (
     <Screen scroll edges={['top', 'bottom']}>
       <View style={styles.header}>
-        <Text variant="display" accessibilityRole="header">
+        <Text variant="largeTitle" accessibilityRole="header">
           {t('login.title')}
         </Text>
         <Text color="textMuted">{t('login.subtitle')}</Text>
@@ -25,10 +25,7 @@ export default function LoginScreen() {
 const useStyles = makeStyles((t) => ({
   header: {
     gap: t.spacing.sm,
-    paddingTop: t.spacing.xxl,
+    paddingTop: t.spacing.xxl * 2,
     paddingBottom: t.spacing.xl,
-    marginBottom: t.spacing.xl,
-    borderBottomWidth: 1,
-    borderBottomColor: t.colors.border,
   },
 }));

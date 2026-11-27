@@ -8,25 +8,25 @@ type DayHeaderProps = {
   /** Date next to a relative title ("Today · Fri 27 Nov"). */
   date?: string;
   count?: string;
-  /** Needs attention: amber rule and title. */
+  /** Needs attention: the label in the notice red. */
   urgent?: boolean;
 };
 
-/** A board section header: the day in display type, the job count right-aligned. */
+/** A calm section label: the day on the left, the job count on the right. */
 export function DayHeader({ title, date, count, urgent = false }: DayHeaderProps) {
   const styles = useStyles();
   return (
-    <View style={[styles.root, urgent && styles.urgent]} accessibilityRole="header">
-      <Text variant="actionLabel" color={urgent ? 'action' : 'text'}>
+    <View style={styles.root} accessibilityRole="header">
+      <Text variant="label" color={urgent ? 'notice' : 'text'} style={styles.title}>
         {title}
+        {date ? (
+          <Text variant="label" color={urgent ? 'notice' : 'textMuted'}>
+            {` · ${date}`}
+          </Text>
+        ) : null}
       </Text>
-      {date ? (
-        <Text variant="label" color="textMuted" style={styles.date}>
-          {date}
-        </Text>
-      ) : null}
       {count ? (
-        <Text variant="label" color="textMuted" style={styles.count}>
+        <Text variant="label" color="textMuted">
           {count}
         </Text>
       ) : null}
@@ -39,15 +39,12 @@ const useStyles = makeStyles((t) => ({
     flexDirection: 'row',
     flexWrap: 'wrap',
     alignItems: 'baseline',
-    gap: t.spacing.sm,
-    paddingTop: t.spacing.xl,
+    justifyContent: 'space-between',
+    columnGap: t.spacing.md,
+    paddingTop: t.spacing.lg,
     paddingBottom: t.spacing.sm,
-    paddingHorizontal: t.spacing.lg,
-    borderBottomWidth: 1,
-    borderBottomColor: t.colors.text,
+    paddingHorizontal: t.spacing.lg + t.spacing.xs,
     backgroundColor: t.colors.background,
   },
-  urgent: { borderBottomColor: t.colors.action, borderBottomWidth: 2 },
-  date: { flexShrink: 1 },
-  count: { marginLeft: 'auto' },
+  title: { flexShrink: 1 },
 }));

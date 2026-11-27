@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-27T17:24:04.629Z",
+  "generatedAt": "2026-11-27T19:53:53.000Z",
   "title": "Design System: Driver app",
   "extensions": {
     "colorMeta": {
@@ -151,145 +151,193 @@
       "night-ground": {
         "role": "neutral",
         "displayName": "Night Ground",
-        "canonical": "#111714",
-        "oklch": "oklch(19.7% 0.011 164)",
+        "canonical": "#0B0F17",
+        "oklch": "oklch(16.8% 0.018 264)",
         "tonalRamp": [
-          "oklch(15% 0.011 164)",
-          "oklch(26% 0.011 164)",
-          "oklch(38% 0.011 164)",
-          "oklch(49% 0.011 164)",
-          "oklch(61% 0.011 164)",
-          "oklch(72% 0.011 164)",
-          "oklch(84% 0.011 164)",
-          "oklch(95% 0.011 164)"
+          "oklch(15% 0.018 264)",
+          "oklch(26% 0.018 264)",
+          "oklch(38% 0.018 264)",
+          "oklch(49% 0.018 264)",
+          "oklch(61% 0.018 264)",
+          "oklch(72% 0.018 264)",
+          "oklch(84% 0.018 264)",
+          "oklch(95% 0.018 264)"
         ]
       },
       "night-card": {
         "role": "neutral",
         "displayName": "Night Card",
-        "canonical": "#1A221E",
-        "oklch": "oklch(24.3% 0.014 164)",
+        "canonical": "rgba(22, 28, 40, 0.55)",
+        "oklch": "oklch(22.6% 0.025 264 / 0.55)",
         "tonalRamp": [
-          "oklch(15% 0.014 164)",
-          "oklch(26% 0.014 164)",
-          "oklch(38% 0.014 164)",
-          "oklch(49% 0.014 164)",
-          "oklch(61% 0.014 164)",
-          "oklch(72% 0.014 164)",
-          "oklch(84% 0.014 164)",
-          "oklch(95% 0.014 164)"
+          "oklch(15% 0.025 264)",
+          "oklch(26% 0.025 264)",
+          "oklch(38% 0.025 264)",
+          "oklch(49% 0.025 264)",
+          "oklch(61% 0.025 264)",
+          "oklch(72% 0.025 264)",
+          "oklch(84% 0.025 264)",
+          "oklch(95% 0.025 264)"
+        ]
+      },
+      "night-card-solid": {
+        "role": "neutral",
+        "displayName": "Night Card Solid",
+        "canonical": "#121722",
+        "oklch": "oklch(20.5% 0.023 265)",
+        "tonalRamp": [
+          "oklch(15% 0.023 265)",
+          "oklch(26% 0.023 265)",
+          "oklch(38% 0.023 265)",
+          "oklch(49% 0.023 265)",
+          "oklch(61% 0.023 265)",
+          "oklch(72% 0.023 265)",
+          "oklch(84% 0.023 265)",
+          "oklch(95% 0.023 265)"
         ]
       },
       "night-card-muted": {
         "role": "neutral",
         "displayName": "Night Card Muted",
-        "canonical": "#242E29",
-        "oklch": "oklch(29.0% 0.016 164)",
+        "canonical": "#1C2331",
+        "oklch": "oklch(25.6% 0.028 264)",
         "tonalRamp": [
-          "oklch(15% 0.016 164)",
-          "oklch(26% 0.016 164)",
-          "oklch(38% 0.016 164)",
-          "oklch(49% 0.016 164)",
-          "oklch(61% 0.016 164)",
-          "oklch(72% 0.016 164)",
-          "oklch(84% 0.016 164)",
-          "oklch(95% 0.016 164)"
+          "oklch(15% 0.028 264)",
+          "oklch(26% 0.028 264)",
+          "oklch(38% 0.028 264)",
+          "oklch(49% 0.028 264)",
+          "oklch(61% 0.028 264)",
+          "oklch(72% 0.028 264)",
+          "oklch(84% 0.028 264)",
+          "oklch(95% 0.028 264)"
         ]
       },
       "night-card-raised": {
         "role": "neutral",
         "displayName": "Night Card Raised",
-        "canonical": "#35423C",
-        "oklch": "oklch(36.5% 0.020 166)",
+        "canonical": "#323C50",
+        "oklch": "oklch(35.6% 0.037 264)",
         "tonalRamp": [
-          "oklch(15% 0.020 166)",
-          "oklch(26% 0.020 166)",
-          "oklch(38% 0.020 166)",
-          "oklch(49% 0.020 166)",
-          "oklch(61% 0.020 166)",
-          "oklch(72% 0.020 166)",
-          "oklch(84% 0.020 166)",
-          "oklch(95% 0.020 166)"
+          "oklch(15% 0.037 264)",
+          "oklch(26% 0.037 264)",
+          "oklch(38% 0.037 264)",
+          "oklch(49% 0.037 264)",
+          "oklch(61% 0.037 264)",
+          "oklch(72% 0.037 264)",
+          "oklch(84% 0.037 264)",
+          "oklch(95% 0.037 264)"
+        ]
+      },
+      "night-sheet": {
+        "role": "neutral",
+        "displayName": "Night Sheet",
+        "canonical": "rgba(12, 16, 24, 0.64)",
+        "oklch": "oklch(17.3% 0.018 264 / 0.64)",
+        "tonalRamp": [
+          "oklch(15% 0.018 264)",
+          "oklch(26% 0.018 264)",
+          "oklch(38% 0.018 264)",
+          "oklch(49% 0.018 264)",
+          "oklch(61% 0.018 264)",
+          "oklch(72% 0.018 264)",
+          "oklch(84% 0.018 264)",
+          "oklch(95% 0.018 264)"
+        ]
+      },
+      "night-hairline": {
+        "role": "neutral",
+        "displayName": "Night Hairline",
+        "canonical": "rgba(255, 255, 255, 0.08)",
+        "oklch": "oklch(100% 0 0 / 0.08)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
         ]
       },
       "night-ink": {
         "role": "neutral",
         "displayName": "Night Ink",
-        "canonical": "#EAF0ED",
-        "oklch": "oklch(95.0% 0.008 165)",
+        "canonical": "#EEF1F6",
+        "oklch": "oklch(95.7% 0.007 261)",
         "tonalRamp": [
-          "oklch(15% 0.008 165)",
-          "oklch(26% 0.008 165)",
-          "oklch(38% 0.008 165)",
-          "oklch(49% 0.008 165)",
-          "oklch(61% 0.008 165)",
-          "oklch(72% 0.008 165)",
-          "oklch(84% 0.008 165)",
-          "oklch(95% 0.008 165)"
+          "oklch(15% 0.007 261)",
+          "oklch(26% 0.007 261)",
+          "oklch(38% 0.007 261)",
+          "oklch(49% 0.007 261)",
+          "oklch(61% 0.007 261)",
+          "oklch(72% 0.007 261)",
+          "oklch(84% 0.007 261)",
+          "oklch(95% 0.007 261)"
         ]
       },
       "night-ink-muted": {
         "role": "neutral",
         "displayName": "Night Muted Ink",
-        "canonical": "#9DABA5",
-        "oklch": "oklch(72.8% 0.018 168)",
+        "canonical": "#A1A9B8",
+        "oklch": "oklch(73.3% 0.023 263)",
         "tonalRamp": [
-          "oklch(15% 0.018 168)",
-          "oklch(26% 0.018 168)",
-          "oklch(38% 0.018 168)",
-          "oklch(49% 0.018 168)",
-          "oklch(61% 0.018 168)",
-          "oklch(72% 0.018 168)",
-          "oklch(84% 0.018 168)",
-          "oklch(95% 0.018 168)"
+          "oklch(15% 0.023 263)",
+          "oklch(26% 0.023 263)",
+          "oklch(38% 0.023 263)",
+          "oklch(49% 0.023 263)",
+          "oklch(61% 0.023 263)",
+          "oklch(72% 0.023 263)",
+          "oklch(84% 0.023 263)",
+          "oklch(95% 0.023 263)"
         ]
       },
       "night-rule": {
         "role": "neutral",
         "displayName": "Night Rule",
-        "canonical": "#2F3A35",
-        "oklch": "oklch(33.7% 0.017 166)",
+        "canonical": "#343D4F",
+        "oklch": "oklch(35.9% 0.034 264)",
         "tonalRamp": [
-          "oklch(15% 0.017 166)",
-          "oklch(26% 0.017 166)",
-          "oklch(38% 0.017 166)",
-          "oklch(49% 0.017 166)",
-          "oklch(61% 0.017 166)",
-          "oklch(72% 0.017 166)",
-          "oklch(84% 0.017 166)",
-          "oklch(95% 0.017 166)"
+          "oklch(15% 0.034 264)",
+          "oklch(26% 0.034 264)",
+          "oklch(38% 0.034 264)",
+          "oklch(49% 0.034 264)",
+          "oklch(61% 0.034 264)",
+          "oklch(72% 0.034 264)",
+          "oklch(84% 0.034 264)",
+          "oklch(95% 0.034 264)"
         ]
       },
-      "night-green": {
+      "night-sky": {
         "role": "primary",
-        "displayName": "Night Route Green",
-        "canonical": "#3FB68E",
-        "oklch": "oklch(69.9% 0.122 167)",
+        "displayName": "Moonlight Sky",
+        "canonical": "#8FB8FF",
+        "oklch": "oklch(78.1% 0.111 261)",
         "tonalRamp": [
-          "oklch(15% 0.122 167)",
-          "oklch(26% 0.122 167)",
-          "oklch(38% 0.122 167)",
-          "oklch(49% 0.122 167)",
-          "oklch(61% 0.122 167)",
-          "oklch(72% 0.122 167)",
-          "oklch(84% 0.122 167)",
-          "oklch(95% 0.122 167)"
+          "oklch(15% 0.111 261)",
+          "oklch(26% 0.111 261)",
+          "oklch(38% 0.111 261)",
+          "oklch(49% 0.111 261)",
+          "oklch(61% 0.111 261)",
+          "oklch(72% 0.111 261)",
+          "oklch(84% 0.111 261)",
+          "oklch(95% 0.111 261)"
         ]
       },
-      "night-on-green": {
+      "night-on-sky": {
         "role": "primary",
-        "displayName": "Deep Green Ink",
-        "canonical": "#0A1F17",
-        "oklch": "oklch(21.9% 0.032 166)",
+        "displayName": "Night Sky Ink",
+        "canonical": "#0A1A33",
+        "oklch": "oklch(21.9% 0.054 259)",
         "tonalRamp": [
-          "oklch(15% 0.032 166)",
-          "oklch(26% 0.032 166)",
-          "oklch(38% 0.032 166)",
-          "oklch(49% 0.032 166)",
-          "oklch(61% 0.032 166)",
-          "oklch(72% 0.032 166)",
-          "oklch(84% 0.032 166)",
-          "oklch(95% 0.032 166)"
+          "oklch(15% 0.054 259)",
+          "oklch(26% 0.054 259)",
+          "oklch(38% 0.054 259)",
+          "oklch(49% 0.054 259)",
+          "oklch(61% 0.054 259)",
+          "oklch(72% 0.054 259)",
+          "oklch(84% 0.054 259)",
+          "oklch(95% 0.054 259)"
         ]
       },
       "night-notice-red": {
@@ -311,17 +359,65 @@
       "night-notice-wash": {
         "role": "secondary",
         "displayName": "Night Notice Wash",
-        "canonical": "#2C1A15",
-        "oklch": "oklch(24.0% 0.031 36)",
+        "canonical": "#2A1A1F",
+        "oklch": "oklch(24.0% 0.027 359)",
         "tonalRamp": [
-          "oklch(15% 0.031 36)",
-          "oklch(26% 0.031 36)",
-          "oklch(38% 0.031 36)",
-          "oklch(49% 0.031 36)",
-          "oklch(61% 0.031 36)",
-          "oklch(72% 0.031 36)",
-          "oklch(84% 0.031 36)",
-          "oklch(95% 0.031 36)"
+          "oklch(15% 0.027 359)",
+          "oklch(26% 0.027 359)",
+          "oklch(38% 0.027 359)",
+          "oklch(49% 0.027 359)",
+          "oklch(61% 0.027 359)",
+          "oklch(72% 0.027 359)",
+          "oklch(84% 0.027 359)",
+          "oklch(95% 0.027 359)"
+        ]
+      },
+      "night-glow-blue": {
+        "role": "neutral",
+        "displayName": "Night Glow Blue",
+        "canonical": "#2B3F6B",
+        "oklch": "oklch(37.4% 0.080 264)",
+        "tonalRamp": [
+          "oklch(15% 0.080 264)",
+          "oklch(26% 0.080 264)",
+          "oklch(38% 0.080 264)",
+          "oklch(49% 0.080 264)",
+          "oklch(61% 0.080 264)",
+          "oklch(72% 0.080 264)",
+          "oklch(84% 0.080 264)",
+          "oklch(95% 0.080 264)"
+        ]
+      },
+      "night-glow-teal": {
+        "role": "neutral",
+        "displayName": "Night Glow Slate",
+        "canonical": "#3D5C5C",
+        "oklch": "oklch(45.1% 0.036 196)",
+        "tonalRamp": [
+          "oklch(15% 0.036 196)",
+          "oklch(26% 0.036 196)",
+          "oklch(38% 0.036 196)",
+          "oklch(49% 0.036 196)",
+          "oklch(61% 0.036 196)",
+          "oklch(72% 0.036 196)",
+          "oklch(84% 0.036 196)",
+          "oklch(95% 0.036 196)"
+        ]
+      },
+      "night-bus-light": {
+        "role": "neutral",
+        "displayName": "Bus Light",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100% 0 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
         ]
       },
       "on-green": {
@@ -424,28 +520,28 @@
       },
       "night": {
         "not_started": {
-          "fg": "#B5C2BC",
-          "bg": "#242E29"
+          "fg": "#B4BCCB",
+          "bg": "#1C2331"
         },
         "on_the_way": {
-          "fg": "#7FD3B4",
-          "bg": "#173027"
+          "fg": "#A9C8FF",
+          "bg": "#17243D"
         },
         "arrived_at_pickup": {
-          "fg": "#7FD3B4",
-          "bg": "#183A2E"
+          "fg": "#A9C8FF",
+          "bg": "#1A2B4A"
         },
         "in_progress": {
-          "fg": "#8FE0C2",
-          "bg": "#1B4535"
+          "fg": "#B9D2FF",
+          "bg": "#1E3257"
         },
         "completed": {
-          "fg": "#9DABA5",
-          "bg": "#1E2622"
+          "fg": "#A1A9B8",
+          "bg": "#161B25"
         },
         "cancelled": {
           "fg": "#F4A08C",
-          "bg": "#2C1A15"
+          "bg": "#2A1A1F"
         }
       }
     },
@@ -458,7 +554,7 @@
       {
         "name": "card-night",
         "value": "0px 1px 2px rgba(0, 0, 0, 0.35), 0px 4px 12px rgba(0, 0, 0, 0.25)",
-        "purpose": "Card shadow on the night theme."
+        "purpose": "Card shadow on the night theme, under the translucent card and its hairline edge."
       },
       {
         "name": "sheet",
@@ -468,7 +564,7 @@
       {
         "name": "sheet-night",
         "value": "0px -2px 6px rgba(0, 0, 0, 0.3), 0px -8px 24px rgba(0, 0, 0, 0.35)",
-        "purpose": "Sheet shadow on the night theme."
+        "purpose": "Sheet shadow on the night theme, cast upward from the frosted sheet."
       }
     ],
     "motion": [
@@ -476,6 +572,16 @@
         "name": "strip-pulse",
         "value": "1800ms ease-out infinite; scale 1 to 2.4, opacity 0.6 to 0",
         "purpose": "The current stop ring while on the way or in progress. Disabled under reduced motion."
+      },
+      {
+        "name": "night-glow-drift",
+        "value": "26000ms and 32000ms ease-in-out infinite, alternate / alternate-reverse; to translateX 40px, translateY -30px, scale 1.08",
+        "purpose": "The two ambient glow fields at night. Static under reduced motion."
+      },
+      {
+        "name": "bus-light-ride",
+        "value": "3200ms ease-in-out infinite; translateX 0 to the filled end minus 8px; opacity 0, 1 at 15%, 1 at 80%, 0",
+        "purpose": "The night bus light on the filled strip while on the way or in progress. Off by day, under reduced motion, and while nothing is filled."
       },
       {
         "name": "press",
@@ -495,7 +601,35 @@
       "stripDot": "14px",
       "stripDotLarge": "18px",
       "stripRing": "3px",
-      "stripLine": "3px"
+      "stripLine": "3px",
+      "stripBusLight": "8px"
+    },
+    "material": {
+      "night": {
+        "frost": {
+          "method": "expo-blur BlurView",
+          "tint": "dark",
+          "intensity": 50,
+          "overlay": "{colors.night-sheet}",
+          "appliesTo": ["Next up sheet", "details action bar", "sticky day headers"],
+          "android": "blurs only the content registered as its BlurTargetView; without a target keeps the plain tint",
+          "web": "backdrop blur via expo-blur"
+        },
+        "hairline": {
+          "width": "1px",
+          "color": "{colors.night-hairline}",
+          "appliesTo": ["cards", "floating controls", "bottom sheet top edge"]
+        },
+        "ambientGlow": {
+          "fields": ["{colors.night-glow-blue}", "{colors.night-glow-teal}"],
+          "size": "380px",
+          "opacity": 0.4,
+          "placement": "first left -1/3 size, top 4%; second right -1/3 size, top 48%; anchored to the 480px column, bleeding past it",
+          "edge": "native: radial-gradient(circle closest-side, color 0%, color 35%, transparent 100%); web: filter blur(80px)"
+        },
+        "floatingSheet": "At night sheets are absolutely positioned over the content, which pads its bottom by the sheet height."
+      },
+      "day": "Opaque card-white sheets below the content, solid ground day headers, zero-width hairline, no glow."
     }
   },
   "components": [
@@ -540,6 +674,14 @@
       "css": ".ds-sheet{display:flex;flex-direction:column;gap:16px;padding:24px 16px 16px;border-radius:24px 24px 0 0;background:#FFFFFF;box-shadow:0px -2px 6px rgba(23,33,29,.05),0px -8px 24px rgba(23,33,29,.08);font-family:'Atkinson Hyperlegible Next', system-ui, sans-serif;color:#17211D}.ds-sheet-row{display:flex;align-items:center;gap:16px}.ds-hero{font:800 52px/58px 'Atkinson Hyperlegible Next', system-ui, sans-serif;letter-spacing:-1px;font-variant-numeric:tabular-nums}.ds-sheet-meta{font:400 13px/18px 'Atkinson Hyperlegible Next', system-ui, sans-serif;color:#5E6B66}.ds-sheet-place{font:700 17px/23px 'Atkinson Hyperlegible Next', system-ui, sans-serif}.ds-sheet-btn{min-height:60px;border:none;border-radius:16px;background:#0F7B5F;color:#fff;font:700 18px/24px 'Atkinson Hyperlegible Next', system-ui, sans-serif;cursor:pointer}.ds-sheet-btn:hover{background:#0C6A52}.ds-sheet-btn:active{opacity:.8}.ds-sheet-btn:focus-visible{outline:3px solid #0F7B5F;outline-offset:3px}"
     },
     {
+      "name": "Next Up Sheet (Moonlight)",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "The night rendition: frosted sheet with a hairline top floating over translucent cards and the ambient glow.",
+      "html": "<div class=\"ds-moon\"><i class=\"ds-moon-glow ds-moon-g1\"></i><i class=\"ds-moon-glow ds-moon-g2\"></i><article class=\"ds-moon-card\"><div class=\"ds-moon-time\">07:45</div><div class=\"ds-moon-rail\"><i class=\"ds-moon-fill\"></i><i class=\"ds-moon-bus\"></i><b class=\"ds-moon-dot ds-moon-on\" style=\"left:0%\"></b><b class=\"ds-moon-dot ds-moon-cur\" style=\"left:50%\"></b><b class=\"ds-moon-dot\" style=\"left:100%\"></b></div></article><section class=\"ds-moon-sheet\"><span class=\"ds-moon-hero\">15:40</span><button class=\"ds-moon-btn\">Arrived at pickup</button></section></div>",
+      "css": ".ds-moon{position:relative;overflow:hidden;min-height:320px;background:#0B0F17;color:#EEF1F6;font-family:'Atkinson Hyperlegible Next', system-ui, sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding-top:16px}.ds-moon-glow{position:absolute;width:380px;height:380px;border-radius:50%;opacity:.4;filter:blur(80px);animation:ds-moon-drift 26s ease-in-out infinite alternate}.ds-moon-g1{background:#2B3F6B;left:-127px;top:4%}.ds-moon-g2{background:#3D5C5C;right:-127px;top:48%;animation-duration:32s;animation-direction:alternate-reverse}@keyframes ds-moon-drift{to{transform:translate(40px,-30px) scale(1.08)}}.ds-moon-card{position:relative;margin:0 16px;padding:16px;border-radius:16px;background:rgba(22,28,40,.55);border:1px solid rgba(255,255,255,.08);box-shadow:0px 1px 2px rgba(0,0,0,.35),0px 4px 12px rgba(0,0,0,.25)}.ds-moon-time{font:800 28px/34px 'Atkinson Hyperlegible Next', system-ui, sans-serif;letter-spacing:-.3px;font-variant-numeric:tabular-nums;margin-bottom:12px}.ds-moon-rail{position:relative;height:14px;margin:0 7px}.ds-moon-rail::before{content:\"\";position:absolute;left:0;right:0;top:5.5px;height:3px;border-radius:3px;background:#343D4F}.ds-moon-fill{position:absolute;left:0;top:5.5px;width:50%;height:3px;border-radius:3px;background:#8FB8FF}.ds-moon-bus{position:absolute;left:0;top:3px;width:8px;height:8px;border-radius:4px;background:#FFFFFF;animation:ds-moon-ride 3.2s ease-in-out infinite}@keyframes ds-moon-ride{from{transform:translateX(0);opacity:0}15%{opacity:1}80%{opacity:1}to{transform:translateX(120px);opacity:0}}.ds-moon-dot{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;box-sizing:border-box;border-radius:50%;border:3px solid #343D4F;background:#121722}.ds-moon-on{border-color:#8FB8FF;background:#8FB8FF}.ds-moon-cur{border-color:#8FB8FF}.ds-moon-sheet{position:relative;display:flex;flex-direction:column;gap:16px;padding:24px 16px 16px;border-radius:24px 24px 0 0;background:rgba(12,16,24,.64);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.08);box-shadow:0px -2px 6px rgba(0,0,0,.3),0px -8px 24px rgba(0,0,0,.35)}.ds-moon-hero{font:800 52px/58px 'Atkinson Hyperlegible Next', system-ui, sans-serif;letter-spacing:-1px;font-variant-numeric:tabular-nums}.ds-moon-btn{min-height:60px;border:none;border-radius:16px;background:#8FB8FF;color:#0A1A33;font:700 18px/24px 'Atkinson Hyperlegible Next', system-ui, sans-serif;cursor:pointer}.ds-moon-btn:active{opacity:.8}.ds-moon-btn:focus-visible{outline:3px solid #8FB8FF;outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-moon-glow{animation:none}.ds-moon-bus{display:none}}"
+    },
+    {
       "name": "Notice Row",
       "kind": "custom",
       "refersTo": "notice-row",
@@ -574,10 +716,11 @@
   ],
   "narrative": {
     "northStar": "The Route Strip",
-    "overview": "The line diagram above a bus door, carried into a phone. Every job is a calm white card on a soft grey-green ground, and every card ends in its own stop strip: hollow dots on a grey line that ring, fill and turn green as the driver reports progress. The strip is the status; the driver reads where each job stands without parsing a badge. The same strip, larger and vertical, becomes the itinerary on the details screen, and the same dot-and-rail grammar draws the route in a dispatcher change diff.\n\nThe world is light, airy and native. Density is deliberately low: a card shows a big time range, a plate, one \"from → to\" line, one muted client line, and the strip; nothing else is stacked on the row. Colour is restrained to one green for progress, selection and the single primary action, and one quiet brick red for anything dispatch changed, cancelled, or got wrong. Night is the same world on a dark green-black ground, not a different look, and the app follows the system theme by default.\n\nType is one family, Atkinson Hyperlegible Next, at four weights, with tabular figures on every time. Times are the loudest thing on any screen and are capped against system text scaling so they never wrap; reading text keeps growing, and side-by-side rows stack once system text passes 1.3x.",
+    "overview": "The line diagram above a bus door, carried into a phone. Every job is a calm white card on a soft grey-green ground, and every card ends in its own stop strip: hollow dots on a grey line that ring, fill and turn green as the driver reports progress. The strip is the status; the driver reads where each job stands without parsing a badge. The same strip, larger and vertical, becomes the itinerary on the details screen, and the same dot-and-rail grammar draws the route in a dispatcher change diff.\n\nThe world is light, airy and native. Density is deliberately low: a card shows a big time range, a plate, one \"from → to\" line, one muted client line, and the strip; nothing else is stacked on the row. Colour is restrained to one green for progress, selection and the single primary action, and one quiet brick red for anything dispatch changed, cancelled, or got wrong. Night is Moonlight: the same structure rendered on a navy ground, with a faint blue and slate glow drifting slowly behind translucent navy cards, frosted glass wherever content scrolls under a sheet or header, pale sky blue in place of the green, and a small light riding the active job's strip. The app follows the system theme by default, and day carries none of the night atmosphere.\n\nType is one family, Atkinson Hyperlegible Next, at four weights, with tabular figures on every time. Times are the loudest thing on any screen and are capped against system text scaling so they never wrap; reading text keeps growing, and side-by-side rows stack once system text passes 1.3x.",
     "keyCharacteristics": [
       "White cards (16px radius, continuous corners) with a soft, two-layer offset shadow on a grey-green ground.",
       "The stop strip on every job: 14px dots, 3px ring, 3px line; filled green as progress, struck red when cancelled.",
+      "Night as Moonlight: navy ground under a slow ambient glow, translucent cards with a 1px light hairline, frosted bottom sheets and day headers, pale sky-blue progress.",
       "One green action per screen, full width, in the thumb zone of a bottom sheet.",
       "Red only for dispatcher changes, cancellations and errors, always quiet: red text on a pale wash.",
       "One family, tabular times, sentence case everywhere.",
@@ -586,17 +729,17 @@
     "rules": [
       {
         "name": "The Two Voices Rule",
-        "body": "Green means progress or the one thing to do next; red means dispatch changed something. No third accent, no amber, no decorative colour.",
+        "body": "The primary (route green by day, moonlight sky at night) means progress or the one thing to do next; red means dispatch changed something. No third accent, no amber, no decorative colour on content; the night glow is atmosphere on the ground, not a voice.",
         "section": "colors"
       },
       {
         "name": "The One Green Button Rule",
-        "body": "At most one filled green action per screen. Everything else is secondary (white with a rule border), ghost, or a row.",
+        "body": "At most one filled primary action per screen (green by day, sky at night). Everything else is secondary (white with a rule border), ghost, or a row.",
         "section": "colors"
       },
       {
-        "name": "The Same World At Night Rule",
-        "body": "Dark is a theme of this world, not a second look. Every light role has a night twin; never design a night-only treatment.",
+        "name": "The Moonlight Rule",
+        "body": "Night is a distinct navy rendition of the same world, not a second layout: every light role has a night twin, and type, spacing, shapes, components and the strip stay identical. Night alone adds atmosphere (the ambient glow, frosted sheets and day headers, hairline edges, the bus light), and each of those renders nothing by day.",
         "section": "colors"
       },
       {
@@ -616,7 +759,12 @@
       },
       {
         "name": "The Two Levels Rule",
-        "body": "Card or sheet; there is no third elevation. Shadows always have an offset and a blur, never a zero-offset halo and never a hard, unblurred offset.",
+        "body": "Card or sheet; there is no third elevation. Shadows always have an offset and a blur, never a zero-offset halo and never a hard, unblurred offset. The night glow is ground, not a level.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Frost Where It Scrolls Rule",
+        "body": "Blur is only for surfaces content scrolls beneath: the Next up sheet, the details action bar, sticky day headers. Cards are translucent, never blurred.",
         "section": "elevation"
       }
     ],
@@ -625,7 +773,8 @@
       "Do keep one full-width green action per screen, in the bottom sheet, 60px tall.",
       "Do set every time in Atkinson Hyperlegible Next with tabular figures, and cap big times at 1.2x to 1.3x of system text.",
       "Do mark dispatcher changes with brick red text on the notice wash, quietly.",
-      "Do give every new colour role a night twin from the same world.",
+      "Do give every new colour role a navy Moonlight twin, and keep night atmosphere (glow, frost, hairline, bus light) out of the day theme.",
+      "Do stop every ambient motion (glow drift, bus light, strip pulse) under reduced motion; the glow stays as a still field.",
       "Do keep content inside the 480px column on wide screens, on the same ground.",
       "Do stack side-by-side rows from 1.3x system text rather than truncating places."
     ],
@@ -633,7 +782,8 @@
       "Don't introduce a third accent colour; no amber, no decorative hues.",
       "Don't stack badges on a list row; one changed badge at most, status lives in the strip.",
       "Don't use uppercase or letter-spaced labels, or a second typeface.",
-      "Don't add a third elevation, a zero-offset glow, or a hard unblurred shadow.",
+      "Don't add a third elevation, a zero-offset glow around a surface, or a hard unblurred shadow; the night glow lives on the ground only.",
+      "Don't blur cards or anything content does not scroll beneath.",
       "Don't make the app dark by default; it follows the system theme.",
       "Don't use a condensed display face or the dark departure-board look."
     ]

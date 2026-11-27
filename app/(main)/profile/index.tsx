@@ -5,9 +5,10 @@ import { View } from 'react-native';
 import { DemoControls } from '@/components/screens/profile/DemoControls';
 import { ProfileHeader } from '@/components/screens/profile/ProfileHeader';
 import { SettingsItem } from '@/components/screens/profile/SettingsItem';
+import { SignOutRow } from '@/components/screens/profile/SignOutRow';
 import { ThemeModePicker } from '@/components/screens/profile/ThemeModePicker';
 import { Screen } from '@/components/shared/layout';
-import { Button, Snackbar, Text } from '@/components/shared/ui';
+import { Snackbar, Text } from '@/components/shared/ui';
 import { useLogout } from '@/hooks/api/auth/useLogout';
 import { useAppUpdate } from '@/hooks/utils/useAppUpdate';
 import { useAuthStore } from '@/store/auth';
@@ -55,9 +56,8 @@ export default function ProfileScreen() {
             onPress={() => void update.check()}
           />
         </View>
-        <Button
+        <SignOutRow
           title={t('logout')}
-          variant="secondary"
           loading={logout.isPending}
           onPress={() => logout.mutate()}
         />

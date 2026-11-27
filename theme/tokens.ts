@@ -20,6 +20,7 @@ const palette = {
   nightGround: '#111714',
   nightCard: '#1A221E',
   nightCardMuted: '#242E29',
+  nightCardRaised: '#35423C',
   nightInk: '#EAF0ED',
   nightInkMuted: '#9DABA5',
   nightRule: '#2F3A35',
@@ -36,6 +37,8 @@ export const lightColors = {
   surface: palette.card,
   /** Placeholders and pressed rows on a card. */
   surfaceMuted: palette.cardMuted,
+  /** The selected segment on a `surfaceMuted` track: lifts off it in both themes. */
+  surfaceRaised: palette.card,
   text: palette.ink,
   textMuted: palette.inkMuted,
   border: palette.rule,
@@ -56,6 +59,7 @@ export const darkColors: Colors = {
   background: palette.nightGround,
   surface: palette.nightCard,
   surfaceMuted: palette.nightCardMuted,
+  surfaceRaised: palette.nightCardRaised,
   text: palette.nightInk,
   textMuted: palette.nightInkMuted,
   border: palette.nightRule,

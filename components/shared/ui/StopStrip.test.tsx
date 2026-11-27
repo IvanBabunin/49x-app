@@ -1,6 +1,6 @@
 import '@/i18n';
 
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
 import type { ItineraryStop } from '@/types/models/assignment';
@@ -19,6 +19,16 @@ const ROUTE = 'Route from Hotel Krasnapolsky to Keukenhof, 4 stops.';
 const dots = () =>
   STOPS.map((_, i) => screen.getByTestId(new RegExp(`^stop-dot-${i}-`)).props.testID);
 const fillWidth = () => StyleSheet.flatten(screen.getByTestId('stop-strip-fill').props.style).width;
+// Jest reports fontScale 2, so labels are judged at the caption cap (1.6x).
+const layout = (width: number) =>
+  fireEvent(screen.getByLabelText(/^Route from /), 'layout', {
+    nativeEvent: { layout: { width, height: 40 } },
+  });
+const shownLabels = () =>
+  screen
+    .getByTestId('stop-strip-labels')
+    .findAll((node) => typeof node.type === 'string' && typeof node.props.children === 'string')
+    .map((node) => node.props.children as string);
 
 describe('StopStrip', () => {
   it('shows first and last stop names before it is measured', () => {
@@ -26,6 +36,44 @@ describe('StopStrip', () => {
 
     expect(screen.getByText('Hotel Krasnapolsky')).toBeTruthy();
     expect(screen.getByText('Keukenhof')).toBeTruthy();
+  });
+
+  it('labels each stop by its name up to the first comma, keeping full names for a11y', () => {
+    const stops: ItineraryStop[] = [
+      { time: '2026-12-02T05:20:00+01:00', stop: 'Central Bus Station, Bay 4' },
+      { time: '2026-12-02T05:40:00+01:00', stop: 'Market Square' },
+      { time: '2026-12-02T06:10:00+01:00', stop: 'Northfield Plant, Gate 2' },
+    ];
+    render(<StopStrip stops={stops} status="not_started" now={BEFORE} />);
+    layout(900);
+
+    expect(shownLabels()).toEqual(['Central Bus Station', 'Market Square', 'Northfield Plant']);
+    expect(
+      screen.getByLabelText(
+        'Route from Central Bus Station, Bay 4 to Northfield Plant, Gate 2, 3 stops. Not started',
+      ),
+    ).toBeTruthy();
+  });
+
+  it('shows every stop name when the strip is wide enough', () => {
+    render(<StopStrip stops={STOPS} status="not_started" now={BEFORE} />);
+    layout(1100);
+
+    expect(shownLabels()).toEqual(STOPS.map((s) => s.stop));
+  });
+
+  it('drops middle names that do not fit whole instead of cutting them', () => {
+    render(<StopStrip stops={STOPS} status="not_started" now={BEFORE} />);
+    layout(640);
+
+    expect(shownLabels()).toEqual(['Hotel Krasnapolsky', 'Zaanse Schans', 'Keukenhof']);
+  });
+
+  it('keeps only first and last on a narrow strip', () => {
+    render(<StopStrip stops={STOPS} status="not_started" now={BEFORE} />);
+    layout(400);
+
+    expect(shownLabels()).toEqual(['Hotel Krasnapolsky', 'Keukenhof']);
   });
 
   it('not started: grey line, every dot hollow', () => {

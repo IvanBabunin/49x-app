@@ -18,19 +18,11 @@ type AssignmentRowProps = {
   now: Date;
   /** Rows outside their day section (Needs attention) carry their date. */
   showDay?: boolean;
-  /** Needs attention: the card sits on the soft notice tint. */
-  notice?: boolean;
   onPress: () => void;
 };
 
 /** One job card: time range and bus, from → to, client and load, then its stop strip. */
-export function AssignmentRow({
-  assignment,
-  now,
-  showDay = false,
-  notice = false,
-  onPress,
-}: AssignmentRowProps) {
+export function AssignmentRow({ assignment, now, showDay = false, onPress }: AssignmentRowProps) {
   const { t } = useTranslation(['assignments', 'common']);
   const styles = useStyles();
   const { start, end, status, pendingChange } = assignment;
@@ -40,7 +32,7 @@ export function AssignmentRow({
   const endTime = formatClock(end.time);
   const endOffset = dayDiff(start.time, end.time);
   const tag = cancelled ? 'cancelled' : pendingChange?.kind;
-  // Large system text: the bus drops under the times instead of squeezing them.
+  // Large system text: the bus drops under the times and place and client wrap in full.
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
 
   return (
@@ -57,7 +49,7 @@ export function AssignmentRow({
         status: t(`common:status.${status}`),
       })}
       onPress={onPress}
-      style={({ pressed }) => [styles.root, notice && styles.notice, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.root, pressed && styles.pressed]}
     >
       <View style={[styles.topLine, stacked && styles.stacked]}>
         <View style={[styles.times, faded && styles.faded]}>
@@ -78,10 +70,10 @@ export function AssignmentRow({
         </Text>
       </View>
       <View style={[styles.text, faded && styles.faded]}>
-        <Text variant="subtitle" numberOfLines={2} style={cancelled && styles.struck}>
+        <Text variant="subtitle" numberOfLines={stacked ? undefined : 2}>
           {`${start.place} → ${end.place}`}
         </Text>
-        <Text variant="caption" color="textMuted" numberOfLines={1}>
+        <Text variant="caption" color="textMuted" numberOfLines={stacked ? undefined : 1}>
           {`${assignment.client} · ${t('row.passengers', { count: assignment.passengers })}`}
         </Text>
       </View>
@@ -104,7 +96,6 @@ const useStyles = makeStyles((t) => ({
     backgroundColor: t.colors.surface,
     boxShadow: t.shadows.card,
   },
-  notice: { backgroundColor: t.colors.noticeSurface },
   pressed: { opacity: 0.85, transform: [{ scale: 0.99 }] },
   faded: { opacity: 0.6 },
   topLine: {
@@ -119,6 +110,5 @@ const useStyles = makeStyles((t) => ({
   marker: { marginLeft: -t.spacing.xs },
   bus: { flexShrink: 1, fontVariant: ['tabular-nums'] },
   text: { gap: t.spacing.xs / 2 },
-  struck: { textDecorationLine: 'line-through' },
   strip: { marginTop: t.spacing.md },
 }));

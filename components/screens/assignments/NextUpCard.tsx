@@ -1,10 +1,10 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 
 import { BigTime, Text } from '@/components/shared/ui';
 import { isActive } from '@/helpers/assignment/status';
 import { dayDiff, formatClock } from '@/helpers/format/assignment-time';
-import { makeStyles } from '@/theme';
+import { makeStyles, stackedFontScale } from '@/theme';
 import type { Assignment } from '@/types/models/assignment';
 
 import { ChangedBadge } from './ChangedBadge';
@@ -44,6 +44,8 @@ export function NextUpCard({
   const minutes = Math.round((Date.parse(start.time) - now.getTime()) / MINUTE_MS);
   const id = assignment.id.toUpperCase();
   const endOffset = dayDiff(start.time, end.time);
+  // Large system text: the time sits above the place, and place and drop-off wrap in full.
+  const stacked = useWindowDimensions().fontScale >= stackedFontScale;
 
   const when = isActive(assignment.status)
     ? t('nextUp.now')
@@ -64,21 +66,25 @@ export function NextUpCard({
         accessibilityRole="button"
         accessibilityLabel={t('nextUp.open', { id })}
         onPress={() => onOpen(assignment.id)}
-        style={({ pressed }) => [styles.summary, pressed && styles.pressed]}
+        style={({ pressed }) => [
+          styles.summary,
+          stacked && styles.stacked,
+          pressed && styles.pressed,
+        ]}
       >
         <BigTime
           time={formatClock(start.time)}
           accessibilityLabel={t('details.pickup')}
           size="hero"
         />
-        <View style={styles.place}>
+        <View style={[styles.place, stacked && styles.placeStacked]}>
           <Text variant="label" color="textMuted" numberOfLines={1}>
             {[t('nextUp.title'), when].filter(Boolean).join(' · ')}
           </Text>
-          <Text variant="subtitle" numberOfLines={2}>
+          <Text variant="subtitle" numberOfLines={stacked ? undefined : 2}>
             {start.place}
           </Text>
-          <Text variant="caption" color="textMuted" numberOfLines={1}>
+          <Text variant="caption" color="textMuted" numberOfLines={stacked ? undefined : 1}>
             {`→ ${formatClock(end.time)}${endOffset > 0 ? ` +${endOffset}` : ''} · ${end.place}`}
           </Text>
           {pendingChange ? <ChangedBadge kind={pendingChange.kind} /> : null}
@@ -115,6 +121,8 @@ const useStyles = makeStyles((t) => ({
     gap: t.spacing.lg,
     borderRadius: t.radius.md,
   },
+  stacked: { flexDirection: 'column', alignItems: 'flex-start', gap: t.spacing.xs },
   pressed: { opacity: 0.75 },
   place: { flex: 1, minWidth: t.spacing.xxl * 5, gap: t.spacing.xs / 2 },
+  placeStacked: { flex: 0, alignSelf: 'stretch', minWidth: 0 },
 }));

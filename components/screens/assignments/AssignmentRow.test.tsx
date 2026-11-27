@@ -1,6 +1,7 @@
 import '@/i18n';
 
 import { fireEvent, render, screen } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
 
 import { makeAssignment } from '@/helpers/assignment/test-utils';
 import type { Assignment } from '@/types/models/assignment';
@@ -61,11 +62,13 @@ describe('AssignmentRow', () => {
     expect(screen.getByText('Changed')).toBeTruthy();
   });
 
-  it('stamps a cancelled job with one tag and a struck red strip', () => {
+  it('stamps a cancelled job with one tag and a struck red strip, not a struck place', () => {
     renderRow(makeAssignment({ status: 'cancelled' }));
 
     expect(screen.getAllByText('Cancelled')).toHaveLength(1);
     expect(screen.getByLabelText(/^Route from .*Cancelled$/)).toBeTruthy();
     expect(screen.getByTestId('stop-dot-0-cancelled')).toBeTruthy();
+    const place = screen.getByText('Central Bus Station, Bay 4 → Northfield Plant, Gate 2');
+    expect(StyleSheet.flatten(place.props.style).textDecorationLine).toBeUndefined();
   });
 });

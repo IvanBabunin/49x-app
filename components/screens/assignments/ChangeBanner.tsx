@@ -38,40 +38,50 @@ export function ChangeBanner({
 
   return (
     <View style={styles.root} accessibilityRole="alert">
-      <View style={styles.title}>
+      <View style={styles.header}>
         <MaterialDesignIcons
           name={ICON[change.kind]}
-          size={theme.typography.subtitle.lineHeight}
+          size={theme.typography.label.lineHeight}
           color={theme.colors.notice}
         />
-        <Text variant="subtitle" color="notice" style={styles.grow}>
+        <Text variant="label" color="notice" style={styles.grow}>
           {t(`change.${change.kind}`, { time: formatClock(change.changedAt) })}
         </Text>
       </View>
-      {change.changes.length ? <ChangeDiff changes={change.changes} /> : null}
-      {error ? (
-        <Text variant="label" color="notice">
-          {error}
-        </Text>
-      ) : null}
-      <Button
-        title={t('change.acknowledge')}
-        variant={primary ? 'primary' : 'secondary'}
-        loading={loading}
-        onPress={onAcknowledge}
-      />
+      <View style={styles.body}>
+        {change.changes.length ? <ChangeDiff changes={change.changes} /> : null}
+        {error ? (
+          <Text variant="label" color="notice">
+            {error}
+          </Text>
+        ) : null}
+        <Button
+          title={t('change.acknowledge')}
+          variant={primary ? 'primary' : 'secondary'}
+          loading={loading}
+          onPress={onAcknowledge}
+        />
+      </View>
     </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
   root: {
-    gap: t.spacing.md,
-    padding: t.spacing.lg,
     borderRadius: t.radius.lg,
     borderCurve: 'continuous',
+    backgroundColor: t.colors.surface,
+    boxShadow: t.shadows.card,
+    overflow: 'hidden',
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: t.spacing.sm,
+    paddingVertical: t.spacing.sm + t.spacing.xs,
+    paddingHorizontal: t.spacing.lg,
     backgroundColor: t.colors.noticeSurface,
   },
-  title: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.sm },
+  body: { gap: t.spacing.md, paddingHorizontal: t.spacing.lg, paddingBottom: t.spacing.lg },
   grow: { flex: 1 },
 }));

@@ -72,7 +72,6 @@ export function ScheduleList({
         <DayHeader
           title={section.title}
           date={section.date}
-          urgent={section.urgent}
           count={section.data.length ? t('days.count', { count: section.data.length }) : undefined}
         />
       )}
@@ -90,7 +89,6 @@ export function ScheduleList({
           assignment={item}
           now={now}
           showDay={section.urgent}
-          notice={section.urgent}
           onPress={() => onOpen(item.id)}
         />
       )}

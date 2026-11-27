@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { useWindowDimensions, View } from 'react-native';
 import Animated, { useReducedMotion, type CSSAnimationKeyframes } from 'react-native-reanimated';
 
-import { makeStyles, spacing, stopStrip } from '@/theme';
+import { shortStopName } from '@/helpers/format/stop-name';
+import { fontScaleCap, makeStyles, spacing, stopStrip, typography } from '@/theme';
 import type { AssignmentStatus, ItineraryStop } from '@/types/models/assignment';
 
 import { stopProgress, type StopState } from './stop-progress';
@@ -16,8 +17,11 @@ type StopStripProps = {
   now: Date;
 };
 
-/** Narrower than this, a stop name is not worth showing; the strip keeps first and last. */
-const MIN_LABEL_WIDTH = spacing.xxl * 2 + spacing.md;
+/**
+ * Average glyph width of the caption face in ems, used only until the real label widths are
+ * measured (first frame, tests). Rounded up so a label judged to fit is never cut mid-word.
+ */
+const GLYPH_EM = 0.56;
 
 const PULSE: CSSAnimationKeyframes = {
   from: { transform: [{ scale: 1 }], opacity: 0.6 },
@@ -25,15 +29,56 @@ const PULSE: CSSAnimationKeyframes = {
 };
 const PULSE_MS = 1800;
 
-/** Always first and last; middle stops evenly spread as the width allows. */
-function visibleLabels(count: number, width: number) {
-  const last = count - 1;
-  if (count <= 1) return [0];
-  const fit = width ? Math.max(2, Math.floor(width / MIN_LABEL_WIDTH)) : 2;
-  if (fit >= count) return Array.from({ length: count }, (_, i) => i);
-  const picks = new Set([0, last]);
-  for (let j = 1; j < fit - 1; j++) picks.add(Math.round((j * last) / (fit - 1)));
-  return [...picks].sort((a, b) => a - b);
+type LabelBox = { index: number; left: number; width: number; wrap?: boolean };
+
+/**
+ * Every short name that fits whole: first left-aligned, last right-aligned, middles centred on
+ * their dot. A middle name that would collide is dropped; first and last always stay and
+ * truncate only when even the two of them do not fit.
+ */
+function labelBoxes(
+  labels: readonly string[],
+  width: number,
+  scale: number,
+  measured: readonly (number | undefined)[],
+): LabelBox[] {
+  const last = labels.length - 1;
+  if (last <= 0) return [{ index: 0, left: 0, width }];
+  const textWidth = (i: number) =>
+    measured[i] ?? (labels[i]?.length ?? 0) * typography.caption.fontSize * GLYPH_EM * scale;
+  const box = (i: number): LabelBox => {
+    const w = textWidth(i);
+    const x = stopStrip.dot / 2 + (i / last) * (width - stopStrip.dot);
+    return { index: i, left: i === 0 ? 0 : i === last ? width - w : x - w / 2, width: w };
+  };
+
+  let shown = labels.map((_, i) => i);
+  for (;;) {
+    const boxes = shown.map(box);
+    let drop = -1;
+    let worst = 0;
+    for (let k = 1; k < boxes.length; k++) {
+      const a = boxes[k - 1]!;
+      const b = boxes[k]!;
+      const overlap = a.left + a.width + spacing.sm - b.left;
+      const aEdge = k - 1 === 0;
+      const bEdge = k === boxes.length - 1;
+      if (overlap <= worst || (aEdge && bEdge)) continue;
+      worst = overlap;
+      drop = aEdge ? k : bEdge ? k - 1 : b.width > a.width ? k : k - 1;
+    }
+    if (drop < 0) break;
+    shown = shown.filter((_, k) => k !== drop);
+  }
+  if (shown.length > 2) return shown.map(box);
+
+  // Even first and last do not fit side by side: they share the width and wrap, never cut.
+  const room = width - spacing.sm;
+  const firstWidth = Math.min(textWidth(0), Math.max(room / 2, room - textWidth(last)));
+  return [
+    { index: 0, left: 0, width: firstWidth, wrap: true },
+    { index: last, left: firstWidth + spacing.sm, width: room - firstWidth, wrap: true },
+  ];
 }
 
 /**
@@ -45,6 +90,7 @@ export function StopStrip({ stops, status, now }: StopStripProps) {
   const styles = useStyles();
   const reduceMotion = useReducedMotion();
   const [width, setWidth] = useState(0);
+  const [measured, setMeasured] = useState<(number | undefined)[]>([]);
   const { states, filledTo } = stopProgress(stops, status, now);
   const last = stops.length - 1;
   const cancelled = status === 'cancelled';
@@ -66,15 +112,11 @@ export function StopStrip({ stops, status, now }: StopStripProps) {
     cancelled: styles.dotCancelled,
   };
 
-  // Each name owns the span between the midpoints to its shown neighbours, so none overlap.
-  const shown = visibleLabels(stops.length, width);
-  const x = (i: number) => stopStrip.dot / 2 + fraction(i) * (width - stopStrip.dot);
-  const span = (k: number) => {
-    const at = (j: number) => x(shown[j] ?? 0);
-    const from = k === 0 ? 0 : (at(k - 1) + at(k)) / 2;
-    const to = k === shown.length - 1 ? width : (at(k) + at(k + 1)) / 2;
-    return { left: from, width: to - from - spacing.xs };
-  };
+  const labels = stops.map((stop) => shortStopName(stop.stop));
+  const scale = Math.min(useWindowDimensions().fontScale, fontScaleCap.caption);
+  const boxes = width
+    ? labelBoxes(labels, width, scale, measured)
+    : [{ index: 0 }, ...(last > 0 ? [{ index: last }] : [])];
 
   return (
     <View
@@ -119,25 +161,45 @@ export function StopStrip({ stops, status, now }: StopStripProps) {
           );
         })}
       </View>
-      <View style={styles.labels}>
-        {shown.map((i, k) => {
+      {/* Off-screen copies of every label, measured once, so placement uses real widths. */}
+      <View
+        style={styles.measure}
+        pointerEvents="none"
+        importantForAccessibility="no-hide-descendants"
+      >
+        {labels.map((name, i) => (
+          <Text
+            key={`m-${i}`}
+            variant="caption"
+            onLayout={(e) => {
+              const w = Math.ceil(e.nativeEvent.layout.width);
+              setMeasured((prev) => (prev[i] === w ? prev : Object.assign([...prev], { [i]: w })));
+            }}
+          >
+            {name}
+          </Text>
+        ))}
+      </View>
+      <View style={styles.labels} testID="stop-strip-labels">
+        {boxes.map((box, k) => {
           const first = k === 0;
-          const end = k === shown.length - 1 && !first;
-          const box = width
-            ? span(k)
-            : end
-              ? { right: 0, maxWidth: '50%' as const }
-              : { maxWidth: '50%' as const };
+          const end = k === boxes.length - 1 && !first;
+          const place =
+            'width' in box
+              ? { left: box.left, width: box.width }
+              : end
+                ? { right: 0, maxWidth: '50%' as const }
+                : { maxWidth: '50%' as const };
           return (
             <Text
-              key={i}
+              key={box.index}
               variant="caption"
               color="textMuted"
-              numberOfLines={1}
+              numberOfLines={'wrap' in box && box.wrap ? 2 : 1}
               align={first ? 'left' : end ? 'right' : 'center'}
-              style={[!first && styles.floating, cancelled && styles.struck, box]}
+              style={[!first && styles.floating, cancelled && styles.struck, place]}
             >
-              {stops[i]?.stop}
+              {labels[box.index]}
             </Text>
           );
         })}
@@ -194,6 +256,7 @@ const useStyles = makeStyles((t) => ({
     backgroundColor: 'transparent',
   },
   labels: { marginTop: t.spacing.sm },
+  measure: { position: 'absolute', opacity: 0, flexDirection: 'row', left: 0, top: 0 },
   floating: { position: 'absolute', top: 0 },
   struck: { textDecorationLine: 'line-through' },
 }));

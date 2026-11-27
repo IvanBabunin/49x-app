@@ -33,4 +33,34 @@ describe('ChangeDiff', () => {
     expect(screen.getByText('Cancelled')).toBeTruthy();
     expect(screen.getByLabelText('was Scheduled')).toBeTruthy();
   });
+
+  it('lists a changed route stop by stop, with moved times as old → new', () => {
+    render(
+      <ChangeDiff
+        changes={[
+          {
+            field: 'itinerary',
+            from: '23:40 Central Bus Station, Bay 1 · 00:10 Westpoort Station · 00:30 Depot North',
+            to: '00:10 Central Bus Station, Bay 1 · 00:10 Westpoort Station · 01:25 Harbor Terminal',
+          },
+        ]}
+      />,
+    );
+
+    expect(screen.getByText('Route')).toBeTruthy();
+    expect(screen.getByText('Central Bus Station')).toBeTruthy();
+    expect(screen.getByText('Westpoort Station')).toBeTruthy();
+    expect(screen.getByText('Harbor Terminal')).toBeTruthy();
+    const moved = screen.getByLabelText('was 23:40');
+    expect(StyleSheet.flatten(moved.props.style)).toMatchObject({
+      textDecorationLine: 'line-through',
+    });
+    expect(screen.queryByLabelText('was 00:10')).toBeNull();
+    expect(StyleSheet.flatten(screen.getByText('Depot North').props.style)).toMatchObject({
+      textDecorationLine: 'line-through',
+    }); // Drawn on the route strip: moved stop ringed, unchanged plain, dropped stop in red.
+    expect(screen.getByTestId('route-dot-0-moved')).toBeTruthy();
+    expect(screen.getByTestId('route-dot-1-same')).toBeTruthy();
+    expect(screen.getByTestId('route-dot-3-removed')).toBeTruthy();
+  });
 });

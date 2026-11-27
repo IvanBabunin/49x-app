@@ -1,0 +1,641 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T17:24:04.629Z",
+  "title": "Design System: Driver app",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Grey-Green Ground",
+        "canonical": "#F4F6F5",
+        "oklch": "oklch(97.1% 0.002 165)",
+        "tonalRamp": [
+          "oklch(15% 0.002 165)",
+          "oklch(26% 0.002 165)",
+          "oklch(38% 0.002 165)",
+          "oklch(49% 0.002 165)",
+          "oklch(61% 0.002 165)",
+          "oklch(72% 0.002 165)",
+          "oklch(84% 0.002 165)",
+          "oklch(95% 0.002 165)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#FFFFFF",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "card-muted": {
+        "role": "neutral",
+        "displayName": "Card Muted",
+        "canonical": "#E8EDEA",
+        "oklch": "oklch(94.1% 0.007 160)",
+        "tonalRamp": [
+          "oklch(15% 0.007 160)",
+          "oklch(26% 0.007 160)",
+          "oklch(38% 0.007 160)",
+          "oklch(49% 0.007 160)",
+          "oklch(61% 0.007 160)",
+          "oklch(72% 0.007 160)",
+          "oklch(84% 0.007 160)",
+          "oklch(95% 0.007 160)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Route Ink",
+        "canonical": "#17211D",
+        "oklch": "oklch(23.7% 0.016 168)",
+        "tonalRamp": [
+          "oklch(15% 0.016 168)",
+          "oklch(26% 0.016 168)",
+          "oklch(38% 0.016 168)",
+          "oklch(49% 0.016 168)",
+          "oklch(61% 0.016 168)",
+          "oklch(72% 0.016 168)",
+          "oklch(84% 0.016 168)",
+          "oklch(95% 0.016 168)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#5E6B66",
+        "oklch": "oklch(51.5% 0.018 170)",
+        "tonalRamp": [
+          "oklch(15% 0.018 170)",
+          "oklch(26% 0.018 170)",
+          "oklch(38% 0.018 170)",
+          "oklch(49% 0.018 170)",
+          "oklch(61% 0.018 170)",
+          "oklch(72% 0.018 170)",
+          "oklch(84% 0.018 170)",
+          "oklch(95% 0.018 170)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule Grey",
+        "canonical": "#D3DAD7",
+        "oklch": "oklch(88.2% 0.009 169)",
+        "tonalRamp": [
+          "oklch(15% 0.009 169)",
+          "oklch(26% 0.009 169)",
+          "oklch(38% 0.009 169)",
+          "oklch(49% 0.009 169)",
+          "oklch(61% 0.009 169)",
+          "oklch(72% 0.009 169)",
+          "oklch(84% 0.009 169)",
+          "oklch(95% 0.009 169)"
+        ]
+      },
+      "green": {
+        "role": "primary",
+        "displayName": "Route Green",
+        "canonical": "#0F7B5F",
+        "oklch": "oklch(52.0% 0.100 169)",
+        "tonalRamp": [
+          "oklch(15% 0.100 169)",
+          "oklch(26% 0.100 169)",
+          "oklch(38% 0.100 169)",
+          "oklch(49% 0.100 169)",
+          "oklch(61% 0.100 169)",
+          "oklch(72% 0.100 169)",
+          "oklch(84% 0.100 169)",
+          "oklch(95% 0.100 169)"
+        ]
+      },
+      "notice-red": {
+        "role": "secondary",
+        "displayName": "Dispatch Brick",
+        "canonical": "#9C2A12",
+        "oklch": "oklch(46.2% 0.154 33)",
+        "tonalRamp": [
+          "oklch(15% 0.140 33)",
+          "oklch(26% 0.140 33)",
+          "oklch(38% 0.140 33)",
+          "oklch(49% 0.140 33)",
+          "oklch(61% 0.140 33)",
+          "oklch(72% 0.140 33)",
+          "oklch(84% 0.140 33)",
+          "oklch(95% 0.140 33)"
+        ]
+      },
+      "notice-wash": {
+        "role": "secondary",
+        "displayName": "Notice Wash",
+        "canonical": "#FFF1EE",
+        "oklch": "oklch(96.8% 0.016 32)",
+        "tonalRamp": [
+          "oklch(15% 0.016 32)",
+          "oklch(26% 0.016 32)",
+          "oklch(38% 0.016 32)",
+          "oklch(49% 0.016 32)",
+          "oklch(61% 0.016 32)",
+          "oklch(72% 0.016 32)",
+          "oklch(84% 0.016 32)",
+          "oklch(95% 0.016 32)"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#111714",
+        "oklch": "oklch(19.7% 0.011 164)",
+        "tonalRamp": [
+          "oklch(15% 0.011 164)",
+          "oklch(26% 0.011 164)",
+          "oklch(38% 0.011 164)",
+          "oklch(49% 0.011 164)",
+          "oklch(61% 0.011 164)",
+          "oklch(72% 0.011 164)",
+          "oklch(84% 0.011 164)",
+          "oklch(95% 0.011 164)"
+        ]
+      },
+      "night-card": {
+        "role": "neutral",
+        "displayName": "Night Card",
+        "canonical": "#1A221E",
+        "oklch": "oklch(24.3% 0.014 164)",
+        "tonalRamp": [
+          "oklch(15% 0.014 164)",
+          "oklch(26% 0.014 164)",
+          "oklch(38% 0.014 164)",
+          "oklch(49% 0.014 164)",
+          "oklch(61% 0.014 164)",
+          "oklch(72% 0.014 164)",
+          "oklch(84% 0.014 164)",
+          "oklch(95% 0.014 164)"
+        ]
+      },
+      "night-card-muted": {
+        "role": "neutral",
+        "displayName": "Night Card Muted",
+        "canonical": "#242E29",
+        "oklch": "oklch(29.0% 0.016 164)",
+        "tonalRamp": [
+          "oklch(15% 0.016 164)",
+          "oklch(26% 0.016 164)",
+          "oklch(38% 0.016 164)",
+          "oklch(49% 0.016 164)",
+          "oklch(61% 0.016 164)",
+          "oklch(72% 0.016 164)",
+          "oklch(84% 0.016 164)",
+          "oklch(95% 0.016 164)"
+        ]
+      },
+      "night-card-raised": {
+        "role": "neutral",
+        "displayName": "Night Card Raised",
+        "canonical": "#35423C",
+        "oklch": "oklch(36.5% 0.020 166)",
+        "tonalRamp": [
+          "oklch(15% 0.020 166)",
+          "oklch(26% 0.020 166)",
+          "oklch(38% 0.020 166)",
+          "oklch(49% 0.020 166)",
+          "oklch(61% 0.020 166)",
+          "oklch(72% 0.020 166)",
+          "oklch(84% 0.020 166)",
+          "oklch(95% 0.020 166)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "#EAF0ED",
+        "oklch": "oklch(95.0% 0.008 165)",
+        "tonalRamp": [
+          "oklch(15% 0.008 165)",
+          "oklch(26% 0.008 165)",
+          "oklch(38% 0.008 165)",
+          "oklch(49% 0.008 165)",
+          "oklch(61% 0.008 165)",
+          "oklch(72% 0.008 165)",
+          "oklch(84% 0.008 165)",
+          "oklch(95% 0.008 165)"
+        ]
+      },
+      "night-ink-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted Ink",
+        "canonical": "#9DABA5",
+        "oklch": "oklch(72.8% 0.018 168)",
+        "tonalRamp": [
+          "oklch(15% 0.018 168)",
+          "oklch(26% 0.018 168)",
+          "oklch(38% 0.018 168)",
+          "oklch(49% 0.018 168)",
+          "oklch(61% 0.018 168)",
+          "oklch(72% 0.018 168)",
+          "oklch(84% 0.018 168)",
+          "oklch(95% 0.018 168)"
+        ]
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night Rule",
+        "canonical": "#2F3A35",
+        "oklch": "oklch(33.7% 0.017 166)",
+        "tonalRamp": [
+          "oklch(15% 0.017 166)",
+          "oklch(26% 0.017 166)",
+          "oklch(38% 0.017 166)",
+          "oklch(49% 0.017 166)",
+          "oklch(61% 0.017 166)",
+          "oklch(72% 0.017 166)",
+          "oklch(84% 0.017 166)",
+          "oklch(95% 0.017 166)"
+        ]
+      },
+      "night-green": {
+        "role": "primary",
+        "displayName": "Night Route Green",
+        "canonical": "#3FB68E",
+        "oklch": "oklch(69.9% 0.122 167)",
+        "tonalRamp": [
+          "oklch(15% 0.122 167)",
+          "oklch(26% 0.122 167)",
+          "oklch(38% 0.122 167)",
+          "oklch(49% 0.122 167)",
+          "oklch(61% 0.122 167)",
+          "oklch(72% 0.122 167)",
+          "oklch(84% 0.122 167)",
+          "oklch(95% 0.122 167)"
+        ]
+      },
+      "night-on-green": {
+        "role": "primary",
+        "displayName": "Deep Green Ink",
+        "canonical": "#0A1F17",
+        "oklch": "oklch(21.9% 0.032 166)",
+        "tonalRamp": [
+          "oklch(15% 0.032 166)",
+          "oklch(26% 0.032 166)",
+          "oklch(38% 0.032 166)",
+          "oklch(49% 0.032 166)",
+          "oklch(61% 0.032 166)",
+          "oklch(72% 0.032 166)",
+          "oklch(84% 0.032 166)",
+          "oklch(95% 0.032 166)"
+        ]
+      },
+      "night-notice-red": {
+        "role": "secondary",
+        "displayName": "Night Dispatch Brick",
+        "canonical": "#F4A08C",
+        "oklch": "oklch(78.4% 0.105 34)",
+        "tonalRamp": [
+          "oklch(15% 0.105 34)",
+          "oklch(26% 0.105 34)",
+          "oklch(38% 0.105 34)",
+          "oklch(49% 0.105 34)",
+          "oklch(61% 0.105 34)",
+          "oklch(72% 0.105 34)",
+          "oklch(84% 0.105 34)",
+          "oklch(95% 0.105 34)"
+        ]
+      },
+      "night-notice-wash": {
+        "role": "secondary",
+        "displayName": "Night Notice Wash",
+        "canonical": "#2C1A15",
+        "oklch": "oklch(24.0% 0.031 36)",
+        "tonalRamp": [
+          "oklch(15% 0.031 36)",
+          "oklch(26% 0.031 36)",
+          "oklch(38% 0.031 36)",
+          "oklch(49% 0.031 36)",
+          "oklch(61% 0.031 36)",
+          "oklch(72% 0.031 36)",
+          "oklch(84% 0.031 36)",
+          "oklch(95% 0.031 36)"
+        ]
+      },
+      "on-green": {
+        "role": "primary",
+        "displayName": "On Green",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "time": {
+        "displayName": "Time",
+        "purpose": "Pickup time on Next up and details. Tabular, caps at 1.2x system text."
+      },
+      "time-row": {
+        "displayName": "Time Row",
+        "purpose": "Start time on a schedule card. Tabular, caps at 1.3x."
+      },
+      "large-title": {
+        "displayName": "Large Title",
+        "purpose": "Top-level screen titles only."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings, empty-state titles, end time on cards."
+      },
+      "action-label": {
+        "displayName": "Action Label",
+        "purpose": "The full-width status action only."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Place lines, button labels, nav titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text and input values; grows to 1.8x."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Section headers, notice rows, settings values."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Client lines and stop names under the strip."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Field labels, pill labels, plate, +1 marker. Sentence case."
+      }
+    },
+    "fontScaleCaps": {
+      "time": 1.2,
+      "time-row": 1.3,
+      "large-title": 1.3,
+      "title": 1.4,
+      "action-label": 1.4,
+      "subtitle": 1.6,
+      "body": 1.8,
+      "label": 1.6,
+      "caption": 1.6,
+      "small": 1.5,
+      "stackRowsFrom": 1.3
+    },
+    "statusTints": {
+      "light": {
+        "not_started": {
+          "fg": "#4A5752",
+          "bg": "#E8EDEA"
+        },
+        "on_the_way": {
+          "fg": "#0F6B53",
+          "bg": "#E3F2EC"
+        },
+        "arrived_at_pickup": {
+          "fg": "#0F6B53",
+          "bg": "#DCEFE7"
+        },
+        "in_progress": {
+          "fg": "#0B5E48",
+          "bg": "#D2EBE0"
+        },
+        "completed": {
+          "fg": "#5E6B66",
+          "bg": "#EDF0EE"
+        },
+        "cancelled": {
+          "fg": "#9C2A12",
+          "bg": "#FFF1EE"
+        }
+      },
+      "night": {
+        "not_started": {
+          "fg": "#B5C2BC",
+          "bg": "#242E29"
+        },
+        "on_the_way": {
+          "fg": "#7FD3B4",
+          "bg": "#173027"
+        },
+        "arrived_at_pickup": {
+          "fg": "#7FD3B4",
+          "bg": "#183A2E"
+        },
+        "in_progress": {
+          "fg": "#8FE0C2",
+          "bg": "#1B4535"
+        },
+        "completed": {
+          "fg": "#9DABA5",
+          "bg": "#1E2622"
+        },
+        "cancelled": {
+          "fg": "#F4A08C",
+          "bg": "#2C1A15"
+        }
+      }
+    },
+    "shadows": [
+      {
+        "name": "card",
+        "value": "0px 1px 2px rgba(23, 33, 29, 0.06), 0px 4px 12px rgba(23, 33, 29, 0.06)",
+        "purpose": "Cards, snackbar, update banner, avatar button, selected segment."
+      },
+      {
+        "name": "card-night",
+        "value": "0px 1px 2px rgba(0, 0, 0, 0.35), 0px 4px 12px rgba(0, 0, 0, 0.25)",
+        "purpose": "Card shadow on the night theme."
+      },
+      {
+        "name": "sheet",
+        "value": "0px -2px 6px rgba(23, 33, 29, 0.05), 0px -8px 24px rgba(23, 33, 29, 0.08)",
+        "purpose": "The bottom sheet only, cast upward."
+      },
+      {
+        "name": "sheet-night",
+        "value": "0px -2px 6px rgba(0, 0, 0, 0.3), 0px -8px 24px rgba(0, 0, 0, 0.35)",
+        "purpose": "Sheet shadow on the night theme."
+      }
+    ],
+    "motion": [
+      {
+        "name": "strip-pulse",
+        "value": "1800ms ease-out infinite; scale 1 to 2.4, opacity 0.6 to 0",
+        "purpose": "The current stop ring while on the way or in progress. Disabled under reduced motion."
+      },
+      {
+        "name": "press",
+        "value": "opacity 0.8 (buttons), 0.85 + scale 0.99 (cards), 0.75 (notice rows)",
+        "purpose": "Immediate pressed feedback; no transition curve."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "content-max",
+        "value": "480px"
+      }
+    ],
+    "sizes": {
+      "tapTargetMin": "48px",
+      "tapTargetAction": "56px",
+      "stripDot": "14px",
+      "stripDotLarge": "18px",
+      "stripRing": "3px",
+      "stripLine": "3px"
+    }
+  },
+  "components": [
+    {
+      "name": "Action Button",
+      "kind": "button",
+      "refersTo": "button-action",
+      "description": "The one green status control per screen, full width in the bottom sheet.",
+      "html": "<button class=\"ds-btn-action\">Arrived at pickup</button>",
+      "css": ".ds-btn-action{display:block;width:100%;min-height:60px;padding:12px 16px;border:none;border-radius:16px;background:#0F7B5F;color:#FFFFFF;font:700 18px/24px 'Atkinson Hyperlegible Next', system-ui, sans-serif;cursor:pointer}.ds-btn-action:hover{background:#0C6A52}.ds-btn-action:active{opacity:.8}.ds-btn-action:focus-visible{outline:3px solid #0F7B5F;outline-offset:3px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "White with a rule border; everything that is not the one green action.",
+      "html": "<button class=\"ds-btn-secondary\">Call dispatch</button>",
+      "css": ".ds-btn-secondary{min-height:48px;padding:0 16px;border:1px solid #D3DAD7;border-radius:12px;background:#FFFFFF;color:#17211D;font:700 17px/23px 'Atkinson Hyperlegible Next', system-ui, sans-serif;cursor:pointer}.ds-btn-secondary:hover{background:#E8EDEA}.ds-btn-secondary:active{opacity:.8}.ds-btn-secondary:focus-visible{outline:3px solid #0F7B5F;outline-offset:2px}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Labelled field; green border on focus, brick on error.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Phone or email</span><input class=\"ds-input\" placeholder=\"+31 6 1234 5678\"></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:8px;font-family:'Atkinson Hyperlegible Next', system-ui, sans-serif}.ds-field-label{font:700 13px/18px 'Atkinson Hyperlegible Next', system-ui, sans-serif;color:#5E6B66}.ds-input{min-height:56px;padding:0 16px;border:1px solid #D3DAD7;border-radius:12px;background:#FFFFFF;color:#17211D;font:400 17px/24px 'Atkinson Hyperlegible Next', system-ui, sans-serif;caret-color:#0F7B5F}.ds-input::placeholder{color:#5E6B66}.ds-input:focus,.ds-input:focus-visible{outline:none;border-color:#0F7B5F}"
+    },
+    {
+      "name": "Schedule Card with Stop Strip",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The signature: a job card ending in its stop strip, filled green to the last passed stop.",
+      "html": "<article class=\"ds-card\" tabindex=\"0\"><div class=\"ds-card-top\"><span class=\"ds-time\">07:45</span><span class=\"ds-end\">– 11:30</span><span class=\"ds-plate\">TOR-874</span></div><div class=\"ds-place\">Hotel Krasnapolsky → Keukenhof</div><div class=\"ds-client\">Alpine Tours · 48 passengers</div><div class=\"ds-strip\"><div class=\"ds-rail\"><i class=\"ds-fill\" style=\"width:33%\"></i><b class=\"ds-dot ds-reached\" style=\"left:0%\"></b><b class=\"ds-dot ds-reached\" style=\"left:33%\"></b><b class=\"ds-dot ds-current\" style=\"left:66%\"></b><b class=\"ds-dot\" style=\"left:100%\"></b></div><div class=\"ds-stops\"><span>Hotel Krasnapolsky</span><span>Zaanse Schans</span><span>Keukenhof</span></div></div></article>",
+      "css": ".ds-card{padding:16px;border-radius:16px;background:#FFFFFF;box-shadow:0px 1px 2px rgba(23,33,29,.06),0px 4px 12px rgba(23,33,29,.06);font-family:'Atkinson Hyperlegible Next', system-ui, sans-serif;color:#17211D;display:flex;flex-direction:column;gap:4px;transition:transform .1s,opacity .1s;cursor:pointer}.ds-card:hover{box-shadow:0px 1px 2px rgba(23,33,29,.08),0px 6px 16px rgba(23,33,29,.09)}.ds-card:active{opacity:.85;transform:scale(.99)}.ds-card:focus-visible{outline:3px solid #0F7B5F;outline-offset:2px}.ds-card-top{display:flex;align-items:baseline;gap:8px}.ds-time{font:800 28px/34px 'Atkinson Hyperlegible Next', system-ui, sans-serif;letter-spacing:-.3px;font-variant-numeric:tabular-nums}.ds-end{font:700 22px/28px 'Atkinson Hyperlegible Next', system-ui, sans-serif;color:#5E6B66;font-variant-numeric:tabular-nums}.ds-plate{margin-left:auto;font:700 13px/18px 'Atkinson Hyperlegible Next', system-ui, sans-serif;color:#5E6B66}.ds-place{font:700 17px/23px 'Atkinson Hyperlegible Next', system-ui, sans-serif}.ds-client{font:400 13px/18px 'Atkinson Hyperlegible Next', system-ui, sans-serif;color:#5E6B66}.ds-strip{margin-top:12px}.ds-rail{position:relative;height:14px;margin:0 7px}.ds-rail::before{content:\"\";position:absolute;left:0;right:0;top:5.5px;height:3px;border-radius:3px;background:#D3DAD7}.ds-fill{position:absolute;left:0;top:5.5px;height:3px;border-radius:3px;background:#0F7B5F}.ds-dot{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;box-sizing:border-box;border-radius:50%;border:3px solid #D3DAD7;background:#FFFFFF}.ds-reached{border-color:#0F7B5F;background:#0F7B5F}.ds-current{border-color:#0F7B5F}.ds-stops{display:flex;justify-content:space-between;margin-top:8px;font:400 13px/18px 'Atkinson Hyperlegible Next', system-ui, sans-serif;color:#5E6B66}"
+    },
+    {
+      "name": "Next Up Sheet",
+      "kind": "custom",
+      "refersTo": "sheet",
+      "description": "Bottom sheet holding the next job time, place and the action button in the thumb zone.",
+      "html": "<section class=\"ds-sheet\"><div class=\"ds-sheet-row\"><span class=\"ds-hero\">15:40</span><div><div class=\"ds-sheet-place\">Northfield Plant, Gate 2</div><div class=\"ds-sheet-meta\">→ 16:30 · Central Bus Station</div></div></div><button class=\"ds-sheet-btn\">Arrived at pickup</button></section>",
+      "css": ".ds-sheet{display:flex;flex-direction:column;gap:16px;padding:24px 16px 16px;border-radius:24px 24px 0 0;background:#FFFFFF;box-shadow:0px -2px 6px rgba(23,33,29,.05),0px -8px 24px rgba(23,33,29,.08);font-family:'Atkinson Hyperlegible Next', system-ui, sans-serif;color:#17211D}.ds-sheet-row{display:flex;align-items:center;gap:16px}.ds-hero{font:800 52px/58px 'Atkinson Hyperlegible Next', system-ui, sans-serif;letter-spacing:-1px;font-variant-numeric:tabular-nums}.ds-sheet-meta{font:400 13px/18px 'Atkinson Hyperlegible Next', system-ui, sans-serif;color:#5E6B66}.ds-sheet-place{font:700 17px/23px 'Atkinson Hyperlegible Next', system-ui, sans-serif}.ds-sheet-btn{min-height:60px;border:none;border-radius:16px;background:#0F7B5F;color:#fff;font:700 18px/24px 'Atkinson Hyperlegible Next', system-ui, sans-serif;cursor:pointer}.ds-sheet-btn:hover{background:#0C6A52}.ds-sheet-btn:active{opacity:.8}.ds-sheet-btn:focus-visible{outline:3px solid #0F7B5F;outline-offset:3px}"
+    },
+    {
+      "name": "Notice Row",
+      "kind": "custom",
+      "refersTo": "notice-row",
+      "description": "Quiet brick-on-wash row for jobs that need attention after a dispatcher change.",
+      "html": "<a class=\"ds-notice\" href=\"#\">1 job changed by dispatch<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M8.59 16.58 13.17 12 8.59 7.41 10 6l6 6-6 6z\"/></svg></a>",
+      "css": ".ds-notice{display:flex;align-items:center;gap:8px;min-height:48px;padding:12px 16px;border-radius:12px;background:#FFF1EE;color:#9C2A12;font:600 15px/20px 'Atkinson Hyperlegible Next', system-ui, sans-serif;text-decoration:none;justify-content:space-between}.ds-notice:hover{background:#FFE6E0}.ds-notice:active{opacity:.75}.ds-notice:focus-visible{outline:3px solid #9C2A12;outline-offset:2px}"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Quiet per-status tint with a small icon; used on the details screen.",
+      "html": "<span class=\"ds-pill\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z\"/></svg>Completed</span>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;background:#EDF0EE;color:#5E6B66;font:700 13px/18px 'Atkinson Hyperlegible Next', system-ui, sans-serif}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "custom",
+      "refersTo": "segmented-track",
+      "description": "Theme switch: selected segment lifts to white with the card shadow.",
+      "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button class=\"ds-seg-opt ds-seg-on\" role=\"radio\" aria-checked=\"true\">System</button><button class=\"ds-seg-opt\" role=\"radio\" aria-checked=\"false\">Light</button><button class=\"ds-seg-opt\" role=\"radio\" aria-checked=\"false\">Dark</button></div>",
+      "css": ".ds-seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:#E8EDEA;font-family:'Atkinson Hyperlegible Next', system-ui, sans-serif}.ds-seg-opt{flex:1;min-height:44px;border:none;border-radius:8px;background:transparent;color:#17211D;font:600 15px/20px 'Atkinson Hyperlegible Next', system-ui, sans-serif;cursor:pointer}.ds-seg-opt:hover{background:rgba(255,255,255,.5)}.ds-seg-on,.ds-seg-on:hover{background:#FFFFFF;box-shadow:0px 1px 2px rgba(23,33,29,.06),0px 4px 12px rgba(23,33,29,.06)}.ds-seg-opt:focus-visible{outline:3px solid #0F7B5F;outline-offset:1px}"
+    },
+    {
+      "name": "Snackbar",
+      "kind": "custom",
+      "refersTo": "snackbar",
+      "description": "Inverted ink bar with an underlined Undo.",
+      "html": "<div class=\"ds-snack\" role=\"status\"><span>Marked On the way</span><button class=\"ds-snack-act\">Undo</button></div>",
+      "css": ".ds-snack{display:flex;align-items:center;gap:12px;min-height:64px;padding:8px 8px 8px 16px;border-radius:16px;background:#17211D;color:#FFFFFF;box-shadow:0px 1px 2px rgba(23,33,29,.06),0px 4px 12px rgba(23,33,29,.06);font:400 17px/24px 'Atkinson Hyperlegible Next', system-ui, sans-serif}.ds-snack span{flex:1}.ds-snack-act{min-width:48px;min-height:48px;padding:0 12px;border:none;border-radius:8px;background:transparent;color:#FFFFFF;font:700 17px/23px 'Atkinson Hyperlegible Next', system-ui, sans-serif;text-decoration:underline;cursor:pointer}.ds-snack-act:hover{background:rgba(255,255,255,.08)}.ds-snack-act:active{opacity:.7}.ds-snack-act:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Route Strip",
+    "overview": "The line diagram above a bus door, carried into a phone. Every job is a calm white card on a soft grey-green ground, and every card ends in its own stop strip: hollow dots on a grey line that ring, fill and turn green as the driver reports progress. The strip is the status; the driver reads where each job stands without parsing a badge. The same strip, larger and vertical, becomes the itinerary on the details screen, and the same dot-and-rail grammar draws the route in a dispatcher change diff.\n\nThe world is light, airy and native. Density is deliberately low: a card shows a big time range, a plate, one \"from → to\" line, one muted client line, and the strip; nothing else is stacked on the row. Colour is restrained to one green for progress, selection and the single primary action, and one quiet brick red for anything dispatch changed, cancelled, or got wrong. Night is the same world on a dark green-black ground, not a different look, and the app follows the system theme by default.\n\nType is one family, Atkinson Hyperlegible Next, at four weights, with tabular figures on every time. Times are the loudest thing on any screen and are capped against system text scaling so they never wrap; reading text keeps growing, and side-by-side rows stack once system text passes 1.3x.",
+    "keyCharacteristics": [
+      "White cards (16px radius, continuous corners) with a soft, two-layer offset shadow on a grey-green ground.",
+      "The stop strip on every job: 14px dots, 3px ring, 3px line; filled green as progress, struck red when cancelled.",
+      "One green action per screen, full width, in the thumb zone of a bottom sheet.",
+      "Red only for dispatcher changes, cancellations and errors, always quiet: red text on a pale wash.",
+      "One family, tabular times, sentence case everywhere.",
+      "A phone-width column (480px) on web and tablets, centred on the same ground."
+    ],
+    "rules": [
+      {
+        "name": "The Two Voices Rule",
+        "body": "Green means progress or the one thing to do next; red means dispatch changed something. No third accent, no amber, no decorative colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Green Button Rule",
+        "body": "At most one filled green action per screen. Everything else is secondary (white with a rule border), ghost, or a row.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same World At Night Rule",
+        "body": "Dark is a theme of this world, not a second look. Every light role has a night twin; never design a night-only treatment.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Time Rule",
+        "body": "Every time is set with tabular figures, so columns of times align and a ticking time never shifts its neighbours.",
+        "section": "typography"
+      },
+      {
+        "name": "The Capped Numeral Rule",
+        "body": "Big times stop following system text size early (1.2x hero, 1.3x row) so they never wrap or truncate; reading text keeps growing, and side-by-side rows stack from 1.3x instead of squeezing.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "No uppercase labels and no letter-spaced caps anywhere; labels are short, sentence case, and in the same family.",
+        "section": "typography"
+      },
+      {
+        "name": "The Two Levels Rule",
+        "body": "Card or sheet; there is no third elevation. Shadows always have an offset and a blur, never a zero-offset halo and never a hard, unblurred offset.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do end every job card with its stop strip, and let the strip carry status on the list.",
+      "Do keep one full-width green action per screen, in the bottom sheet, 60px tall.",
+      "Do set every time in Atkinson Hyperlegible Next with tabular figures, and cap big times at 1.2x to 1.3x of system text.",
+      "Do mark dispatcher changes with brick red text on the notice wash, quietly.",
+      "Do give every new colour role a night twin from the same world.",
+      "Do keep content inside the 480px column on wide screens, on the same ground.",
+      "Do stack side-by-side rows from 1.3x system text rather than truncating places."
+    ],
+    "donts": [
+      "Don't introduce a third accent colour; no amber, no decorative hues.",
+      "Don't stack badges on a list row; one changed badge at most, status lives in the strip.",
+      "Don't use uppercase or letter-spaced labels, or a second typeface.",
+      "Don't add a third elevation, a zero-offset glow, or a hard unblurred shadow.",
+      "Don't make the app dark by default; it follows the system theme.",
+      "Don't use a condensed display face or the dark departure-board look."
+    ]
+  }
+}

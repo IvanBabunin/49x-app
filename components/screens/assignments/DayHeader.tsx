@@ -8,19 +8,17 @@ type DayHeaderProps = {
   /** Date next to a relative title ("Today · Fri 27 Nov"). */
   date?: string;
   count?: string;
-  /** Needs attention: the label in the notice red. */
-  urgent?: boolean;
 };
 
 /** A calm section label: the day on the left, the job count on the right. */
-export function DayHeader({ title, date, count, urgent = false }: DayHeaderProps) {
+export function DayHeader({ title, date, count }: DayHeaderProps) {
   const styles = useStyles();
   return (
     <View style={styles.root} accessibilityRole="header">
-      <Text variant="label" color={urgent ? 'notice' : 'text'} style={styles.title}>
+      <Text variant="label" color="text" style={styles.title}>
         {title}
         {date ? (
-          <Text variant="label" color={urgent ? 'notice' : 'textMuted'}>
+          <Text variant="label" color="textMuted">
             {` · ${date}`}
           </Text>
         ) : null}

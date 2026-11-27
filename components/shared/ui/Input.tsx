@@ -1,4 +1,4 @@
-import { forwardRef } from 'react';
+import { forwardRef, useState } from 'react';
 import { TextInput, View, type TextInputProps } from 'react-native';
 
 import { makeStyles, useTheme } from '@/theme';
@@ -11,27 +11,43 @@ type InputProps = TextInputProps & {
 };
 
 export const Input = forwardRef<TextInput, InputProps>(function Input(
-  { label, error, style, ...props },
+  { label, error, style, onFocus, onBlur, ...props },
   ref,
 ) {
   const styles = useStyles();
   const theme = useTheme();
+  const [focused, setFocused] = useState(false);
 
   return (
     <View style={styles.wrapper}>
       {label ? (
-        <Text variant="label" color="textMuted">
+        <Text variant="eyebrow" color="textMuted">
           {label}
         </Text>
       ) : null}
       <TextInput
         ref={ref}
         placeholderTextColor={theme.colors.textMuted}
-        style={[styles.input, error ? styles.inputError : null, style]}
+        selectionColor={theme.colors.action}
+        cursorColor={theme.colors.text}
+        style={[
+          styles.input,
+          focused && styles.inputFocused,
+          error ? styles.inputError : null,
+          style,
+        ]}
+        onFocus={(e) => {
+          setFocused(true);
+          onFocus?.(e);
+        }}
+        onBlur={(e) => {
+          setFocused(false);
+          onBlur?.(e);
+        }}
         {...props}
       />
       {error ? (
-        <Text variant="caption" color="danger">
+        <Text variant="label" color="danger">
           {error}
         </Text>
       ) : null}
@@ -40,10 +56,10 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
 });
 
 const useStyles = makeStyles((t) => ({
-  wrapper: { gap: t.spacing.xs },
+  wrapper: { gap: t.spacing.sm },
   input: {
-    minHeight: 48,
-    paddingHorizontal: t.spacing.md,
+    minHeight: t.tapTarget.action,
+    paddingHorizontal: t.spacing.lg,
     borderRadius: t.radius.md,
     borderWidth: 1,
     borderColor: t.colors.border,
@@ -51,5 +67,6 @@ const useStyles = makeStyles((t) => ({
     color: t.colors.text,
     ...t.typography.body,
   },
+  inputFocused: { borderColor: t.colors.text },
   inputError: { borderColor: t.colors.danger },
 }));

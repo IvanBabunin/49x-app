@@ -29,7 +29,7 @@
         "revision": 2,
         "changedAt": "2026-12-01T16:40:00+01:00",
         "kind": "cancelled",
-        "changes": [{ "field": "status", "from": "not_started", "to": "cancelled" }]
+        "changes": [{ "field": "status", "from": "scheduled", "to": "cancelled" }]
       },
       "updatedAt": "2026-12-01T16:40:00+01:00"
     },

@@ -1,5 +1,7 @@
 import {
+  addDaysToKey,
   addOperatorDays,
+  operatorIsoAt,
   dayDiff,
   formatClock,
   operatorDayKey,
@@ -26,6 +28,12 @@ describe('assignment time (operator zone Europe/Amsterdam)', () => {
   it('serialises with the operator offset, never Z', () => {
     expect(toOperatorIso(new Date('2026-12-02T04:20:00Z'))).toBe('2026-12-02T05:20:00+01:00');
     expect(toOperatorIso(new Date('2026-07-01T10:00:00Z'))).toBe('2026-07-01T12:00:00+02:00');
+  });
+
+  it('builds operator ISO from a day and wall-clock time', () => {
+    expect(operatorIsoAt('2026-12-02', '23:40')).toBe('2026-12-02T23:40:00+01:00');
+    expect(operatorIsoAt('2027-07-01', '05:20')).toBe('2027-07-01T05:20:00+02:00');
+    expect(addDaysToKey('2026-12-31', 1)).toBe('2027-01-01');
   });
 
   it('shifts by operator wall-clock days across a DST boundary', () => {

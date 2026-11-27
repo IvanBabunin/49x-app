@@ -6,13 +6,16 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { setUnauthorizedHandler } from '@/helpers/api/client';
+import { installMockServer } from '@/helpers/api/mock/adapter';
 import { queryClient, subscribeAppFocus } from '@/helpers/query-client';
 import { persistOptions } from '@/helpers/query-persist';
-import { deviceLanguage, i18n } from '@/i18n';
+import { i18n } from '@/i18n';
 import { useAuthStore } from '@/store/auth';
-import { useSettingsStore } from '@/store/settings';
 
 import { ThemeProvider } from './ThemeProvider';
+
+// Before any request (session restore runs on first render): there is no real backend.
+installMockServer();
 
 setUnauthorizedHandler(() => {
   void useAuthStore.getState().signOut();
@@ -20,13 +23,7 @@ setUnauthorizedHandler(() => {
 });
 
 export function AppProviders({ children }: { children: ReactNode }) {
-  const language = useSettingsStore((s) => s.language);
-
   useEffect(() => subscribeAppFocus(), []);
-
-  useEffect(() => {
-    void i18n.changeLanguage(language ?? deviceLanguage());
-  }, [language]);
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>

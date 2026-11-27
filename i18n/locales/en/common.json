@@ -27,14 +27,24 @@
     "title": "Page not found",
     "back": "Go home"
   },
-  "language": {
-    "title": "Language",
-    "system": "Device language",
-    "uk": "Українська",
-    "en": "English"
-  },
   "update": {
     "ready": "A new version is ready.",
     "restart": "Restart"
+  },
+  "status": {
+    "not_started": "Not started",
+    "on_the_way": "On the way",
+    "arrived_at_pickup": "Arrived at pickup",
+    "in_progress": "In progress",
+    "completed": "Completed",
+    "cancelled": "Cancelled",
+    "a11y": "Status: {{status}}"
+  },
+  "plate": {
+    "a11y": "Plate {{plate}}"
+  },
+  "time": {
+    "laterDay_one": "next day",
+    "laterDay_other": "{{count}} days later"
   }
 }

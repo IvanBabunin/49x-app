@@ -1,0 +1,73 @@
+import { Pressable, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { makeStyles, spacing } from '@/theme';
+
+import { Text } from './Text';
+
+type SnackbarProps = {
+  visible: boolean;
+  message: string;
+  actionLabel?: string;
+  onAction?: () => void;
+};
+
+/** Floats above the bottom safe area; the parent owns visibility and timing. */
+export function Snackbar({ visible, message, actionLabel, onAction }: SnackbarProps) {
+  const styles = useStyles();
+  const insets = useSafeAreaInsets();
+  if (!visible) return null;
+
+  return (
+    <View
+      accessibilityRole="alert"
+      accessibilityLiveRegion="polite"
+      style={[styles.root, { bottom: insets.bottom + spacing.lg }]}
+    >
+      <Text color="onInverse" style={styles.message}>
+        {message}
+      </Text>
+      {actionLabel && onAction ? (
+        <Pressable
+          accessibilityRole="button"
+          onPress={onAction}
+          hitSlop={spacing.sm}
+          style={({ pressed }) => [styles.action, pressed && styles.pressed]}
+        >
+          <Text variant="subtitle" color="onInverse">
+            {actionLabel}
+          </Text>
+        </Pressable>
+      ) : null}
+    </View>
+  );
+}
+
+const useStyles = makeStyles((t) => ({
+  root: {
+    position: 'absolute',
+    left: t.spacing.lg,
+    right: t.spacing.lg,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: t.spacing.md,
+    paddingVertical: t.spacing.sm,
+    paddingLeft: t.spacing.lg,
+    paddingRight: t.spacing.sm,
+    minHeight: t.tapTarget.action + t.spacing.sm,
+    borderRadius: t.radius.md,
+    backgroundColor: t.colors.inverse,
+  },
+  message: { flex: 1 },
+  action: {
+    minHeight: t.tapTarget.min,
+    minWidth: t.tapTarget.min,
+    paddingHorizontal: t.spacing.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: t.radius.sm,
+    borderWidth: 1,
+    borderColor: t.colors.onInverse,
+  },
+  pressed: { opacity: 0.7 },
+}));

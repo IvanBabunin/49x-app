@@ -1,52 +1,109 @@
+import type { TextStyle } from 'react-native';
+
 /**
  * Design tokens. Components take colors and spacing ONLY from here.
- * Change the palette here for each project; everything else follows.
+ * Direction: "departure board" — dark transit signage, condensed tabular numerals,
+ * one amber signal for "act now", muted status tints, hairline rows instead of cards.
  */
 const palette = {
-  ink: '#15171A',
-  graphite: '#2A2E33',
-  slate: '#6B7280',
-  mist: '#E5E7EB',
-  paper: '#FFFFFF',
-  night: '#101214',
-  accent: '#2F6FEB',
-  accentDark: '#5B8EF0',
-  success: '#1F9D55',
-  warning: '#C27803',
-  danger: '#D93636',
+  board: '#0E1013',
+  boardRaised: '#171A1F',
+  boardLine: '#2A2F37',
+  boardBackdrop: '#07080A',
+  chalk: '#ECEAE4',
+  chalkMuted: '#9AA0A8',
+  paper: '#F5F3EE',
+  paperRaised: '#FFFFFF',
+  paperLine: '#D6D2C8',
+  paperBackdrop: '#E4E0D6',
+  ink: '#0B0D10',
+  inkMuted: '#565B62',
+  amber: '#FFB020',
+  amberDeep: '#F2A100',
+  amberInk: '#1A1204',
+  plate: '#F7F7F2',
+  plateInk: '#111214',
+  plateBand: '#1D3C9A',
+  plateStars: '#FFD21F',
 };
 
 export const lightColors = {
   background: palette.paper,
-  surface: '#F6F7F9',
+  surface: palette.paperRaised,
+  /** Outside the phone-width column on wide screens. */
+  backdrop: palette.paperBackdrop,
   text: palette.ink,
-  textMuted: palette.slate,
-  border: palette.mist,
-  primary: palette.accent,
+  textMuted: palette.inkMuted,
+  border: palette.paperLine,
+  primary: palette.ink,
   onPrimary: palette.paper,
-  /** Dark surface on a light screen (and the reverse): banners, badges. */
+  /** "Act now" only: the next status action, Needs attention, Changed. Never a status. */
+  action: palette.amberDeep,
+  onAction: palette.amberInk,
+  /** Dark surface on a light screen (and the reverse): banners, snackbars. */
   inverse: palette.ink,
   onInverse: palette.paper,
-  success: palette.success,
-  warning: palette.warning,
-  danger: palette.danger,
+  success: '#2F6A1B',
+  warning: '#8A5A00',
+  danger: '#A3271D',
+  plate: palette.plate,
+  onPlate: palette.plateInk,
+  plateBand: palette.plateBand,
+  plateStars: palette.plateStars,
 };
 
 export type Colors = typeof lightColors;
 
 export const darkColors: Colors = {
-  background: palette.night,
-  surface: '#1A1D21',
-  text: '#F3F4F6',
-  textMuted: '#9CA3AF',
-  border: palette.graphite,
-  primary: palette.accentDark,
-  onPrimary: palette.night,
-  inverse: '#F3F4F6',
-  onInverse: palette.ink,
-  success: '#34C77B',
-  warning: '#E3A008',
-  danger: '#F05252',
+  background: palette.board,
+  surface: palette.boardRaised,
+  backdrop: palette.boardBackdrop,
+  text: palette.chalk,
+  textMuted: palette.chalkMuted,
+  border: palette.boardLine,
+  primary: palette.chalk,
+  onPrimary: palette.board,
+  action: palette.amber,
+  onAction: palette.amberInk,
+  inverse: palette.chalk,
+  onInverse: palette.board,
+  success: '#9AD37F',
+  warning: '#E8B866',
+  danger: '#E58F86',
+  plate: palette.plate,
+  onPlate: palette.plateInk,
+  plateBand: palette.plateBand,
+  plateStars: palette.plateStars,
+};
+
+type Tint = { fg: string; bg: string };
+
+/** Muted tint per assignment status; keys match `AssignmentStatus`. */
+export type StatusColors = {
+  not_started: Tint;
+  on_the_way: Tint;
+  arrived_at_pickup: Tint;
+  in_progress: Tint;
+  completed: Tint;
+  cancelled: Tint;
+};
+
+const lightStatus: StatusColors = {
+  not_started: { fg: '#3F444B', bg: '#E6E3DC' },
+  on_the_way: { fg: '#1F4E8C', bg: '#DCE6F2' },
+  arrived_at_pickup: { fg: '#0E5E55', bg: '#D5EBE7' },
+  in_progress: { fg: '#2F6A1B', bg: '#DDEBD3' },
+  completed: { fg: '#5C6168', bg: '#ECEAE5' },
+  cancelled: { fg: '#A3271D', bg: '#F5DEDB' },
+};
+
+const darkStatus: StatusColors = {
+  not_started: { fg: '#C2C7CE', bg: '#1F2329' },
+  on_the_way: { fg: '#9DC0EC', bg: '#15253A' },
+  arrived_at_pickup: { fg: '#86D3C8', bg: '#112E2A' },
+  in_progress: { fg: '#A6D98C', bg: '#1A2D15' },
+  completed: { fg: '#8A919A', bg: '#16191D' },
+  cancelled: { fg: '#EC9A91', bg: '#381916' },
 };
 
 export const spacing = {
@@ -59,27 +116,88 @@ export const spacing = {
 } as const;
 
 export const radius = {
-  sm: 6,
-  md: 10,
-  lg: 16,
+  sm: 3,
+  md: 6,
+  lg: 10,
   full: 999,
 } as const;
 
+export const tapTarget = { min: 48, action: 56 } as const;
+
+/** Width of the phone column on web and tablets. */
+export const contentMaxWidth = 480;
+
+/** Family names are the keys `useFonts` registers in `app/_layout.tsx`. */
+export const fonts = {
+  display: 'SofiaSansExtraCondensed_700Bold',
+  displayHeavy: 'SofiaSansExtraCondensed_800ExtraBold',
+  body: 'AtkinsonHyperlegibleNext_400Regular',
+  bodyMedium: 'AtkinsonHyperlegibleNext_600SemiBold',
+  bodyBold: 'AtkinsonHyperlegibleNext_700Bold',
+} as const;
+
+const tabularNums: TextStyle['fontVariant'] = ['tabular-nums'];
+
 export const typography = {
-  title: { fontSize: 28, lineHeight: 34, fontWeight: '700' },
-  subtitle: { fontSize: 20, lineHeight: 26, fontWeight: '600' },
-  body: { fontSize: 16, lineHeight: 22, fontWeight: '400' },
-  label: { fontSize: 14, lineHeight: 18, fontWeight: '500' },
-  caption: { fontSize: 12, lineHeight: 16, fontWeight: '400' },
+  /** Board time column: departure-board numerals. */
+  time: {
+    fontFamily: fonts.displayHeavy,
+    fontSize: 64,
+    lineHeight: 64,
+    fontVariant: tabularNums,
+  },
+  timeRow: {
+    fontFamily: fonts.displayHeavy,
+    fontSize: 36,
+    lineHeight: 38,
+    fontVariant: tabularNums,
+  },
+  plate: {
+    fontFamily: fonts.display,
+    fontSize: 22,
+    lineHeight: 24,
+    letterSpacing: 1.5,
+    fontVariant: tabularNums,
+  },
+  display: { fontFamily: fonts.displayHeavy, fontSize: 44, lineHeight: 44, letterSpacing: 0.5 },
+  /** Board column headers ("DEPARTS", "BUS"). */
+  eyebrow: {
+    fontFamily: fonts.bodyBold,
+    fontSize: 12,
+    lineHeight: 16,
+    letterSpacing: 1.4,
+    textTransform: 'uppercase',
+  },
+  actionLabel: {
+    fontFamily: fonts.displayHeavy,
+    fontSize: 26,
+    lineHeight: 28,
+    letterSpacing: 1,
+    textTransform: 'uppercase',
+  },
+  title: { fontFamily: fonts.displayHeavy, fontSize: 34, lineHeight: 36, letterSpacing: 0.3 },
+  subtitle: { fontFamily: fonts.bodyBold, fontSize: 20, lineHeight: 26 },
+  body: { fontFamily: fonts.body, fontSize: 17, lineHeight: 24 },
+  label: { fontFamily: fonts.bodyMedium, fontSize: 15, lineHeight: 20 },
+  caption: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
 } as const;
 
 export type Theme = {
   dark: boolean;
   colors: Colors;
+  status: StatusColors;
   spacing: typeof spacing;
   radius: typeof radius;
+  tapTarget: typeof tapTarget;
   typography: typeof typography;
 };
 
-export const lightTheme: Theme = { dark: false, colors: lightColors, spacing, radius, typography };
-export const darkTheme: Theme = { dark: true, colors: darkColors, spacing, radius, typography };
+const shared = { spacing, radius, tapTarget, typography };
+
+export const lightTheme: Theme = {
+  dark: false,
+  colors: lightColors,
+  status: lightStatus,
+  ...shared,
+};
+export const darkTheme: Theme = { dark: true, colors: darkColors, status: darkStatus, ...shared };

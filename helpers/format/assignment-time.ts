@@ -88,6 +88,19 @@ export function toOperatorIso(date: Date) {
   );
 }
 
+/** The instant a wall-clock `HH:mm` on an operator day happens, as operator ISO. */
+export function operatorIsoAt(dayKey: string, time: string) {
+  const target = Date.parse(`${dayKey}T${time}:00Z`);
+  let instant = target - offsetMinutes(new Date(target)) * 60000;
+  instant = target - offsetMinutes(new Date(instant)) * 60000;
+  return toOperatorIso(new Date(instant));
+}
+
+/** `YYYY-MM-DD` key `days` later. */
+export function addDaysToKey(dayKey: string, days: number) {
+  return new Date(Date.parse(`${dayKey}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
+}
+
 /** The same wall-clock time `days` operator days later (DST-safe). */
 export function addOperatorDays(value: Date | string, days: number) {
   const w = wallClock(value);

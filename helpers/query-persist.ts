@@ -8,10 +8,10 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
  * Query keys (first segment, e.g. `queryKeys.feed.all()[0]`) whose data survives a cold start:
- * the screen shows the last rows at once and refetches behind them. Add only public,
- * non-personal data — MMKV is not encrypted. Empty: nothing is persisted.
+ * the screen shows the last rows at once and refetches behind them. MMKV is not encrypted:
+ * the driver's own schedule is accepted here so it reads with no signal (README trade-off).
  */
-export const PERSISTED_QUERY_ROOTS: readonly string[] = [];
+export const PERSISTED_QUERY_ROOTS: readonly string[] = ['assignments'];
 
 export const persistOptions: Omit<PersistQueryClientOptions, 'queryClient'> = {
   persister: createSyncStoragePersister({

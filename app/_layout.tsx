@@ -1,3 +1,13 @@
+import {
+  AtkinsonHyperlegibleNext_400Regular,
+  AtkinsonHyperlegibleNext_600SemiBold,
+  AtkinsonHyperlegibleNext_700Bold,
+} from '@expo-google-fonts/atkinson-hyperlegible-next';
+import {
+  SofiaSansExtraCondensed_700Bold,
+  SofiaSansExtraCondensed_800ExtraBold,
+} from '@expo-google-fonts/sofia-sans-extra-condensed';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
@@ -16,6 +26,20 @@ import { makeStyles } from '@/theme';
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  // Keys are the family names in `fonts` (theme/tokens.ts). The icon font is loaded here so
+  // icons render on web before first paint.
+  const [fontsLoaded, fontError] = useFonts({
+    SofiaSansExtraCondensed_700Bold,
+    SofiaSansExtraCondensed_800ExtraBold,
+    AtkinsonHyperlegibleNext_400Regular,
+    AtkinsonHyperlegibleNext_600SemiBold,
+    AtkinsonHyperlegibleNext_700Bold,
+    MaterialDesignIcons: require('@react-native-vector-icons/material-design-icons/fonts/MaterialDesignIcons.ttf'),
+  });
+
+  // The splash stays up until fonts are ready; on a font error the app falls back to system fonts.
+  if (!fontsLoaded && !fontError) return null;
+
   return (
     <AppProviders>
       <RootNavigator />
@@ -73,7 +97,6 @@ function RootNavigator() {
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected guard={signedIn}>
           <Stack.Screen name="(main)" />
-          <Stack.Screen name="(modals)" options={{ presentation: 'modal' }} />
         </Stack.Protected>
         <Stack.Protected guard={!signedIn}>
           <Stack.Screen name="(auth)" />

@@ -19,7 +19,7 @@ const cancelled: PendingChange = {
   revision: 2,
   changedAt: at('01', '12:00'),
   kind: 'cancelled',
-  changes: [{ field: 'status', from: 'not_started', to: 'cancelled' }],
+  changes: [{ field: 'status', from: 'scheduled', to: 'cancelled' }],
 };
 
 describe('buildSchedule', () => {

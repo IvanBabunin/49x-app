@@ -8,11 +8,11 @@ Use the `expo` plugin skills (enabled in `.claude/settings.json`) for Expo, EAS 
 
 **Navigation: B — stack (levels): one Stack for every level; group `(main)`**
 
-**Language: code, comments, docs and commit messages are English. UI strings go through i18n (`en` default).**
+**Language: code, comments, docs and commit messages are English. UI strings go through i18n (`en` only).**
 
 ## Stack
 
-Expo SDK 57 · Expo Router · TypeScript strict · TanStack Query (server state) · Zustand (client state) · react-hook-form + zod · i18next (`en` default, `uk`) · MMKV + expo-secure-store · Reanimated + Worklets · `@react-native-vector-icons/*` · EAS Build / Update. Development builds only (no Expo Go).
+Expo SDK 57 · Expo Router · TypeScript strict · TanStack Query (server state) · Zustand (client state) · react-hook-form + zod · i18next (`en` only) · MMKV + expo-secure-store · Reanimated + Worklets · `@react-native-vector-icons/*` · EAS Build / Update. Development builds only (no Expo Go).
 
 Install native packages with `npx expo install <pkg>`, never plain `npm i`.
 
@@ -101,7 +101,7 @@ A component in `screens/<section>` is used by that section only. The moment a se
 - Styles: `const useStyles = makeStyles((t) => ({ … }))` at the bottom of the file. Inline styles only for dynamic values.
 - Every screen is wrapped in `<Screen>`.
 - Every loading, empty and error state is handled (`EmptyState`, `ErrorState`, `loading` on `Button`).
-- Every user-facing string goes through `t()`. Namespaces are sections: `useTranslation('orders')`, shared strings in `common`. Need keys from several namespaces → `useTranslation(['orders', 'common'])` and prefix the non-first ones: `t('common:actions.save')`. Add keys to **every** locale (`en`, `uk`), and register new namespaces in `i18n/resources.ts`.
+- Every user-facing string goes through `t()`. Namespaces are sections: `useTranslation('orders')`, shared strings in `common`. Need keys from several namespaces → `useTranslation(['orders', 'common'])` and prefix the non-first ones: `t('common:actions.save')`. The app ships English only (`en`); register new namespaces in `i18n/resources.ts`.
 - zod error messages are translation keys (`'auth:errors.emailInvalid'`); `FormInput` translates them.
 - Icons: `@react-native-vector-icons/material-design-icons`.
 
@@ -134,7 +134,7 @@ If Expo ships a native component for it, use that. Never fake native look (glass
 1. Contract in `types/models/order.ts`; routes in `helpers/api/mock/`.
 2. Paths in `helpers/api/endpoints.ts` → `api/orders.ts` → keys in `helpers/api/query-keys.ts` → `hooks/api/orders/useOrders.ts`.
 3. Route files in `app/` + paths in `helpers/routes.ts` → components in `components/screens/orders/`.
-4. `i18n/locales/{en,uk}/orders.json` → register in `i18n/resources.ts`.
+4. `i18n/locales/en/orders.json` → register in `i18n/resources.ts`.
 5. Form? zod schema in `types/forms/`.
 
 ## Done means

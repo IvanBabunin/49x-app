@@ -1,13 +1,21 @@
 import { ActivityIndicator, Pressable, type PressableProps } from 'react-native';
 
-import { makeStyles, useTheme } from '@/theme';
+import { makeStyles, useTheme, type Colors } from '@/theme';
 
 import { Text } from './Text';
 
 type ButtonProps = Omit<PressableProps, 'children'> & {
   title: string;
-  variant?: 'primary' | 'secondary' | 'ghost';
+  /** `action` is the one amber "act now" control per screen: full width, thumb-zone height. */
+  variant?: 'primary' | 'secondary' | 'ghost' | 'action';
   loading?: boolean;
+};
+
+const TEXT_COLOR: Record<NonNullable<ButtonProps['variant']>, keyof Colors> = {
+  primary: 'onPrimary',
+  secondary: 'text',
+  ghost: 'text',
+  action: 'onAction',
 };
 
 export function Button({
@@ -21,7 +29,7 @@ export function Button({
   const styles = useStyles();
   const theme = useTheme();
   const isDisabled = disabled || loading;
-  const textColor = variant === 'primary' ? 'onPrimary' : 'primary';
+  const textColor = TEXT_COLOR[variant];
 
   return (
     <Pressable
@@ -32,7 +40,7 @@ export function Button({
         styles.base,
         styles[variant],
         state.pressed && styles.pressed,
-        isDisabled && styles.disabled,
+        disabled && styles.disabled,
         typeof style === 'function' ? style(state) : style,
       ]}
       {...props}
@@ -40,7 +48,12 @@ export function Button({
       {loading ? (
         <ActivityIndicator color={theme.colors[textColor]} />
       ) : (
-        <Text variant="label" color={textColor}>
+        <Text
+          variant={variant === 'action' ? 'actionLabel' : 'label'}
+          color={textColor}
+          maxFontSizeMultiplier={1.4}
+          numberOfLines={1}
+        >
           {title}
         </Text>
       )}
@@ -50,7 +63,7 @@ export function Button({
 
 const useStyles = makeStyles((t) => ({
   base: {
-    minHeight: 48,
+    minHeight: t.tapTarget.min,
     paddingHorizontal: t.spacing.lg,
     borderRadius: t.radius.md,
     alignItems: 'center',
@@ -59,6 +72,12 @@ const useStyles = makeStyles((t) => ({
   primary: { backgroundColor: t.colors.primary },
   secondary: { borderWidth: 1, borderColor: t.colors.border, backgroundColor: t.colors.surface },
   ghost: { backgroundColor: 'transparent' },
-  pressed: { opacity: 0.8 },
-  disabled: { opacity: 0.5 },
+  action: {
+    alignSelf: 'stretch',
+    minHeight: t.tapTarget.action + t.spacing.sm,
+    paddingVertical: t.spacing.md,
+    backgroundColor: t.colors.action,
+  },
+  pressed: { opacity: 0.75 },
+  disabled: { opacity: 0.45 },
 }));

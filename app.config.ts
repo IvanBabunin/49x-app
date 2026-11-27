@@ -84,8 +84,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       {
         image: './assets/splash-icon.png',
         imageWidth: 200,
-        backgroundColor: '#FFFFFF',
-        dark: { backgroundColor: '#101214' },
+        backgroundColor: '#F5F3EE',
+        dark: { backgroundColor: '#0E1013' },
       },
     ],
     // Required by the iOS 27 SDK: without the UIScene life cycle the app fails to launch

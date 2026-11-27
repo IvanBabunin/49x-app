@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
-import { ScrollView, View, type ViewStyle } from 'react-native';
+import { Platform, ScrollView, View, type ViewStyle } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
-import { makeStyles } from '@/theme';
+import { contentMaxWidth, makeStyles } from '@/theme';
 
 type ScreenProps = {
   children: ReactNode;
@@ -24,24 +24,45 @@ export function Screen({
   const content = [padded && styles.padded, contentStyle];
 
   return (
-    <SafeAreaView edges={edges} style={styles.root}>
-      {scroll ? (
-        <ScrollView
-          contentContainerStyle={content}
-          keyboardShouldPersistTaps="handled"
-          contentInsetAdjustmentBehavior="automatic"
-        >
-          {children}
-        </ScrollView>
-      ) : (
-        <View style={[styles.fill, ...content]}>{children}</View>
-      )}
-    </SafeAreaView>
+    <View style={styles.backdrop}>
+      <SafeAreaView edges={edges} style={styles.root}>
+        {scroll ? (
+          <ScrollView
+            contentContainerStyle={content}
+            keyboardShouldPersistTaps="handled"
+            contentInsetAdjustmentBehavior="automatic"
+          >
+            {children}
+          </ScrollView>
+        ) : (
+          <View style={[styles.fill, ...content]}>{children}</View>
+        )}
+      </SafeAreaView>
+    </View>
   );
 }
 
+const DOT_GRID = 6;
+
 const useStyles = makeStyles((t) => ({
-  root: { flex: 1, backgroundColor: t.colors.background },
+  // On wide screens (web, tablets) the app sits in a phone-width column on a dot-matrix board.
+  backdrop: {
+    flex: 1,
+    backgroundColor: t.colors.backdrop,
+    ...Platform.select<ViewStyle>({
+      web: {
+        backgroundImage: `radial-gradient(${t.colors.border} 1px, transparent 1.5px)`,
+        backgroundSize: `${DOT_GRID}px ${DOT_GRID}px`,
+      } as ViewStyle,
+    }),
+  },
+  root: {
+    flex: 1,
+    width: '100%',
+    maxWidth: contentMaxWidth,
+    alignSelf: 'center',
+    backgroundColor: t.colors.background,
+  },
   fill: { flex: 1 },
   padded: { padding: t.spacing.lg, gap: t.spacing.lg },
 }));

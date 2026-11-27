@@ -98,6 +98,8 @@ const useStyles = makeStyles((t) => ({
     borderCurve: 'continuous',
     backgroundColor: t.colors.surface,
     boxShadow: t.shadows.card,
+    borderWidth: t.hairline.width,
+    borderColor: t.hairline.color,
   },
   demoText: { flex: 1, gap: t.spacing.xs / 2 },
   pressed: { opacity: 0.7 },

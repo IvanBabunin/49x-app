@@ -1,0 +1,67 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>A3 · Moonlight</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>:root{--bg:#0B0F17;--ink:#EEF1F6;--muted:#A1A9B8;--acc:#8FB8FF;--acc2:#B9D2FF;--onacc:#0A1A33;--g1:#2B3F6B;--g2:#3D5C5C;--glow:.40;--card:rgba(22,28,40,.55);--sheet:rgba(12,16,24,.64)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#030405;display:grid;place-items:center;min-height:100vh;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif}
+.phone{width:390px;height:844px;overflow:hidden;position:relative;border-radius:44px;background:var(--bg);color:var(--ink)}
+/* slow moving city-light glow behind everything: the thing the blur shows */
+.sky{position:absolute;inset:-20%;filter:blur(80px);opacity:var(--glow)}
+.sky i{position:absolute;border-radius:50%}
+.sky i:nth-child(1){width:300px;height:300px;background:var(--g1);left:-60px;top:60px;animation:drift 26s ease-in-out infinite alternate}
+.sky i:nth-child(2){width:280px;height:280px;background:var(--g2);right:-80px;top:420px;animation:drift 32s ease-in-out infinite alternate-reverse}
+.sky i:nth-child(3){display:none}
+@keyframes drift{to{transform:translate(40px,-30px) scale(1.08)}}
+.content{position:relative;z-index:1}
+.top{padding:58px 20px 6px;display:flex;justify-content:space-between;align-items:center}
+.top h1{font-weight:800;font-size:32px}
+.av{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.12);backdrop-filter:blur(20px);display:grid;place-items:center;font-weight:700;font-size:14px;border:1px solid rgba(255,255,255,.15)}
+.sec{display:flex;justify-content:space-between;padding:14px 20px 8px;font-size:14px;color:var(--muted)}
+.sec b{color:#E8F1EE}
+.card{margin:0 16px 12px;padding:16px;border-radius:20px;background:var(--card);backdrop-filter:blur(24px) saturate(140%);border:1px solid rgba(255,255,255,.08);animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+.card:nth-of-type(2){animation-delay:.08s}.card:nth-of-type(3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.l1{display:flex;justify-content:space-between;align-items:baseline}
+.time{font-weight:800;font-size:28px;font-variant-numeric:tabular-nums}
+.time span{color:var(--muted);font-weight:700}
+.plate{font-size:13px;font-weight:700;color:var(--muted)}
+.place{font-weight:700;font-size:16px;margin-top:6px}
+.sub{font-size:13px;color:var(--muted);margin-top:2px}
+.strip{position:relative;margin:16px 7px 6px;height:14px}
+.strip .ln{position:absolute;left:0;right:0;top:5.5px;height:3px;background:rgba(255,255,255,.14);border-radius:2px}
+.strip .fill{position:absolute;left:0;top:5.5px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.strip i{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:3px solid rgba(255,255,255,.25);background:var(--bg)}
+.strip i.d{border-color:var(--acc);background:var(--acc)}
+.strip i.now{border-color:var(--acc)}
+.strip i.now::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--acc);animation:ping 1.8s ease-out infinite}
+@keyframes ping{from{transform:scale(.6);opacity:.9}to{transform:scale(1.8);opacity:0}}
+/* the bus: a light that travels along the filled part */
+.bus{position:absolute;top:2px;width:10px;height:10px;border-radius:50%;background:#fff;animation:ride 3.2s ease-in-out infinite}
+@keyframes ride{from{left:0}to{left:calc(50% - 5px)}}
+.stops{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px 34px;border-radius:28px 28px 0 0;background:var(--sheet);backdrop-filter:blur(30px) saturate(160%);border-top:1px solid rgba(255,255,255,.1)}
+.sheet .row{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.sheet .big{font-weight:800;font-size:52px;font-variant-numeric:tabular-nums;line-height:1}
+.sheet small{color:var(--muted);font-size:13px}
+.sheet .p{font-weight:700;font-size:16px}
+.btn{height:58px;border-radius:18px;background:var(--acc);color:var(--onacc);display:grid;place-items:center;font-weight:800;font-size:18px;position:relative;overflow:hidden}
+
+@keyframes shine{60%,100%{left:120%}}
+</style></head><body>
+<div class="phone">
+ <div class="sky"><i></i><i></i><i></i></div>
+ <div class="content">
+  <div class="top"><h1>My shifts</h1><div class="av">TD</div></div>
+  <div class="sec"><span><b>Today</b> · Fri 27 Nov</span><span>4 jobs</span></div>
+  <div class="card"><div class="l1"><div class="time">05:20 <span>– 06:10</span></div><div class="plate">ABC-123</div></div>
+   <div class="place">Central Bus Station → Northfield Plant</div><div class="sub">Northfield Manufacturing · 42 passengers</div>
+   <div class="strip"><div class="ln"></div><div class="fill" style="width:50%"></div><div class="bus"></div><i class="d" style="left:0"></i><i class="now" style="left:50%"></i><i style="left:100%"></i></div>
+   <div class="stops"><span>Central Bus Station</span><span>Market Square</span><span>Northfield Plant</span></div></div>
+  <div class="card"><div class="l1"><div class="time">07:45 <span>– 11:30</span></div><div class="plate">TOR-874</div></div>
+   <div class="place">Hotel Krasnapolsky → Keukenhof</div><div class="sub">Alpine Tours · Group 12B · 48 passengers</div>
+   <div class="strip"><div class="ln"></div><i style="left:0"></i><i style="left:33%"></i><i style="left:66%"></i><i style="left:100%"></i></div>
+   <div class="stops"><span>Hotel Krasnapolsky</span><span>Zaanse Schans</span><span>Keukenhof</span></div></div>
+ </div>
+ <div class="sheet"><div class="row"><div class="big">05:20</div><div><small>Next up · Now</small><div class="p">Central Bus Station, Bay 4</div></div></div><div class="btn">Arrived at pickup</div></div>
+</div>
+</body></html>

@@ -1,5 +1,6 @@
+import { BlurTargetView } from 'expo-blur';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,7 +10,7 @@ import { CallDispatchButton } from '@/components/screens/assignments/CallDispatc
 import { ChangeBanner } from '@/components/screens/assignments/ChangeBanner';
 import { StatusAction } from '@/components/screens/assignments/StatusAction';
 import { EmptyState, ErrorState, Screen } from '@/components/shared/layout';
-import { Button, Snackbar } from '@/components/shared/ui';
+import { Button, FrostedSheet, Snackbar } from '@/components/shared/ui';
 import { isApiError } from '@/helpers/api/errors';
 import { isActive } from '@/helpers/assignment/status';
 import { ROUTES } from '@/helpers/routes';
@@ -17,7 +18,7 @@ import { useAcknowledgeChange } from '@/hooks/api/assignments/useAcknowledgeChan
 import { useAssignments } from '@/hooks/api/assignments/useAssignments';
 import { useStatusStep } from '@/hooks/ui/useStatusStep';
 import { useNow } from '@/hooks/utils/useNow';
-import { makeStyles } from '@/theme';
+import { makeStyles, useTheme } from '@/theme';
 
 export default function AssignmentScreen() {
   const { t } = useTranslation('assignments');
@@ -32,6 +33,8 @@ export default function AssignmentScreen() {
   const acknowledge = useAcknowledgeChange();
   const [barHeight, setBarHeight] = useState(0);
   const insets = useSafeAreaInsets();
+  const { ambient } = useTheme();
+  const blurTarget = useRef<View>(null);
 
   const header = (
     <Stack.Screen
@@ -86,28 +89,43 @@ export default function AssignmentScreen() {
     : null;
 
   const hasBar = assignment.status !== 'cancelled';
+  // At night the bar is frosted glass, so it floats over the details instead of below them.
+  const floating = !!ambient && hasBar;
 
   return (
     // The bar's white sheet runs under the home indicator, so it takes the bottom inset itself.
     <Screen padded={false} edges={hasBar ? [] : ['bottom']}>
       {header}
-      <ScrollView contentContainerStyle={styles.content}>
-        {change ? (
-          <ChangeBanner
-            change={change}
-            loading={acknowledge.isPending}
-            error={ackError}
-            primary={!isActive(assignment.status)}
-            onAcknowledge={() =>
-              acknowledge.mutate({ id: assignment.id, revision: change.revision })
-            }
-          />
-        ) : null}
-        <AssignmentDetails assignment={assignment} now={now} />
-      </ScrollView>
+      <BlurTargetView ref={blurTarget} style={styles.fill}>
+        <ScrollView
+          contentContainerStyle={[
+            styles.content,
+            floating && { paddingBottom: styles.content.paddingBottom + barHeight + insets.bottom },
+          ]}
+          scrollIndicatorInsets={floating ? { bottom: barHeight + insets.bottom } : undefined}
+        >
+          {change ? (
+            <ChangeBanner
+              change={change}
+              loading={acknowledge.isPending}
+              error={ackError}
+              primary={!isActive(assignment.status)}
+              onAcknowledge={() =>
+                acknowledge.mutate({ id: assignment.id, revision: change.revision })
+              }
+            />
+          ) : null}
+          <AssignmentDetails assignment={assignment} now={now} />
+        </ScrollView>
+      </BlurTargetView>
       {hasBar ? (
-        <View
-          style={[styles.bar, { paddingBottom: styles.bar.paddingBottom + insets.bottom }]}
+        <FrostedSheet
+          blurTarget={blurTarget}
+          style={[
+            styles.bar,
+            floating && styles.floating,
+            { paddingBottom: styles.bar.paddingBottom + insets.bottom },
+          ]}
           onLayout={(e) => setBarHeight(e.nativeEvent.layout.height - insets.bottom)}
         >
           <StatusAction
@@ -117,7 +135,7 @@ export default function AssignmentScreen() {
             onAdvance={() => step.advance(assignment)}
             onOpenAssignment={(other) => router.push(ROUTES.ASSIGNMENT(other))}
           />
-        </View>
+        </FrostedSheet>
       ) : null}
       <Snackbar {...step.snackbar} offset={hasBar ? barHeight : 0} />
     </Screen>
@@ -131,10 +149,7 @@ const useStyles = makeStyles((t) => ({
     paddingHorizontal: t.spacing.lg,
     paddingTop: t.spacing.lg,
     paddingBottom: t.spacing.lg,
-    borderTopLeftRadius: t.radius.xl,
-    borderTopRightRadius: t.radius.xl,
-    borderCurve: 'continuous',
-    backgroundColor: t.colors.surface,
-    boxShadow: t.shadows.sheet,
   },
+  fill: { flex: 1 },
+  floating: { position: 'absolute', left: 0, right: 0, bottom: 0 },
 }));

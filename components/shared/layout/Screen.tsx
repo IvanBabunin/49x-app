@@ -4,6 +4,8 @@ import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { contentMaxWidth, makeStyles } from '@/theme';
 
+import { NightGlow } from './NightGlow';
+
 type ScreenProps = {
   children: ReactNode;
   scroll?: boolean;
@@ -25,6 +27,7 @@ export function Screen({
 
   return (
     <View style={styles.backdrop}>
+      <NightGlow />
       <SafeAreaView edges={edges} style={styles.root}>
         {scroll ? (
           <ScrollView
@@ -43,14 +46,14 @@ export function Screen({
 }
 
 const useStyles = makeStyles((t) => ({
-  // On wide screens (web, tablets) the app sits in a phone-width column on the same ground.
+  // On wide screens (web, tablets) the app sits in a phone-width column on the same ground,
+  // so the column is transparent and the night glow can spread past its edges.
   backdrop: { flex: 1, backgroundColor: t.colors.background },
   root: {
     flex: 1,
     width: '100%',
     maxWidth: contentMaxWidth,
     alignSelf: 'center',
-    backgroundColor: t.colors.background,
   },
   fill: { flex: 1 },
   padded: { padding: t.spacing.lg, gap: t.spacing.lg },

@@ -1,7 +1,8 @@
+import type { RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 
-import { BigTime, Text } from '@/components/shared/ui';
+import { BigTime, FrostedSheet, Text } from '@/components/shared/ui';
 import { isActive } from '@/helpers/assignment/status';
 import { dayDiff, formatClock } from '@/helpers/format/assignment-time';
 import { makeStyles, stackedFontScale } from '@/theme';
@@ -17,6 +18,8 @@ type NextUpCardProps = {
   loading?: boolean;
   /** The sheet runs under the home indicator, so it pads itself by the bottom inset. */
   bottomInset?: number;
+  /** What the night sheet blurs on Android. */
+  blurTarget?: RefObject<View | null>;
   onAdvance: () => void;
   onOpen: (id: string) => void;
 };
@@ -35,6 +38,7 @@ export function NextUpCard({
   now,
   loading,
   bottomInset = 0,
+  blurTarget,
   onAdvance,
   onOpen,
 }: NextUpCardProps) {
@@ -61,7 +65,10 @@ export function NextUpCard({
           : null;
 
   return (
-    <View style={[styles.root, { paddingBottom: styles.root.paddingBottom + bottomInset }]}>
+    <FrostedSheet
+      blurTarget={blurTarget}
+      style={[styles.root, { paddingBottom: styles.root.paddingBottom + bottomInset }]}
+    >
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={t('nextUp.open', { id })}
@@ -98,7 +105,7 @@ export function NextUpCard({
         onOpenAssignment={onOpen}
         onReviewChange={() => onOpen(assignment.id)}
       />
-    </View>
+    </FrostedSheet>
   );
 }
 
@@ -108,11 +115,6 @@ const useStyles = makeStyles((t) => ({
     paddingTop: t.spacing.xl,
     paddingBottom: t.spacing.lg,
     paddingHorizontal: t.spacing.lg,
-    borderTopLeftRadius: t.radius.xl,
-    borderTopRightRadius: t.radius.xl,
-    borderCurve: 'continuous',
-    backgroundColor: t.colors.surface,
-    boxShadow: t.shadows.sheet,
   },
   summary: {
     flexDirection: 'row',

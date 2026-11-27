@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>C · Calm Glass</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#050807;display:grid;place-items:center;min-height:100vh;font-family:'Atkinson Hyperlegible Next',system-ui,sans-serif}
+.phone{width:390px;height:844px;overflow:hidden;position:relative;border-radius:44px;background:#111714;color:#EAF0ED}
+.top{position:sticky;top:0;z-index:2;padding:58px 20px 10px;display:flex;justify-content:space-between;align-items:center;background:rgba(17,23,20,.7);backdrop-filter:blur(20px)}
+.top h1{font-weight:800;font-size:32px}
+.av{width:40px;height:40px;border-radius:50%;background:#1A221E;display:grid;place-items:center;font-weight:700;font-size:14px}
+.sec{display:flex;justify-content:space-between;padding:10px 20px 8px;font-size:14px;color:#9DABA5}
+.sec b{color:#EAF0ED}
+.card{margin:0 16px 12px;padding:16px;border-radius:18px;background:#1A221E;transition:transform .2s}
+.card.live{background:linear-gradient(#1A221E,#1A221E) padding-box,linear-gradient(120deg,#3FB68E,#3FB68E33 60%,transparent) border-box;border:1.5px solid transparent}
+.l1{display:flex;justify-content:space-between;align-items:baseline}
+.time{font-weight:800;font-size:28px;font-variant-numeric:tabular-nums}
+.time span{color:#9DABA5;font-weight:700}
+.plate{font-size:13px;font-weight:700;color:#9DABA5}
+.place{font-weight:700;font-size:16px;margin-top:6px}
+.sub{font-size:13px;color:#9DABA5;margin-top:2px}
+.strip{position:relative;margin:16px 7px 6px;height:14px}
+.strip .ln{position:absolute;left:0;right:0;top:5.5px;height:3px;background:#2F3A35;border-radius:2px}
+.strip .fill{position:absolute;left:0;top:5.5px;height:3px;border-radius:2px;background:#3FB68E;width:50%;transform-origin:left;animation:grow 1.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.strip i{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:3px solid #2F3A35;background:#1A221E}
+.strip i.d{border-color:#3FB68E;background:#3FB68E}
+.strip i.now{border-color:#3FB68E}
+.strip i.now::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #3FB68E;animation:ping 2s ease-out infinite}
+@keyframes ping{from{transform:scale(.6);opacity:.8}to{transform:scale(1.7);opacity:0}}
+.stops{display:flex;justify-content:space-between;font-size:11px;color:#9DABA5}
+/* the list scrolls under a frosted sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:18px 20px 34px;border-radius:28px 28px 0 0;background:rgba(26,34,30,.72);backdrop-filter:blur(28px) saturate(150%);border-top:1px solid rgba(255,255,255,.06)}
+.sheet .row{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.sheet .big{font-weight:800;font-size:52px;font-variant-numeric:tabular-nums;line-height:1}
+.sheet small{color:#9DABA5;font-size:13px}
+.sheet .p{font-weight:700;font-size:16px}
+.btn{height:58px;border-radius:18px;background:#3FB68E;color:#0A1F17;display:grid;place-items:center;font-weight:800;font-size:18px}
+</style></head><body>
+<div class="phone">
+ <div class="top"><h1>My shifts</h1><div class="av">TD</div></div>
+ <div class="sec"><span><b>Today</b> · Fri 27 Nov</span><span>4 jobs</span></div>
+ <div class="card live"><div class="l1"><div class="time">05:20 <span>– 06:10</span></div><div class="plate">ABC-123</div></div>
+  <div class="place">Central Bus Station → Northfield Plant</div><div class="sub">Northfield Manufacturing · 42 passengers</div>
+  <div class="strip"><div class="ln"></div><div class="fill"></div><i class="d" style="left:0"></i><i class="now" style="left:50%"></i><i style="left:100%"></i></div>
+  <div class="stops"><span>Central Bus Station</span><span>Market Square</span><span>Northfield Plant</span></div></div>
+ <div class="card"><div class="l1"><div class="time">07:45 <span>– 11:30</span></div><div class="plate">TOR-874</div></div>
+  <div class="place">Hotel Krasnapolsky → Keukenhof</div><div class="sub">Alpine Tours · 48 passengers</div>
+  <div class="strip"><div class="ln"></div><i style="left:0"></i><i style="left:33%"></i><i style="left:66%"></i><i style="left:100%"></i></div>
+  <div class="stops"><span>Hotel Krasnapolsky</span><span>Zaanse Schans</span><span>Keukenhof</span></div></div>
+ <div class="card"><div class="l1"><div class="time">15:40 <span>– 16:30</span></div><div class="plate">ABC-123</div></div>
+  <div class="place">Northfield Plant → Central Bus Station</div><div class="sub">Northfield Manufacturing · 40 passengers</div></div>
+ <div class="sheet"><div class="row"><div class="big">05:20</div><div><small>Next up · Now</small><div class="p">Central Bus Station, Bay 4</div></div></div><div class="btn">Arrived at pickup</div></div>
+</div>
+</body></html>

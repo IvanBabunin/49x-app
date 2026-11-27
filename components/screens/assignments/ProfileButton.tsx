@@ -44,6 +44,8 @@ const useStyles = makeStyles((t) => ({
     borderRadius: t.radius.full,
     backgroundColor: t.colors.surface,
     boxShadow: t.shadows.card,
+    borderWidth: t.hairline.width,
+    borderColor: t.hairline.color,
   },
   pressed: { backgroundColor: t.colors.surfaceMuted },
 }));

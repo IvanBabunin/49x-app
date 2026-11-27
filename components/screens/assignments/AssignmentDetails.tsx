@@ -62,5 +62,7 @@ const useStyles = makeStyles((t) => ({
     borderCurve: 'continuous',
     backgroundColor: t.colors.surface,
     boxShadow: t.shadows.card,
+    borderWidth: t.hairline.width,
+    borderColor: t.hairline.color,
   },
 }));

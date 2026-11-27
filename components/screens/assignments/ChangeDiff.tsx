@@ -199,7 +199,7 @@ const useStyles = makeStyles((t) => ({
     borderRadius: t.stopStrip.dot / 2,
     borderWidth: t.stopStrip.ring,
     borderColor: t.colors.border,
-    backgroundColor: t.colors.surface,
+    backgroundColor: t.colors.surfaceSolid,
   },
   dotMoved: { borderColor: t.colors.primary },
   dotRemoved: { borderColor: t.colors.notice },

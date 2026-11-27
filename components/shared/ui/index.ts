@@ -1,5 +1,7 @@
 export { BigTime } from './BigTime';
 export { Button } from './Button';
+export { FrostedBackdrop } from './FrostedBackdrop';
+export { FrostedSheet } from './FrostedSheet';
 export { Input } from './Input';
 export { Snackbar } from './Snackbar';
 export { StatusPill } from './StatusPill';

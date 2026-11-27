@@ -4,7 +4,8 @@ import type { TextStyle } from 'react-native';
  * Design tokens. Components take colors and spacing ONLY from here.
  * Direction: "Route Strip" — calm white cards on a soft grey-green ground, one green for
  * progress, selection and the single primary button, a quiet red for dispatcher changes.
- * Night is the same world on a dark ground, not a different look.
+ * Night is "Moonlight": a navy ground under a slow ambient glow, translucent cards with a
+ * hairline edge, frosted sheets, and pale sky blue in place of the green.
  */
 const palette = {
   ground: '#F4F6F5',
@@ -17,28 +18,37 @@ const palette = {
   noticeRed: '#9C2A12',
   noticeWash: '#FFF1EE',
   white: '#FFFFFF',
-  nightGround: '#111714',
-  nightCard: '#1A221E',
-  nightCardMuted: '#242E29',
-  nightCardRaised: '#35423C',
-  nightInk: '#EAF0ED',
-  nightInkMuted: '#9DABA5',
-  nightRule: '#2F3A35',
-  nightGreen: '#3FB68E',
-  nightOnGreen: '#0A1F17',
+  nightGround: '#0B0F17',
+  nightCard: 'rgba(22, 28, 40, 0.55)',
+  nightCardSolid: '#121722',
+  nightCardMuted: '#1C2331',
+  nightCardRaised: '#323C50',
+  nightSheet: 'rgba(12, 16, 24, 0.64)',
+  nightHairline: 'rgba(255, 255, 255, 0.08)',
+  nightInk: '#EEF1F6',
+  nightInkMuted: '#A1A9B8',
+  nightRule: '#343D4F',
+  nightSky: '#8FB8FF',
+  nightOnSky: '#0A1A33',
   nightNoticeRed: '#F4A08C',
-  nightNoticeWash: '#2C1A15',
+  nightNoticeWash: '#2A1A1F',
+  nightGlowBlue: '#2B3F6B',
+  nightGlowTeal: '#3D5C5C',
 };
 
 export const lightColors = {
   /** The ground every screen sits on, also around the phone column on web. */
   background: palette.ground,
-  /** Cards, sheets, inputs. */
+  /** Cards and inputs. Translucent at night so the ambient glow shows through. */
   surface: palette.card,
+  /** An opaque `surface` for hollow dots that sit on a line. */
+  surfaceSolid: palette.card,
   /** Placeholders and pressed rows on a card. */
   surfaceMuted: palette.cardMuted,
   /** The selected segment on a `surfaceMuted` track: lifts off it in both themes. */
   surfaceRaised: palette.card,
+  /** Bottom sheets. At night it tints a system blur, so it is translucent. */
+  sheet: palette.card,
   text: palette.ink,
   textMuted: palette.inkMuted,
   border: palette.rule,
@@ -58,13 +68,15 @@ export type Colors = typeof lightColors;
 export const darkColors: Colors = {
   background: palette.nightGround,
   surface: palette.nightCard,
+  surfaceSolid: palette.nightCardSolid,
   surfaceMuted: palette.nightCardMuted,
   surfaceRaised: palette.nightCardRaised,
+  sheet: palette.nightSheet,
   text: palette.nightInk,
   textMuted: palette.nightInkMuted,
   border: palette.nightRule,
-  primary: palette.nightGreen,
-  onPrimary: palette.nightOnGreen,
+  primary: palette.nightSky,
+  onPrimary: palette.nightOnSky,
   notice: palette.nightNoticeRed,
   noticeSurface: palette.nightNoticeWash,
   inverse: palette.nightInk,
@@ -93,11 +105,11 @@ const lightStatus: StatusColors = {
 };
 
 const darkStatus: StatusColors = {
-  not_started: { fg: '#B5C2BC', bg: '#242E29' },
-  on_the_way: { fg: '#7FD3B4', bg: '#173027' },
-  arrived_at_pickup: { fg: '#7FD3B4', bg: '#183A2E' },
-  in_progress: { fg: '#8FE0C2', bg: '#1B4535' },
-  completed: { fg: '#9DABA5', bg: '#1E2622' },
+  not_started: { fg: '#B4BCCB', bg: '#1C2331' },
+  on_the_way: { fg: '#A9C8FF', bg: '#17243D' },
+  arrived_at_pickup: { fg: '#A9C8FF', bg: '#1A2B4A' },
+  in_progress: { fg: '#B9D2FF', bg: '#1E3257' },
+  completed: { fg: '#A1A9B8', bg: '#161B25' },
   cancelled: { fg: palette.nightNoticeRed, bg: palette.nightNoticeWash },
 };
 
@@ -112,6 +124,31 @@ const lightShadows: Shadows = {
 const darkShadows: Shadows = {
   card: '0px 1px 2px rgba(0, 0, 0, 0.35), 0px 4px 12px rgba(0, 0, 0, 0.25)',
   sheet: '0px -2px 6px rgba(0, 0, 0, 0.3), 0px -8px 24px rgba(0, 0, 0, 0.35)',
+};
+
+/** The edge of cards and sheets: none by day, a light hairline on the translucent night cards. */
+type Hairline = { width: number; color: string };
+
+const lightHairline: Hairline = { width: 0, color: 'transparent' };
+const darkHairline: Hairline = { width: 1, color: palette.nightHairline };
+
+/**
+ * Night-only atmosphere; `null` by day. Two soft colour fields drift behind the content,
+ * sheets blur what scrolls under them, and a small light rides the stop strip.
+ */
+export type Ambient = {
+  glow: readonly [string, string];
+  glowOpacity: number;
+  /** expo-blur `intensity` for bottom sheets. */
+  sheetBlur: number;
+  busLight: string;
+};
+
+const darkAmbient: Ambient = {
+  glow: [palette.nightGlowBlue, palette.nightGlowTeal],
+  glowOpacity: 0.4,
+  sheetBlur: 50,
+  busLight: palette.white,
 };
 
 export const spacing = {
@@ -134,7 +171,7 @@ export const radius = {
 export const tapTarget = { min: 48, action: 56 } as const;
 
 /** The stop strip: dot, ring and line sizes. `dotLarge` is the vertical itinerary. */
-export const stopStrip = { dot: 14, dotLarge: 18, ring: 3, line: 3 } as const;
+export const stopStrip = { dot: 14, dotLarge: 18, ring: 3, line: 3, bus: 8 } as const;
 
 /** Width of the phone column on web and tablets. */
 export const contentMaxWidth = 480;
@@ -205,6 +242,8 @@ export type Theme = {
   colors: Colors;
   status: StatusColors;
   shadows: Shadows;
+  hairline: Hairline;
+  ambient: Ambient | null;
   spacing: typeof spacing;
   radius: typeof radius;
   tapTarget: typeof tapTarget;
@@ -219,6 +258,8 @@ export const lightTheme: Theme = {
   colors: lightColors,
   status: lightStatus,
   shadows: lightShadows,
+  hairline: lightHairline,
+  ambient: null,
   ...shared,
 };
 export const darkTheme: Theme = {
@@ -226,5 +267,7 @@ export const darkTheme: Theme = {
   colors: darkColors,
   status: darkStatus,
   shadows: darkShadows,
+  hairline: darkHairline,
+  ambient: darkAmbient,
   ...shared,
 };

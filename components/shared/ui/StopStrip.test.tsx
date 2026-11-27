@@ -3,9 +3,18 @@ import '@/i18n';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
+import { darkTheme, ThemeContext } from '@/theme';
+
 import type { ItineraryStop } from '@/types/models/assignment';
 
 import { StopStrip } from './StopStrip';
+
+let mockReduceMotion = false;
+jest.mock('react-native-reanimated', () => ({
+  __esModule: true,
+  ...jest.requireActual('react-native-reanimated'),
+  useReducedMotion: () => mockReduceMotion,
+}));
 
 const STOPS: ItineraryStop[] = [
   { time: '2026-12-02T07:45:00+01:00', stop: 'Hotel Krasnapolsky' },
@@ -154,5 +163,38 @@ describe('StopStrip', () => {
       textDecorationLine: 'line-through',
     });
     expect(screen.getByLabelText(`${ROUTE} Cancelled`)).toBeTruthy();
+  });
+
+  describe('bus light', () => {
+    const IN_PROGRESS = new Date('2026-12-02T09:00:00+01:00');
+    afterEach(() => {
+      mockReduceMotion = false;
+    });
+    const renderAt = (status: 'in_progress' | 'arrived_at_pickup', dark: boolean) => {
+      const strip = <StopStrip stops={STOPS} status={status} now={IN_PROGRESS} />;
+      render(
+        dark ? <ThemeContext.Provider value={darkTheme}>{strip}</ThemeContext.Provider> : strip,
+      );
+      layout(400);
+    };
+
+    it('rides the filled line at night while the job is in progress', () => {
+      renderAt('in_progress', true);
+      expect(screen.getByTestId('stop-strip-bus')).toBeTruthy();
+    });
+
+    it('stays off by day and when the bus is not moving', () => {
+      renderAt('in_progress', false);
+      expect(screen.queryByTestId('stop-strip-bus')).toBeNull();
+      screen.unmount();
+      renderAt('arrived_at_pickup', true);
+      expect(screen.queryByTestId('stop-strip-bus')).toBeNull();
+    });
+
+    it('stays off under Reduce Motion', () => {
+      mockReduceMotion = true;
+      renderAt('in_progress', true);
+      expect(screen.queryByTestId('stop-strip-bus')).toBeNull();
+    });
   });
 });

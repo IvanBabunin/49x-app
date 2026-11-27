@@ -18,6 +18,8 @@ type ScheduleListProps = {
   onRefresh: () => void;
   onOpen: (id: string) => void;
   header?: ReactElement | null;
+  /** Room for a sheet floating over the end of the list. */
+  bottomInset?: number;
 };
 
 type Section = { key: string; title: string; date?: string; urgent: boolean; data: Assignment[] };
@@ -30,6 +32,7 @@ export function ScheduleList({
   onRefresh,
   onOpen,
   header,
+  bottomInset = 0,
 }: ScheduleListProps) {
   const { t } = useTranslation('assignments');
   const styles = useStyles();
@@ -102,7 +105,11 @@ export function ScheduleList({
       }
       stickySectionHeadersEnabled
       contentInsetAdjustmentBehavior="automatic"
-      contentContainerStyle={styles.content}
+      contentContainerStyle={[
+        styles.content,
+        { paddingBottom: styles.content.paddingBottom + bottomInset },
+      ]}
+      scrollIndicatorInsets={bottomInset ? { bottom: bottomInset } : undefined}
     />
   );
 }

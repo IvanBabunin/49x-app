@@ -95,6 +95,8 @@ const useStyles = makeStyles((t) => ({
     borderCurve: 'continuous',
     backgroundColor: t.colors.surface,
     boxShadow: t.shadows.card,
+    borderWidth: t.hairline.width,
+    borderColor: t.hairline.color,
   },
   pressed: { opacity: 0.85, transform: [{ scale: 0.99 }] },
   faded: { opacity: 0.6 },

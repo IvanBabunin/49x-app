@@ -16,7 +16,7 @@ Constraints from the user: light and airy, calm native feel, less on each row, s
 
 THESIS: The driver's day as calm white cards on a soft grey-green ground, each job carrying its own stops as a small line diagram that fills as the driver reports progress. It refuses the dark "transit board" look and the badge-stacked list row.
 
-OWN-WORLD: Ground #F4F6F5, cards #FFFFFF with 16px radius and a soft offset shadow, ink #17211D, muted #5E6B66, rule #D3DAD7, one green #0F7B5F for progress, selection and the single primary button, notice red #9C2A12 on #FFF1EE for changes and cancellations. One family: Atkinson Hyperlegible Next, tabular figures for every time. Night theme: same world on #111714 with #3FB68E green.
+OWN-WORLD: Ground #F4F6F5, cards #FFFFFF with 16px radius and a soft offset shadow, ink #17211D, muted #5E6B66, rule #D3DAD7, one green #0F7B5F for progress, selection and the single primary button, notice red #9C2A12 on #FFF1EE for changes and cancellations. One family: Atkinson Hyperlegible Next, tabular figures for every time. Night theme (user-chosen "Moonlight", .impeccable/mocks/night/a3-moonlight.html): navy #0B0F17 with a slow, faint blue/slate glow drifting behind translucent navy cards, frosted (system blur) bottom sheets, pale sky-blue #8FB8FF progress and primary button, a small light riding the active job's strip; motion off under Reduce Motion. Day stays as above.
 
 STORY: The driver sees today's jobs and where each one stands from the strips alone, notices anything dispatch changed from a quiet red notice, opens a job for its full route, and moves it forward with one green button.
 

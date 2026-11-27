@@ -38,6 +38,8 @@ const useStyles = makeStyles((t) => ({
     justifyContent: 'center',
     borderRadius: t.radius.full,
     backgroundColor: t.colors.surface,
+    borderWidth: t.hairline.width,
+    borderColor: t.hairline.color,
   },
   pressed: { backgroundColor: t.colors.surfaceMuted },
 }));

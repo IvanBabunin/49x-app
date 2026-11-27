@@ -1,10 +1,10 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useWindowDimensions, View } from 'react-native';
 import Animated, { useReducedMotion, type CSSAnimationKeyframes } from 'react-native-reanimated';
 
 import { shortStopName } from '@/helpers/format/stop-name';
-import { fontScaleCap, makeStyles, spacing, stopStrip, typography } from '@/theme';
+import { fontScaleCap, makeStyles, spacing, stopStrip, typography, useTheme } from '@/theme';
 import type { AssignmentStatus, ItineraryStop } from '@/types/models/assignment';
 
 import { stopProgress, type StopState } from './stop-progress';
@@ -28,6 +28,7 @@ const PULSE: CSSAnimationKeyframes = {
   to: { transform: [{ scale: 2.4 }], opacity: 0 },
 };
 const PULSE_MS = 1800;
+const RIDE_MS = 3200;
 
 type LabelBox = { index: number; left: number; width: number; wrap?: boolean };
 
@@ -89,12 +90,31 @@ export function StopStrip({ stops, status, now }: StopStripProps) {
   const { t } = useTranslation();
   const styles = useStyles();
   const reduceMotion = useReducedMotion();
+  const { ambient } = useTheme();
   const [width, setWidth] = useState(0);
   const [measured, setMeasured] = useState<(number | undefined)[]>([]);
   const { states, filledTo } = stopProgress(stops, status, now);
   const last = stops.length - 1;
   const cancelled = status === 'cancelled';
   const fraction = (i: number) => (last > 0 ? i / last : 0);
+
+  // Night: a small light rides the filled line toward the current stop while the bus moves.
+  const rideTo = fraction(filledTo) * (width - stopStrip.dot) - stopStrip.bus;
+  const riding =
+    !!ambient &&
+    !reduceMotion &&
+    (status === 'on_the_way' || status === 'in_progress') &&
+    filledTo > 0 &&
+    rideTo > 0;
+  const ride = useMemo<CSSAnimationKeyframes>(
+    () => ({
+      from: { transform: [{ translateX: 0 }], opacity: 0 },
+      '15%': { opacity: 1 },
+      '80%': { opacity: 1 },
+      to: { transform: [{ translateX: rideTo }], opacity: 0 },
+    }),
+    [rideTo],
+  );
 
   const target = stops[states.indexOf('current')] ?? stops[Math.max(filledTo, 0)];
   const progress = t(`strip.progress.${status}`, { stop: target?.stop ?? '' });
@@ -131,6 +151,22 @@ export function StopStrip({ stops, status, now }: StopStripProps) {
           <View
             testID="stop-strip-fill"
             style={[styles.fill, { width: `${fraction(filledTo) * 100}%` }]}
+          />
+        ) : null}
+        {riding && ambient ? (
+          <Animated.View
+            testID="stop-strip-bus"
+            pointerEvents="none"
+            style={[
+              styles.bus,
+              {
+                backgroundColor: ambient.busLight,
+                animationName: ride,
+                animationDuration: RIDE_MS,
+                animationIterationCount: 'infinite',
+                animationTimingFunction: 'ease-in-out',
+              },
+            ]}
           />
         ) : null}
         {stops.map((stop, i) => {
@@ -230,6 +266,13 @@ const useStyles = makeStyles((t) => ({
     borderRadius: t.stopStrip.line,
     backgroundColor: t.colors.primary,
   },
+  bus: {
+    position: 'absolute',
+    left: 0,
+    width: t.stopStrip.bus,
+    height: t.stopStrip.bus,
+    borderRadius: t.stopStrip.bus / 2,
+  },
   dotSlot: {
     position: 'absolute',
     width: t.stopStrip.dot,
@@ -244,7 +287,7 @@ const useStyles = makeStyles((t) => ({
     borderRadius: t.stopStrip.dot / 2,
     borderWidth: t.stopStrip.ring,
     borderColor: t.colors.border,
-    backgroundColor: t.colors.surface,
+    backgroundColor: t.colors.surfaceSolid,
   },
   dotCurrent: { borderColor: t.colors.primary },
   dotReached: { borderColor: t.colors.primary, backgroundColor: t.colors.primary },

@@ -1,0 +1,112 @@
+{
+  "title": "My assignments",
+  "profileButton": "Profile, {{name}}",
+  "days": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "count_one": "{{count}} job",
+    "count_other": "{{count}} jobs",
+    "nothingToday": "Nothing scheduled today"
+  },
+  "attention": {
+    "title": "Needs attention",
+    "hint": "From earlier days"
+  },
+  "row": {
+    "a11y": "{{time}} to {{end}}, {{place}}, {{client}}, {{status}}",
+    "changed": "Changed",
+    "added": "New",
+    "passengers": "{{count}} passengers"
+  },
+  "nextUp": {
+    "title": "Next up",
+    "now": "Now",
+    "dueNow": "Due now",
+    "inMinutes": "in {{minutes}} min",
+    "inHours": "in {{hours}} h {{minutes}} min",
+    "open": "Open {{id}}"
+  },
+  "action": {
+    "not_started": "Start trip",
+    "on_the_way": "Arrived at pickup",
+    "arrived_at_pickup": "Start job",
+    "in_progress": "Complete",
+    "reviewChange": "Review change",
+    "finishFirst": "Finish {{id}} first",
+    "reviewFirst": "Review the dispatcher change first",
+    "completedAt": "Completed at {{time}}",
+    "completed": "Completed"
+  },
+  "step": {
+    "done": "{{status}} · {{id}}",
+    "undo": "Undo",
+    "undone": "Back to {{status}} · {{id}}",
+    "cantUndo": "Can't undo while {{id}} is active",
+    "noSignal": "Not sent — no signal",
+    "retry": "Retry",
+    "anotherActive": "Another job is already active",
+    "changeFirst": "Review the dispatcher change first",
+    "outdated": "This job changed elsewhere. Pull to refresh.",
+    "failed": "Status not saved. Try again."
+  },
+  "offline": "No signal · showing schedule from {{time}}",
+  "notice": {
+    "changed": "Dispatch changed {{id}}",
+    "review": "Review"
+  },
+  "empty": {
+    "title": "No assignments scheduled",
+    "description": "New jobs from dispatch show up here.",
+    "refresh": "Refresh"
+  },
+  "loadError": "Couldn't load your schedule.",
+  "details": {
+    "pickup": "Pickup",
+    "dropoff": "Drop-off",
+    "openMaps": "Open {{place}} in maps",
+    "bus": "Bus",
+    "passengers": "Passengers",
+    "seats": "of {{seats}} seats",
+    "client": "Client",
+    "route": "Route",
+    "log": "Status log",
+    "callDispatch": "Call dispatch",
+    "type": {
+      "shuttle": "Shuttle",
+      "transfer": "Transfer"
+    },
+    "stopA11y": "{{time}}, {{stop}}",
+    "passed": "passed"
+  },
+  "notFound": {
+    "title": "Assignment not found",
+    "description": "Dispatch may have removed it from your schedule.",
+    "back": "Back to my assignments"
+  },
+  "change": {
+    "updated": "Changed by dispatch at {{time}}",
+    "added": "New job from dispatch at {{time}}",
+    "cancelled": "Cancelled by dispatch at {{time}}",
+    "acknowledge": "Acknowledge",
+    "stale": "Dispatch changed it again. Check the update.",
+    "noSignal": "Not sent — no signal. Try again.",
+    "failed": "Not saved. Try again.",
+    "from": "was {{value}}",
+    "empty": "—",
+    "fields": {
+      "startTime": "Pickup time",
+      "startPlace": "Pickup",
+      "endTime": "Drop-off time",
+      "endPlace": "Drop-off",
+      "plate": "Bus",
+      "client": "Client",
+      "passengers": "Passengers",
+      "itinerary": "Route",
+      "status": "Status"
+    },
+    "statusValue": {
+      "scheduled": "Scheduled",
+      "cancelled": "Cancelled"
+    }
+  }
+}

@@ -100,7 +100,7 @@ export function DevPanel({ open, onClose }: DevPanelProps) {
               <Input
                 value={route}
                 onChangeText={setRoute}
-                placeholder="/details/123"
+                placeholder="/assignments/asg-1042"
                 autoCapitalize="none"
                 autoCorrect={false}
               />

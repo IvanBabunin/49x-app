@@ -12,12 +12,12 @@ const persisted = (client: QueryClient) =>
     .map((query) => query.queryKey[0]);
 
 describe('persistOptions', () => {
-  it('persists nothing personal: the session and profile stay out of MMKV', () => {
+  it('keeps the schedule for a cold start without signal, but not the session', () => {
     const client = new QueryClient();
     client.setQueryData(queryKeys.auth.me(), { id: '1' });
-    client.setQueryData(queryKeys.profile.detail(), { id: '1' });
+    client.setQueryData(queryKeys.assignments.list(), []);
 
-    expect(persisted(client)).toEqual([]);
+    expect(persisted(client)).toEqual(['assignments']);
     client.clear();
   });
 });

@@ -1,9 +1,37 @@
 {
-  "title": "Profile",
-  "settings": "Settings",
+  "title": "Driver",
+  "eyebrow": "Signed in as",
+  "driverId": "Driver ID",
+  "phone": "Phone",
+  "email": "Email",
+  "appearance": "Appearance",
+  "theme": {
+    "system": "Auto",
+    "light": "Day",
+    "dark": "Night"
+  },
   "logout": "Sign out",
   "version": {
     "title": "Version",
     "embedded": "build"
+  },
+  "demo": {
+    "eyebrow": "Demo controls",
+    "intro": "Stand-ins for the dispatcher and the network. Not part of the real app.",
+    "dispatchChange": "Simulate dispatcher change",
+    "dispatchChangeHint": "Moves a time, changes a pickup, adds or cancels a job",
+    "offline": "Simulate no signal",
+    "offlineHint": "Every request fails until switched off",
+    "reset": "Reset demo data",
+    "empty": "Empty schedule",
+    "done": {
+      "time_moved": "Dispatch moved the start time of {{id}}",
+      "place_changed": "Dispatch changed the pickup of {{id}}",
+      "added": "Dispatch added {{id}} tonight",
+      "cancelled": "Dispatch cancelled {{id}}",
+      "reset": "Demo data reset",
+      "empty": "Schedule emptied"
+    },
+    "failed": "Demo action failed"
   }
 }

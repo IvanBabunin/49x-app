@@ -45,7 +45,8 @@ export function createMockServer({ store, now }: { store: KeyValueStore; now: ()
     const route = `${method.toUpperCase()} ${path.split('?')[0]}`;
 
     // Demo controls stay reachable with "no signal" on, or it could never be turned off.
-    if (route === 'POST /dev/offline') {
+    if (route === `GET ${ENDPOINTS.DEV.OFFLINE}`) return ok({ offline: state.offline });
+    if (route === `POST ${ENDPOINTS.DEV.OFFLINE}`) {
       state.offline = Boolean(data.enabled);
       db.save(state);
       return ok({ offline: state.offline });
@@ -81,7 +82,7 @@ export function createMockServer({ store, now }: { store: KeyValueStore; now: ()
 
     if (!authorised(state, token)) return error(401, 'UNAUTHORIZED', 'Not signed in');
 
-    if (route === `GET ${ENDPOINTS.AUTH.ME}` || route === `GET ${ENDPOINTS.PROFILE.ROOT}`) {
+    if (route === `GET ${ENDPOINTS.AUTH.ME}`) {
       return ok(state.driver);
     }
     if (route === `GET ${ENDPOINTS.ASSIGNMENTS.ROOT}`) return ok(state.assignments);

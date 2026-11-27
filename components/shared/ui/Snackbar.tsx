@@ -10,10 +10,12 @@ type SnackbarProps = {
   message: string;
   actionLabel?: string;
   onAction?: () => void;
+  /** Extra lift above the bottom, e.g. the height of a bottom action bar it must not cover. */
+  offset?: number;
 };
 
 /** Floats above the bottom safe area; the parent owns visibility and timing. */
-export function Snackbar({ visible, message, actionLabel, onAction }: SnackbarProps) {
+export function Snackbar({ visible, message, actionLabel, onAction, offset = 0 }: SnackbarProps) {
   const styles = useStyles();
   const insets = useSafeAreaInsets();
   if (!visible) return null;
@@ -22,7 +24,7 @@ export function Snackbar({ visible, message, actionLabel, onAction }: SnackbarPr
     <View
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
-      style={[styles.root, { bottom: insets.bottom + spacing.lg }]}
+      style={[styles.root, { bottom: insets.bottom + spacing.lg + offset }]}
     >
       <Text color="onInverse" style={styles.message}>
         {message}

@@ -1,0 +1,42 @@
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { Text } from '@/components/shared/ui';
+import { formatClock } from '@/helpers/format/assignment-time';
+import { makeStyles } from '@/theme';
+import type { StatusEvent } from '@/types/models/assignment';
+
+type StatusLogProps = {
+  events: StatusEvent[];
+};
+
+/** When each status was set: what dispatch sees, and proof for the driver. */
+export function StatusLog({ events }: StatusLogProps) {
+  const { t } = useTranslation(['assignments', 'common']);
+  const styles = useStyles();
+  if (!events.length) return null;
+
+  return (
+    <View style={styles.root}>
+      <Text variant="subtitle" accessibilityRole="header">
+        {t('details.log')}
+      </Text>
+      {events.map((event) => (
+        <View key={`${event.status}-${event.at}`} style={styles.row}>
+          <Text variant="label" style={styles.time}>
+            {formatClock(event.at)}
+          </Text>
+          <Text variant="label" color="textMuted">
+            {t(`common:status.${event.status}`)}
+          </Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+const useStyles = makeStyles((t) => ({
+  root: { gap: t.spacing.xs },
+  row: { flexDirection: 'row', gap: t.spacing.md },
+  time: { width: t.spacing.xxl * 2, fontVariant: ['tabular-nums'] },
+}));

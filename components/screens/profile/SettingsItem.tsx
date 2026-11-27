@@ -1,37 +1,61 @@
-import { Pressable } from 'react-native';
+import type { ReactNode } from 'react';
+import { Pressable, View } from 'react-native';
 
 import { Text } from '@/components/shared/ui';
 import { makeStyles } from '@/theme';
 
 type SettingsItemProps = {
   title: string;
+  hint?: string;
   value?: string;
-  onPress: () => void;
+  /** Rendered on the right instead of `value`, e.g. a switch. */
+  accessory?: ReactNode;
+  onPress?: () => void;
+  disabled?: boolean;
 };
 
-export function SettingsItem({ title, value, onPress }: SettingsItemProps) {
+export function SettingsItem({
+  title,
+  hint,
+  value,
+  accessory,
+  onPress,
+  disabled,
+}: SettingsItemProps) {
   const styles = useStyles();
   return (
     <Pressable
-      accessibilityRole="button"
+      accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityHint={hint}
       onPress={onPress}
-      style={({ pressed }) => [styles.root, pressed && styles.pressed]}
+      disabled={disabled || !onPress}
+      style={({ pressed }) => [styles.root, pressed && styles.pressed, disabled && styles.disabled]}
     >
-      <Text>{title}</Text>
-      {value ? <Text color="textMuted">{value}</Text> : null}
+      <View style={styles.text}>
+        <Text variant="label">{title}</Text>
+        {hint ? (
+          <Text variant="caption" color="textMuted">
+            {hint}
+          </Text>
+        ) : null}
+      </View>
+      {accessory ?? (value ? <Text color="textMuted">{value}</Text> : null)}
     </Pressable>
   );
 }
 
 const useStyles = makeStyles((t) => ({
   root: {
-    minHeight: 52,
-    paddingHorizontal: t.spacing.lg,
-    borderRadius: t.radius.md,
-    backgroundColor: t.colors.surface,
+    minHeight: t.tapTarget.action,
+    paddingVertical: t.spacing.md,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
+    gap: t.spacing.md,
+    borderBottomWidth: 1,
+    borderBottomColor: t.colors.border,
   },
-  pressed: { opacity: 0.8 },
+  text: { flex: 1, gap: t.spacing.xs },
+  pressed: { opacity: 0.6 },
+  disabled: { opacity: 0.4 },
 }));

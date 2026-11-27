@@ -10,16 +10,18 @@ Categories: `decisions/` `discoveries/` `mistakes/` `modules/` `patterns/` `sess
 The entries below came with the template (learned on earlier apps); they apply to any Expo
 SDK 57 project. Add this app's own entries next to them.
 
-Last updated: 2026-11-16
+Last updated: 2026-11-27
 
 ## Decisions
 
+- [Mock server as an axios adapter](decisions/mock-server-as-axios-adapter.md) — no backend; adapter rules (real AxiosError), shared status rules, MMKV state re-seeded per day.
 - [EAS Update](decisions/eas-update-fingerprint.md) — fingerprint runtime, apply on next cold start or banner Restart, manual publishing.
 - [FlashList v2 for long lists](decisions/flashlist-for-long-lists.md) — when to add it; v2 traps: scroll anchoring, no `gap`, recycling.
 - [Switch on @expo/ui](decisions/switch-on-expo-ui.md) — no community switch in 57.0.26; SwiftUI Toggle on iOS, Compose Switch on Android.
 
 ## Discoveries
 
+- [expo-secure-store has no web implementation](discoveries/secure-store-has-no-web-implementation.md) — `secure-store.web.ts` uses localStorage (mock tokens only); MMKV 4 works on web.
 - [Presigned photo URLs break the image cache](discoveries/presigned-photo-urls-break-image-cache.md) — S3 signatures change per response; cache by path (`cacheKey`).
 - [`distribution: internal` is AdHoc](discoveries/development-profile-builds-are-adhoc.md) — both `development` and `preview` are AdHoc; whether TestFlight takes them is unknown.
 - [@expo/ui community components](discoveries/expo-ui-community-components.md) — Picker, BottomSheet, PagerView (iOS 17), SegmentedControl quirks and Jest stubs.
@@ -36,6 +38,7 @@ Last updated: 2026-11-16
 
 ## Warnings
 
+- [`CI=1` disables Metro file watching](warnings/ci-env-disables-metro-file-watching.md) — background Metro with `< /dev/null`, not `CI=1`.
 - [Metro serves a stale barrel after a move](warnings/metro-stale-barrel-after-move.md) — "got: undefined" right after moving a file: re-save the importer or `expo start --clear`.
 
 ## Mistakes

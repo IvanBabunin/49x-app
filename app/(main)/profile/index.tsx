@@ -1,30 +1,72 @@
-import { useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
 
+import { DemoControls } from '@/components/screens/profile/DemoControls';
 import { ProfileHeader } from '@/components/screens/profile/ProfileHeader';
 import { SettingsItem } from '@/components/screens/profile/SettingsItem';
+import { ThemeModePicker } from '@/components/screens/profile/ThemeModePicker';
 import { Screen } from '@/components/shared/layout';
-import { Button } from '@/components/shared/ui';
-import { ROUTES } from '@/helpers/routes';
+import { Button, Snackbar, Text } from '@/components/shared/ui';
 import { useLogout } from '@/hooks/api/auth/useLogout';
+import { useAppUpdate } from '@/hooks/utils/useAppUpdate';
 import { useAuthStore } from '@/store/auth';
+import { makeStyles } from '@/theme';
+
+const SNACKBAR_MS = 4000;
 
 export default function ProfileScreen() {
   const { t } = useTranslation('profile');
-  const router = useRouter();
+  const styles = useStyles();
   const user = useAuthStore((s) => s.user);
   const logout = useLogout();
+  const update = useAppUpdate();
+  const [message, setMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!message) return;
+    const timer = setTimeout(() => setMessage(null), SNACKBAR_MS);
+    return () => clearTimeout(timer);
+  }, [message]);
+
+  // "1.0.0 · preview · 1a2b3c4": which build and OTA update is running. Tap checks.
+  const version = [
+    update.current.version,
+    update.current.channel,
+    update.current.embedded ? t('version.embedded') : update.current.updateId?.slice(0, 7),
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   return (
-    <Screen scroll>
-      {user ? <ProfileHeader user={user} /> : null}
-      <SettingsItem title={t('settings')} onPress={() => router.push(ROUTES.SETTINGS)} />
-      <Button
-        title={t('logout')}
-        variant="secondary"
-        loading={logout.isPending}
-        onPress={() => logout.mutate()}
-      />
-    </Screen>
+    <>
+      <Screen scroll contentStyle={styles.content}>
+        {user ? <ProfileHeader user={user} /> : null}
+        <View style={styles.section}>
+          <Text variant="eyebrow" color="textMuted">
+            {t('appearance')}
+          </Text>
+          <ThemeModePicker />
+        </View>
+        <SettingsItem
+          title={t('version.title')}
+          value={version}
+          onPress={() => void update.check()}
+        />
+        <Button
+          title={t('logout')}
+          variant="secondary"
+          loading={logout.isPending}
+          onPress={() => logout.mutate()}
+        />
+        <DemoControls onResult={setMessage} />
+      </Screen>
+      <Snackbar visible={message !== null} message={message ?? ''} />
+    </>
   );
 }
+
+const useStyles = makeStyles((t) => ({
+  content: { gap: t.spacing.xl },
+  section: { gap: t.spacing.sm },
+}));

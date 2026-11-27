@@ -1,9 +1,10 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { demoApi } from '@/api/demo';
 import { queryKeys } from '@/helpers/api/query-keys';
+import type { DispatchChangeResponse } from '@/types/models/demo';
 
-type DemoAction =
+export type DemoAction =
   | { type: 'dispatchChange' }
   | { type: 'reset' }
   | { type: 'empty' }
@@ -13,18 +14,32 @@ type DemoAction =
 export function useDemoAction() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (action: DemoAction) => {
+    mutationFn: async (action: DemoAction): Promise<DispatchChangeResponse | undefined> => {
       switch (action.type) {
         case 'dispatchChange':
           return demoApi.dispatchChange();
         case 'reset':
-          return void (await demoApi.reset());
+          await demoApi.reset();
+          return undefined;
         case 'empty':
-          return void (await demoApi.empty());
+          await demoApi.empty();
+          return undefined;
         case 'offline':
-          return void (await demoApi.setOffline(action.enabled));
+          await demoApi.setOffline(action.enabled);
+          return undefined;
       }
     },
-    onSettled: () => queryClient.invalidateQueries({ queryKey: queryKeys.assignments.all() }),
+    onSettled: async () => {
+      await queryClient.invalidateQueries({ queryKey: queryKeys.demo.offline() });
+      await queryClient.invalidateQueries({ queryKey: queryKeys.assignments.all() });
+    },
+  });
+}
+
+/** Whether the mock server currently simulates "no signal". */
+export function useDemoOffline() {
+  return useQuery({
+    queryKey: queryKeys.demo.offline(),
+    queryFn: async () => (await demoApi.offline()).offline,
   });
 }

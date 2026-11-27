@@ -5,9 +5,6 @@ export const ENDPOINTS = {
     LOGOUT: '/auth/logout',
     ME: '/auth/me',
   },
-  PROFILE: {
-    ROOT: '/profile',
-  },
   ASSIGNMENTS: {
     ROOT: '/assignments',
     DETAIL: (id: string) => `/assignments/${encodeURIComponent(id)}`,

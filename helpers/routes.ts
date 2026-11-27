@@ -2,6 +2,5 @@ export const ROUTES = {
   HOME: '/',
   LOGIN: '/login',
   PROFILE: '/profile',
-  SETTINGS: '/profile/settings',
-  DETAILS: (id: string) => ({ pathname: '/details/[id]', params: { id } }) as const,
+  ASSIGNMENT: (id: string) => ({ pathname: '/assignments/[id]', params: { id } }) as const,
 } as const;

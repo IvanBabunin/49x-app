@@ -10,8 +10,7 @@ export const queryKeys = {
     all: () => ['assignments'] as const,
     list: () => ['assignments', 'list'] as const,
   },
-  profile: {
-    all: () => ['profile'] as const,
-    detail: () => ['profile', 'detail'] as const,
+  demo: {
+    offline: () => ['demo', 'offline'] as const,
   },
 };

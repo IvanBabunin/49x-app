@@ -1,6 +1,6 @@
 import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 
 import { BigTime, LicencePlate, StatusPill, Text } from '@/components/shared/ui';
 import {
@@ -9,7 +9,7 @@ import {
   formatDayLabel,
   operatorDayKey,
 } from '@/helpers/format/assignment-time';
-import { makeStyles, useTheme } from '@/theme';
+import { makeStyles, stackedFontScale, useTheme } from '@/theme';
 import type { Assignment } from '@/types/models/assignment';
 
 import { ChangedBadge } from './ChangedBadge';
@@ -32,6 +32,70 @@ export function AssignmentRow({ assignment, showDay = false, onPress }: Assignme
   const startTime = formatClock(start.time);
   const endTime = formatClock(end.time);
   const endOffset = dayDiff(start.time, end.time);
+  // Large system text: time and bus on one line, place and client below at full width.
+  const stacked = useWindowDimensions().fontScale >= stackedFontScale;
+
+  const timeColumn = (
+    <View style={[styles.timeColumn, faded && styles.faded]}>
+      <BigTime time={startTime} size="row" color={cancelled ? 'textMuted' : 'text'} />
+      <View style={styles.endTime}>
+        <MaterialDesignIcons
+          name="arrow-right-bottom"
+          size={theme.typography.caption.lineHeight}
+          color={theme.colors.textMuted}
+        />
+        <Text variant="label" color="textMuted" style={styles.tabular}>
+          {endTime}
+        </Text>
+        {endOffset > 0 ? <Text variant="eyebrow" color="textMuted">{`+${endOffset}`}</Text> : null}
+      </View>
+      {showDay ? (
+        <Text variant="caption" color="textMuted">
+          {formatDayLabel(operatorDayKey(start.time))}
+        </Text>
+      ) : null}
+    </View>
+  );
+  const main = (
+    <View style={styles.main}>
+      <Text
+        variant="subtitle"
+        numberOfLines={2}
+        style={[faded && styles.faded, cancelled && styles.struckText]}
+      >
+        {start.place}
+      </Text>
+      <Text variant="caption" color="textMuted" numberOfLines={1} style={faded && styles.faded}>
+        {assignment.client}
+      </Text>
+      <View style={styles.badges}>
+        <StatusPill status={status} />
+        {pendingChange ? <ChangedBadge change={pendingChange} /> : null}
+      </View>
+    </View>
+  );
+  const side = (
+    <View style={[styles.side, faded && styles.faded]}>
+      <LicencePlate plate={assignment.bus.plate} />
+      <View
+        style={styles.passengers}
+        accessible
+        accessibilityLabel={t('row.passengers', { count: assignment.passengers })}
+      >
+        <MaterialDesignIcons
+          name="account-multiple"
+          size={theme.typography.label.lineHeight}
+          color={theme.colors.textMuted}
+        />
+        <Text variant="label" color="textMuted" style={styles.tabular}>
+          {assignment.passengers}
+        </Text>
+      </View>
+      <Text variant="caption" color="textMuted">
+        {assignment.id.toUpperCase()}
+      </Text>
+    </View>
+  );
 
   return (
     <Pressable
@@ -47,68 +111,23 @@ export function AssignmentRow({ assignment, showDay = false, onPress }: Assignme
         status: t(`common:status.${status}`),
       })}
       onPress={onPress}
-      style={({ pressed }) => [styles.root, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.root, stacked && styles.stacked, pressed && styles.pressed]}
     >
-      <View style={[styles.timeColumn, faded && styles.faded]}>
-        <BigTime time={startTime} size="row" color={cancelled ? 'textMuted' : 'text'} />
-        <View style={styles.endTime}>
-          <MaterialDesignIcons
-            name="arrow-right-bottom"
-            size={theme.typography.caption.lineHeight}
-            color={theme.colors.textMuted}
-          />
-          <Text variant="label" color="textMuted" style={styles.tabular}>
-            {endTime}
-          </Text>
-          {endOffset > 0 ? (
-            <Text variant="eyebrow" color="textMuted">{`+${endOffset}`}</Text>
-          ) : null}
-        </View>
-        {showDay ? (
-          <Text variant="caption" color="textMuted">
-            {formatDayLabel(operatorDayKey(start.time))}
-          </Text>
-        ) : null}
-      </View>
-
-      <View style={styles.main}>
-        <Text
-          variant="subtitle"
-          numberOfLines={2}
-          style={[faded && styles.faded, cancelled && styles.struckText]}
-          maxFontSizeMultiplier={1.4}
-        >
-          {start.place}
-        </Text>
-        <Text variant="caption" color="textMuted" numberOfLines={1} style={faded && styles.faded}>
-          {assignment.client}
-        </Text>
-        <View style={styles.badges}>
-          <StatusPill status={status} />
-          {pendingChange ? <ChangedBadge change={pendingChange} /> : null}
-        </View>
-      </View>
-
-      <View style={[styles.side, faded && styles.faded]}>
-        <LicencePlate plate={assignment.bus.plate} />
-        <View
-          style={styles.passengers}
-          accessible
-          accessibilityLabel={t('row.passengers', { count: assignment.passengers })}
-        >
-          <MaterialDesignIcons
-            name="account-multiple"
-            size={theme.typography.label.lineHeight}
-            color={theme.colors.textMuted}
-          />
-          <Text variant="label" color="textMuted" style={styles.tabular}>
-            {assignment.passengers}
-          </Text>
-        </View>
-        <Text variant="caption" color="textMuted">
-          {assignment.id.toUpperCase()}
-        </Text>
-      </View>
+      {stacked ? (
+        <>
+          <View style={styles.stackedTop}>
+            {timeColumn}
+            {side}
+          </View>
+          {main}
+        </>
+      ) : (
+        <>
+          {timeColumn}
+          {main}
+          {side}
+        </>
+      )}
     </Pressable>
   );
 }
@@ -133,9 +152,10 @@ const useStyles = makeStyles((t) => ({
   endTime: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.xs / 2 },
   tabular: { fontVariant: ['tabular-nums'] },
   main: { flex: 1, gap: t.spacing.xs },
+  stacked: { flexDirection: 'column' },
+  stackedTop: { flexDirection: 'row', justifyContent: 'space-between', width: '100%' },
   badges: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
     gap: t.spacing.xs,
     marginTop: t.spacing.xs,
   },

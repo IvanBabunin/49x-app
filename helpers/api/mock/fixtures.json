@@ -4,8 +4,8 @@
     "id": "drv-014",
     "name": "Test Driver",
     "email": "driver@dispatch.test",
-    "phone": "+31612345678",
-    "dispatchPhone": "+31201234567"
+    "phone": "+31 6 1234 5678",
+    "dispatchPhone": "+31 20 123 4567"
   },
   "password": "driver123",
   "assignments": [

@@ -84,9 +84,10 @@ const LINE = 2;
 
 const useStyles = makeStyles((t) => ({
   row: { flexDirection: 'row', alignItems: 'center', minHeight: t.tapTarget.action },
+  // Fixed so the rail stays one straight line; wide enough for "00:10 +1" at the plate
+  // role's largest text size.
   timeColumn: {
-    flexShrink: 0,
-    minWidth: t.spacing.xxl * 2,
+    width: t.spacing.xxl * 3,
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: t.spacing.xs / 2,

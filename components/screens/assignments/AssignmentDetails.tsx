@@ -51,6 +51,6 @@ export function AssignmentDetails({ assignment, now }: AssignmentDetailsProps) {
 
 const useStyles = makeStyles((t) => ({
   root: { gap: t.spacing.lg },
-  statusRow: { flexDirection: 'row', alignItems: 'center', gap: t.spacing.md },
+  statusRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: t.spacing.md },
   section: { gap: t.spacing.sm },
 }));

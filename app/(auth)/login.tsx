@@ -12,9 +12,6 @@ export default function LoginScreen() {
   return (
     <Screen scroll edges={['top', 'bottom']}>
       <View style={styles.header}>
-        <Text variant="eyebrow" color="action">
-          {t('login.eyebrow')}
-        </Text>
         <Text variant="display" accessibilityRole="header">
           {t('login.title')}
         </Text>

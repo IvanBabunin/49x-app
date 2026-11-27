@@ -43,12 +43,7 @@ export function StatusPill({ status }: StatusPillProps) {
         size={theme.typography.eyebrow.lineHeight}
         color={tint.fg}
       />
-      <Text
-        variant="eyebrow"
-        style={[styles.label, { color: tint.fg }]}
-        numberOfLines={1}
-        maxFontSizeMultiplier={1.4}
-      >
+      <Text variant="eyebrow" style={[styles.label, { color: tint.fg }]} numberOfLines={1}>
         {label}
       </Text>
     </View>

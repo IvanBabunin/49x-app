@@ -46,13 +46,7 @@ export function LicencePlate({ plate }: LicencePlateProps) {
           ))}
         </View>
       </View>
-      <Text
-        variant="plate"
-        color="onPlate"
-        style={styles.text}
-        numberOfLines={1}
-        maxFontSizeMultiplier={1.3}
-      >
+      <Text variant="plate" color="onPlate" style={styles.text} numberOfLines={1}>
         {plate.toUpperCase()}
       </Text>
     </View>

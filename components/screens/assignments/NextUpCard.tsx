@@ -70,7 +70,7 @@ export function NextUpCard({ assignment, all, now, loading, onAdvance, onOpen }:
             size="hero"
           />
           <View style={styles.place}>
-            <Text variant="subtitle" numberOfLines={2} maxFontSizeMultiplier={1.4}>
+            <Text variant="subtitle" numberOfLines={2}>
               {start.place}
             </Text>
             <Text variant="caption" color="textMuted" numberOfLines={1}>

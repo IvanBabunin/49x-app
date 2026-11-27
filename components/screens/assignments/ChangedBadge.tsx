@@ -15,7 +15,7 @@ export function ChangedBadge({ change }: ChangedBadgeProps) {
   const styles = useStyles();
   return (
     <View style={styles.root}>
-      <Text variant="eyebrow" color="onAction" numberOfLines={1} maxFontSizeMultiplier={1.4}>
+      <Text variant="eyebrow" color="onAction" numberOfLines={1}>
         {change.kind === 'added' ? t('row.added') : t('row.changed')}
       </Text>
     </View>

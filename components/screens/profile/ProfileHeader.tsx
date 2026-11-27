@@ -20,9 +20,6 @@ export function ProfileHeader({ user }: ProfileHeaderProps) {
 
   return (
     <View style={styles.root}>
-      <Text variant="eyebrow" color="textMuted">
-        {t('eyebrow')}
-      </Text>
       <Text variant="display" accessibilityRole="header">
         {user.name}
       </Text>

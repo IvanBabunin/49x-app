@@ -38,13 +38,13 @@ export function BigTime({
       <Text
         variant={size === 'hero' ? 'time' : 'timeRow'}
         color={color}
-        maxFontSizeMultiplier={1.2}
+
         numberOfLines={1}
       >
         {time}
       </Text>
       {dayOffset > 0 ? (
-        <Text variant="eyebrow" color={color} style={styles.marker} maxFontSizeMultiplier={1.2}>
+        <Text variant="eyebrow" color={color} style={styles.marker}>
           {`+${dayOffset}`}
         </Text>
       ) : null}

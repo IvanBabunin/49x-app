@@ -17,11 +17,11 @@ export function DayHeader({ title, date, count, urgent = false }: DayHeaderProps
   const styles = useStyles();
   return (
     <View style={[styles.root, urgent && styles.urgent]} accessibilityRole="header">
-      <Text variant="actionLabel" color={urgent ? 'action' : 'text'} numberOfLines={1}>
+      <Text variant="actionLabel" color={urgent ? 'action' : 'text'}>
         {title}
       </Text>
       {date ? (
-        <Text variant="label" color="textMuted" style={styles.date} numberOfLines={1}>
+        <Text variant="label" color="textMuted" style={styles.date}>
           {date}
         </Text>
       ) : null}
@@ -37,6 +37,7 @@ export function DayHeader({ title, date, count, urgent = false }: DayHeaderProps
 const useStyles = makeStyles((t) => ({
   root: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'baseline',
     gap: t.spacing.sm,
     paddingTop: t.spacing.xl,

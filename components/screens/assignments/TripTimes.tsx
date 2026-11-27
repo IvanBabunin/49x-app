@@ -1,10 +1,10 @@
 import { MaterialDesignIcons } from '@react-native-vector-icons/material-design-icons';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 
 import { BigTime, Text } from '@/components/shared/ui';
 import { dayDiff, formatClock } from '@/helpers/format/assignment-time';
-import { makeStyles, useTheme } from '@/theme';
+import { makeStyles, stackedFontScale, useTheme } from '@/theme';
 import type { TimePlace } from '@/types/models/assignment';
 
 type TripTimesProps = {
@@ -18,13 +18,15 @@ export function TripTimes({ start, end, onOpenPlace }: TripTimesProps) {
   const { t } = useTranslation('assignments');
   const styles = useStyles();
   const theme = useTheme();
+  // Large system text: the place takes the full width under its time.
+  const stacked = useWindowDimensions().fontScale >= stackedFontScale;
 
   const block = (label: string, point: TimePlace, hero: boolean) => (
     <Pressable
       accessibilityRole="link"
       accessibilityLabel={t('details.openMaps', { place: point.place })}
       onPress={() => onOpenPlace(point.place)}
-      style={({ pressed }) => [styles.block, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.block, stacked && styles.stacked, pressed && styles.pressed]}
     >
       <View style={styles.time}>
         <BigTime
@@ -71,4 +73,5 @@ const useStyles = makeStyles((t) => ({
   pressed: { backgroundColor: t.colors.surface },
   time: { flexShrink: 0, minWidth: t.spacing.xxl * 4 },
   place: { flex: 1, gap: t.spacing.xs / 2 },
+  stacked: { flexDirection: 'column', alignItems: 'flex-start' },
 }));

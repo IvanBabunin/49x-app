@@ -182,6 +182,28 @@ export const typography = {
   caption: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
 } as const;
 
+/**
+ * How far each role follows the system text size. Board numerals and condensed display type
+ * stop early so a time never wraps or truncates; reading text keeps growing further, and
+ * layouts reflow at `stackedFontScale` instead of squeezing.
+ */
+export const fontScaleCap: Record<keyof typeof typography, number> = {
+  time: 1.2,
+  timeRow: 1.2,
+  plate: 1.3,
+  display: 1.2,
+  eyebrow: 1.3,
+  actionLabel: 1.3,
+  title: 1.3,
+  subtitle: 1.6,
+  body: 1.8,
+  label: 1.6,
+  caption: 1.6,
+};
+
+/** From this system text size, side-by-side rows stack so text keeps its full width. */
+export const stackedFontScale = 1.3;
+
 export type Theme = {
   dark: boolean;
   colors: Colors;

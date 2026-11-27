@@ -51,7 +51,7 @@ export function Button({
         <Text
           variant={variant === 'action' ? 'actionLabel' : 'label'}
           color={textColor}
-          maxFontSizeMultiplier={1.4}
+
           numberOfLines={1}
         >
           {title}

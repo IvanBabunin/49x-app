@@ -18,6 +18,7 @@ colors:
   night-card-muted: '#1C2331'
   night-card-raised: '#323C50'
   night-sheet: 'rgba(12, 16, 24, 0.64)'
+  day-sheet: 'rgba(255, 255, 255, 0.55)'
   night-hairline: 'rgba(255, 255, 255, 0.08)'
   night-ink: '#EEF1F6'
   night-ink-muted: '#A1A9B8'
@@ -172,7 +173,7 @@ components:
 
 The line diagram above a bus door, carried into a phone. Every job is a calm white card on a soft grey-green ground, and every card ends in its own stop strip: hollow dots on a grey line that ring, fill and turn green as the driver reports progress. The strip is the status; the driver reads where each job stands without parsing a badge. The same strip, larger and vertical, becomes the itinerary on the details screen, and the same dot-and-rail grammar draws the route in a dispatcher change diff.
 
-The world is light, airy and native. Density is deliberately low: a card shows a big time range, a plate, one "from → to" line, one muted client line, and the strip; nothing else is stacked on the row. Colour is restrained to one green for progress, selection and the single primary action, and one quiet brick red for anything dispatch changed, cancelled, or got wrong. Night is Moonlight: the same structure rendered on a navy ground, with a faint blue and slate glow behind translucent navy cards, frosted glass wherever content scrolls under a sheet or header, the same route green, and a small light riding the active job's strip. The app follows the system theme by default. Day shares only the ground glow, in pale green and sky; the rest of the night atmosphere stays at night.
+The world is light, airy and native. Density is deliberately low: a card shows a big time range, a plate, one "from → to" line, one muted client line, and the strip; nothing else is stacked on the row. Colour is restrained to one green for progress, selection and the single primary action, and one quiet brick red for anything dispatch changed, cancelled, or got wrong. Night is Moonlight: the same structure rendered on a navy ground, with a faint blue and slate glow behind translucent navy cards, frosted glass wherever content scrolls under a sheet or header, the same route green, and a small light riding the active job's strip. The app follows the system theme by default. Day shares the ground glow, in pale green and sky, and the frosted sheets, in a light tint; the rest of the night atmosphere stays at night.
 
 Type is one family, Atkinson Hyperlegible Next, at four weights, with tabular figures on every time. Times are the loudest thing on any screen and are capped against system text scaling so they never wrap; reading text keeps growing, and side-by-side rows stack once system text passes 1.3x.
 
@@ -207,7 +208,7 @@ A near-neutral grey-green paper world with exactly two voices: green for forward
 - **Muted Ink** (`ink-muted`): plates, end times, client lines, stop names, section dates and counts, field labels.
 - **Rule Grey** (`rule`): the unfilled strip line and hollow dot rings, hairline dividers inside cards, secondary-button and input borders.
 - Night neutrals map one to one in navy: `night-ground`, `night-card`, `night-card-muted`, `night-ink`, `night-ink-muted`, `night-rule`, plus `night-card-raised` so the selected segment still lifts off its track in the dark.
-- **Night Card** (`night-card`) is translucent so the glow shows through cards; **Night Card Solid** (`night-card-solid`) is its opaque twin, used only to fill hollow strip dots so the line never shows through them. **Night Sheet** (`night-sheet`) is the translucent tint laid over the blur on sheets, and **Night Hairline** (`night-hairline`) is the 1px edge on cards and along the sheet's top. By day these resolve to card white and a zero-width edge.
+- **Night Card** (`night-card`) is translucent so the glow shows through cards; **Night Card Solid** (`night-card-solid`) is its opaque twin, used only to fill hollow strip dots so the line never shows through them. **Night Sheet** (`night-sheet`) and **Day Sheet** (`day-sheet`) are the translucent tints laid over the blur on sheets, and **Night Hairline** (`night-hairline`) is the 1px edge on cards and along the sheet's top. By day these resolve to card white and a zero-width edge.
 - **Glow** (`day-glow-green`, `day-glow-sky` by day; `night-glow-blue`, `night-glow-teal` at night) and **Night bus light** (`night-bus-light`): the two glow fields on the ground behind the content, and the bus light on the strip (night only). They live on the ground and the strip only, never on text, buttons or card fills.
 
 Status pills use a quiet per-status tint pair (foreground on a pale wash of the same hue), green family in both themes for active states (pale washes by day, deep green washes at night), grey for not started and completed, brick for cancelled; the values live in the sidecar.
@@ -218,7 +219,7 @@ Status pills use a quiet per-status tint pair (foreground on a pale wash of the 
 
 **The One Green Button Rule.** At most one filled primary action per screen (route green in both themes). Everything else is secondary (white with a rule border), ghost, or a row.
 
-**The Moonlight Rule.** Night is a distinct navy rendition of the same world, not a second layout: every light role has a night twin, and type, spacing, shapes, components and the strip stay identical. Night alone adds atmosphere (frosted sheets, hairline edges, the bus light), and each of those renders nothing by day. The ground glow is the one exception: day has it too, in its own pale colours.
+**The Moonlight Rule.** Night is a distinct navy rendition of the same world, not a second layout: every light role has a night twin, and type, spacing, shapes, components and the strip stay identical. Night alone adds atmosphere (hairline edges, the bus light), and each of those renders nothing by day. The ground glow and the frosted sheets are shared: day has them too, in its own pale colours and a light frost.
 
 ## Typography
 
@@ -253,7 +254,7 @@ Status pills use a quiet per-status tint pair (foreground on a pale wash of the 
 
 A single phone-width column. On phones it is the screen; on web and tablets it is capped at 480px and centred on the same ground, and the web header sits inside that column rather than spanning the browser. Screens pad 16px and gap 16px; cards sit 16px from the edges with 12px between them. Section headers inset slightly further (20px) than cards so the label aligns with card content. Spacing runs on a 4px base: 4, 8, 12, 16, 24, 32.
 
-The list screen ends in a bottom sheet holding the next job and its action, so the one action sits in the thumb zone; the details screen ends in the same sheet treatment. By day the sheet sits below the content; at night it floats over it as frosted glass, and the list or details pad their bottom by the sheet's height so the last card scrolls clear. Day headers are plain labels on the ground, with no band, and scroll away with the list. Snackbars float 16px above the bottom safe area and any bottom bar.
+The list screen ends in a bottom sheet holding the next job and its action, so the one action sits in the thumb zone; the details screen ends in the same sheet treatment. In both themes the sheet floats over the content as frosted glass, and the list or details pad their bottom by the sheet's height so the last card scrolls clear. Day headers are plain labels on the ground, with no band, and scroll away with the list. Snackbars float 16px above the bottom safe area and any bottom bar.
 
 Tap targets are 48px minimum and 56px for primary rows and inputs; the action button is 60px tall. At system text 1.3x and above, rows that sit side by side (time and plate, time and place) stack so text keeps its full width.
 
@@ -261,7 +262,7 @@ Tap targets are 48px minimum and 56px for primary rows and inputs; the action bu
 
 A soft, lifted system: white surfaces sit on the grey-green ground with a two-layer offset shadow, small and close plus wide and faint, tinted with ink rather than pure black in light mode. There are only two levels. Cards, the snackbar, the avatar button and the selected segment use the card shadow; the bottom sheet uses an upward sheet shadow. Inside a card, separation is a 1px rule-grey hairline, never a nested shadow.
 
-At night the same two levels become material. The ground carries the ambient glow; cards are translucent navy with a 1px light hairline edge and keep a black card shadow; the Next up sheet and the details action bar are frosted glass: a system blur (expo-blur, dark tint, intensity 50) under the translucent night sheet tint, clipped to the shape, with a hairline along the sheet's top and the sheet shadow still cast upward. With Reduce Transparency on, the frost becomes a solid night card fill. On Android the blur samples only the list or details content registered as its blur target; without a target it keeps the plain tint.
+At night the same two levels become material. The ground carries the ambient glow; cards are translucent navy with a 1px light hairline edge and keep a black card shadow; the Next up sheet and the details action bar are frosted glass: a system blur (expo-blur, dark tint, intensity 50) under the translucent night sheet tint, clipped to the shape, with a hairline along the sheet's top and the sheet shadow still cast upward. By day the same sheets are light frost: a system blur (light tint, intensity 50) under a 55% white tint. With Reduce Transparency on, the frost becomes a solid card fill in either theme. On Android the blur samples only the list or details content registered as its blur target; without a target it keeps the plain tint.
 
 ### Shadow Vocabulary
 
@@ -331,7 +332,7 @@ Inverted: route ink fill with card white text, 16px radius, card shadow, floatin
 
 ### Bottom sheet
 
-The Next up sheet and the details action bar: 24px top corners, the upward sheet shadow, the one action inside. By day an opaque card-white sheet below the content; at night frosted glass floating over it, with a hairline top edge (see Elevation). From 1.3x system text the Next up sheet stacks and drops the drop-off line (it is one tap away in the details), so it never covers most of the schedule.
+The Next up sheet and the details action bar: 24px top corners, the upward sheet shadow, the one action inside. Frosted glass floating over the content in both themes: light by day, dark with a hairline top edge at night (see Elevation). From 1.3x system text the Next up sheet stacks and drops the drop-off line (it is one tap away in the details), so it never covers most of the schedule.
 
 ### Stop Strip (signature)
 
@@ -354,7 +355,7 @@ The job's stops as a horizontal line diagram at the foot of every schedule card.
 - **Do** keep one full-width green action per screen, in the bottom sheet, 60px tall.
 - **Do** set every time in Atkinson Hyperlegible Next with tabular figures, and cap big times at 1.2x to 1.3x of system text.
 - **Do** mark dispatcher changes with brick red text on the notice wash, quietly.
-- **Do** give every new colour role a navy Moonlight twin, and keep night atmosphere (frost, hairline, bus light) out of the day theme; the ground glow is the only shared atmosphere.
+- **Do** give every new colour role a navy Moonlight twin, and keep night atmosphere (hairline, bus light) out of the day theme; the ground glow and the sheet frost are the shared atmosphere.
 - **Do** stop every ambient motion (glow drift, bus light, strip pulse) under reduced motion; the glow stays as a still field.
 - **Do** keep content inside the 480px column on wide screens, on the same ground.
 - **Do** stack side-by-side rows from 1.3x system text rather than truncating places.

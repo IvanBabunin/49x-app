@@ -18,7 +18,7 @@ import { useAcknowledgeChange } from '@/hooks/api/assignments/useAcknowledgeChan
 import { useAssignments } from '@/hooks/api/assignments/useAssignments';
 import { useStatusStep } from '@/hooks/ui/useStatusStep';
 import { useNow } from '@/hooks/utils/useNow';
-import { makeStyles, useTheme } from '@/theme';
+import { makeStyles } from '@/theme';
 
 export default function AssignmentScreen() {
   const { t } = useTranslation('assignments');
@@ -33,7 +33,6 @@ export default function AssignmentScreen() {
   const acknowledge = useAcknowledgeChange();
   const [barHeight, setBarHeight] = useState(0);
   const insets = useSafeAreaInsets();
-  const { ambient } = useTheme();
   const blurTarget = useRef<View>(null);
 
   const header = (
@@ -89,8 +88,8 @@ export default function AssignmentScreen() {
     : null;
 
   const hasBar = assignment.status !== 'cancelled';
-  // At night the bar is frosted glass, so it floats over the details instead of below them.
-  const floating = !!ambient && hasBar;
+  // The bar is frosted glass, so it floats over the details instead of below them.
+  const floating = hasBar;
   // iOS already adds the home-indicator inset to the scroll view (automatic inset adjustment).
   const scrollInset = barHeight + (Platform.OS === 'ios' ? 0 : insets.bottom);
 

@@ -18,7 +18,7 @@ import { useAssignments } from '@/hooks/api/assignments/useAssignments';
 import { useChangeNotice } from '@/hooks/ui/useChangeNotice';
 import { useStatusStep } from '@/hooks/ui/useStatusStep';
 import { useNow } from '@/hooks/utils/useNow';
-import { makeStyles, useTheme } from '@/theme';
+import { makeStyles } from '@/theme';
 
 const NOW_TICK_MS = 30_000;
 
@@ -35,7 +35,6 @@ export default function AssignmentsScreen() {
   const [barHeight, setBarHeight] = useState(0);
   const insets = useSafeAreaInsets();
   const styles = useStyles();
-  const { ambient } = useTheme();
   const blurTarget = useRef<View>(null);
 
   const open = (id: string) => router.push(ROUTES.ASSIGNMENT(id));
@@ -82,8 +81,8 @@ export default function AssignmentsScreen() {
 
   const { nextUp } = schedule;
   const changed = notice.assignment;
-  // At night the sheet is frosted glass, so it floats over the list instead of below it.
-  const floating = !!ambient && !!nextUp;
+  // The sheet is frosted glass, so it floats over the list instead of below it.
+  const floating = !!nextUp;
 
   return (
     <Screen padded={false} edges={nextUp ? [] : ['bottom']}>

@@ -10,12 +10,12 @@ type FrostedBackdropProps = {
 };
 
 /**
- * Night only: a system blur tinted with the translucent sheet colour, filling its parent.
- * Put it first inside a clear, clipped container. Renders nothing by day. With Reduce
- * Transparency on it is a solid fill instead.
+ * A system blur tinted with the translucent sheet colour, filling its parent, in both themes.
+ * Put it first inside a clear, clipped container. With Reduce Transparency on it is a solid
+ * fill instead.
  */
 export function FrostedBackdrop({ blurTarget }: FrostedBackdropProps) {
-  const { ambient } = useTheme();
+  const { frost } = useTheme();
   const styles = useStyles();
   const [solid, setSolid] = useState(false);
 
@@ -27,14 +27,13 @@ export function FrostedBackdrop({ blurTarget }: FrostedBackdropProps) {
     return () => sub.remove();
   }, []);
 
-  if (!ambient) return null;
   if (solid) return <View style={[StyleSheet.absoluteFill, styles.solid]} />;
 
   return (
     <>
       <BlurView
-        tint="dark"
-        intensity={ambient.sheetBlur}
+        tint={frost.tint}
+        intensity={frost.intensity}
         blurTarget={blurTarget}
         // Without a target Android has nothing to sample, so it keeps the plain tint.
         blurMethod={blurTarget ? 'dimezisBlurViewSdk31Plus' : 'none'}

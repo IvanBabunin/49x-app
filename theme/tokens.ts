@@ -24,6 +24,7 @@ const palette = {
   nightCardMuted: '#1C2331',
   nightCardRaised: '#323C50',
   nightSheet: 'rgba(12, 16, 24, 0.64)',
+  daySheet: 'rgba(255, 255, 255, 0.55)',
   nightHairline: 'rgba(255, 255, 255, 0.08)',
   nightInk: '#EEF1F6',
   nightInkMuted: '#A1A9B8',
@@ -47,8 +48,8 @@ export const lightColors = {
   surfaceMuted: palette.cardMuted,
   /** The selected segment on a `surfaceMuted` track: lifts off it in both themes. */
   surfaceRaised: palette.card,
-  /** Bottom sheets. At night it tints a system blur, so it is translucent. */
-  sheet: palette.card,
+  /** Bottom sheets: the translucent tint over a system blur, in both themes. */
+  sheet: palette.daySheet,
   text: palette.ink,
   textMuted: palette.inkMuted,
   border: palette.rule,
@@ -138,18 +139,18 @@ export type Glow = { colors: readonly [string, string]; opacity: number };
 const lightGlow: Glow = { colors: [palette.dayGlowGreen, palette.dayGlowSky], opacity: 0.7 };
 const darkGlow: Glow = { colors: [palette.nightGlowBlue, palette.nightGlowTeal], opacity: 0.4 };
 
-/**
- * Night-only atmosphere; `null` by day. Sheets blur what scrolls under them, and a small
- * light rides the stop strip.
- */
+/** The system blur under bottom sheets (expo-blur `tint` and `intensity`), in both themes. */
+export type Frost = { tint: 'light' | 'dark'; intensity: number };
+
+const lightFrost: Frost = { tint: 'light', intensity: 50 };
+const darkFrost: Frost = { tint: 'dark', intensity: 50 };
+
+/** Night-only atmosphere; `null` by day. A small light rides the stop strip. */
 export type Ambient = {
-  /** expo-blur `intensity` for bottom sheets. */
-  sheetBlur: number;
   busLight: string;
 };
 
 const darkAmbient: Ambient = {
-  sheetBlur: 50,
   busLight: palette.white,
 };
 
@@ -246,6 +247,7 @@ export type Theme = {
   shadows: Shadows;
   hairline: Hairline;
   glow: Glow;
+  frost: Frost;
   ambient: Ambient | null;
   spacing: typeof spacing;
   radius: typeof radius;
@@ -263,6 +265,7 @@ export const lightTheme: Theme = {
   shadows: lightShadows,
   hairline: lightHairline,
   glow: lightGlow,
+  frost: lightFrost,
   ambient: null,
   ...shared,
 };
@@ -273,6 +276,7 @@ export const darkTheme: Theme = {
   shadows: darkShadows,
   hairline: darkHairline,
   glow: darkGlow,
+  frost: darkFrost,
   ambient: darkAmbient,
   ...shared,
 };

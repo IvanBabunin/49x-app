@@ -5,7 +5,7 @@ import { Pressable } from 'react-native';
 import { Text } from '@/components/shared/ui';
 import { ROUTES } from '@/helpers/routes';
 import { useAuthStore } from '@/store/auth';
-import { makeStyles, spacing } from '@/theme';
+import { spacing } from '@/theme';
 
 const initials = (name: string) =>
   name
@@ -18,7 +18,6 @@ const initials = (name: string) =>
 /** Header button to the profile, showing the driver's initials. */
 export function ProfileButton() {
   const { t } = useTranslation('assignments');
-  const styles = useStyles();
   const router = useRouter();
   const name = useAuthStore((s) => s.user?.name) ?? '';
 
@@ -28,24 +27,8 @@ export function ProfileButton() {
       accessibilityLabel={t('profileButton', { name })}
       hitSlop={spacing.xs}
       onPress={() => router.push(ROUTES.PROFILE)}
-      style={({ pressed }) => [styles.root, pressed && styles.pressed]}
     >
       <Text variant="small">{initials(name)}</Text>
     </Pressable>
   );
 }
-
-const useStyles = makeStyles((t) => ({
-  root: {
-    width: t.tapTarget.min - t.spacing.sm,
-    height: t.tapTarget.min - t.spacing.sm,
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: t.radius.full,
-    backgroundColor: t.colors.surface,
-    boxShadow: t.shadows.card,
-    borderWidth: t.hairline.width,
-    borderColor: t.hairline.color,
-  },
-  pressed: { backgroundColor: t.colors.surfaceMuted },
-}));

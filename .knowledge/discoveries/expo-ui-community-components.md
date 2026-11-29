@@ -9,6 +9,10 @@ Date: 2026-11-10 · source read in `node_modules/@expo/ui/src/community/*`
 - **Fact:** `BottomSheetModal` always starts closed and opens only via `ref.present()`. `BottomSheet`
   syncs `index` from props (-1 = closed). `enablePanDownToClose` defaults to `false` on both platforms.
 - **Fact:** `PagerView` on iOS documents "Requires iOS 17+"; the template's target was 16.4.
+- **Fact (2026-11-29, @expo/ui 57.0.26):** on web `SegmentedControl` with `tintColor` paints
+  every label white, selected or not (`src/community/segmented-control/vendor/SegmentedControlTab.tsx`,
+  `getColor`), so unselected labels vanish on the light track. On Android it only sets the active
+  container colour. `ThemeModePicker` passes `appearance` and no `tintColor`.
 - **Fact:** `SegmentedControl` ignores `tintColor` on iOS. Hosts follow the system colour scheme
   unless `appearance` / `colorScheme` is passed, so wrappers pass it from `useTheme().dark`.
 - **Fact:** `MenuView`, `SegmentedControl` and `BottomSheet` render under jest-expo as

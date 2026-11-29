@@ -93,7 +93,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // ship it by default — remove it then.
     ['expo-build-properties', { ios: { enableSceneSupport: true } }],
     // Fonts ship inside the binary, so the splash does not wait for them to load. Web still
-    // loads them at runtime (app/_layout.tsx).
+    // loads them at runtime (app/_layout.tsx). The icon font comes from its own package plugin
+    // below: listing it here too fails the iOS build ("Multiple commands produce
+    // MaterialDesignIcons.ttf").
     [
       'expo-font',
       {
@@ -102,10 +104,10 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
           './node_modules/@expo-google-fonts/atkinson-hyperlegible-next/600SemiBold/AtkinsonHyperlegibleNext_600SemiBold.ttf',
           './node_modules/@expo-google-fonts/atkinson-hyperlegible-next/700Bold/AtkinsonHyperlegibleNext_700Bold.ttf',
           './node_modules/@expo-google-fonts/atkinson-hyperlegible-next/800ExtraBold/AtkinsonHyperlegibleNext_800ExtraBold.ttf',
-          './node_modules/@react-native-vector-icons/material-design-icons/fonts/MaterialDesignIcons.ttf',
         ],
       },
     ],
+    '@react-native-vector-icons/material-design-icons',
   ],
   experiments: {
     typedRoutes: true,

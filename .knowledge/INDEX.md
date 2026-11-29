@@ -41,7 +41,7 @@ Last updated: 2026-11-29
 
 ## Warnings
 
-- [Embedded font family names differ per platform](warnings/embedded-font-family-names.md) — iOS PostScript names, Android file names, web `useFonts`; rebuild after changing fonts.
+- [Embedded font family names differ per platform](warnings/embedded-font-family-names.md) — iOS PostScript names, Android file names, web `useFonts`; icon font via its own plugin, never both (iOS build fails).
 - [`CI=1` disables Metro file watching](warnings/ci-env-disables-metro-file-watching.md) — background Metro with `< /dev/null`, not `CI=1`.
 - [Metro serves a stale barrel after a move](warnings/metro-stale-barrel-after-move.md) — "got: undefined" right after moving a file: re-save the importer or `expo start --clear`.
 

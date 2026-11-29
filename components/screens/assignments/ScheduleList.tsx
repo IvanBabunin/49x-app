@@ -103,7 +103,8 @@ export function ScheduleList({
           colors={[theme.colors.primary]}
         />
       }
-      stickySectionHeadersEnabled
+      // Plain labels on the ground that scroll away; a pinned header would need its own band.
+      stickySectionHeadersEnabled={false}
       contentInsetAdjustmentBehavior="automatic"
       contentContainerStyle={[
         styles.content,

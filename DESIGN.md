@@ -191,7 +191,7 @@ Type is one family, Atkinson Hyperlegible Next, at four weights, with tabular fi
 
 - White cards (16px radius, continuous corners) with a soft, two-layer offset shadow on a grey-green ground.
 - The stop strip on every job: 14px dots, 3px ring, 3px line; filled green as progress, struck red when cancelled.
-- Night as Moonlight: navy ground under an ambient glow, translucent cards with a 1px light hairline, frosted bottom sheets and day headers, pale sky-blue progress.
+- Night as Moonlight: navy ground under an ambient glow, translucent cards with a 1px light hairline, frosted bottom sheets, pale sky-blue progress.
 - One green action per screen, full width, in the thumb zone of a bottom sheet.
 - Red only for dispatcher changes, cancellations and errors, always quiet: red text on a pale wash.
 - One family, tabular times, sentence case everywhere.
@@ -218,7 +218,7 @@ A near-neutral grey-green paper world with exactly two voices: green for forward
 - **Muted Ink** (`ink-muted`): plates, end times, client lines, stop names, section dates and counts, field labels.
 - **Rule Grey** (`rule`): the unfilled strip line and hollow dot rings, hairline dividers inside cards, secondary-button and input borders.
 - Night neutrals map one to one in navy: `night-ground`, `night-card`, `night-card-muted`, `night-ink`, `night-ink-muted`, `night-rule`, plus `night-card-raised` so the selected segment still lifts off its track in the dark.
-- **Night Card** (`night-card`) is translucent so the glow shows through cards; **Night Card Solid** (`night-card-solid`) is its opaque twin, used only to fill hollow strip dots so the line never shows through them. **Night Sheet** (`night-sheet`) is the translucent tint laid over the blur on sheets and day headers, and **Night Hairline** (`night-hairline`) is the 1px edge on cards and along the sheet's top. By day these resolve to card white and a zero-width edge.
+- **Night Card** (`night-card`) is translucent so the glow shows through cards; **Night Card Solid** (`night-card-solid`) is its opaque twin, used only to fill hollow strip dots so the line never shows through them. **Night Sheet** (`night-sheet`) is the translucent tint laid over the blur on sheets, and **Night Hairline** (`night-hairline`) is the 1px edge on cards and along the sheet's top. By day these resolve to card white and a zero-width edge.
 - **Glow** (`day-glow-green`, `day-glow-sky` by day; `night-glow-blue`, `night-glow-teal` at night) and **Night bus light** (`night-bus-light`): the two glow fields on the ground behind the content, and the bus light on the strip (night only). They live on the ground and the strip only, never on text, buttons or card fills.
 
 Status pills use a quiet per-status tint pair (foreground on a pale wash of the same hue), green family by day and sky family at night for active states, grey for not started and completed, brick for cancelled; the values live in the sidecar.
@@ -229,7 +229,7 @@ Status pills use a quiet per-status tint pair (foreground on a pale wash of the 
 
 **The One Green Button Rule.** At most one filled primary action per screen (green by day, sky at night). Everything else is secondary (white with a rule border), ghost, or a row.
 
-**The Moonlight Rule.** Night is a distinct navy rendition of the same world, not a second layout: every light role has a night twin, and type, spacing, shapes, components and the strip stay identical. Night alone adds atmosphere (frosted sheets and day headers, hairline edges, the bus light), and each of those renders nothing by day. The ground glow is the one exception: day has it too, in its own pale colours.
+**The Moonlight Rule.** Night is a distinct navy rendition of the same world, not a second layout: every light role has a night twin, and type, spacing, shapes, components and the strip stay identical. Night alone adds atmosphere (frosted sheets, hairline edges, the bus light), and each of those renders nothing by day. The ground glow is the one exception: day has it too, in its own pale colours.
 
 ## Typography
 
@@ -264,7 +264,7 @@ Status pills use a quiet per-status tint pair (foreground on a pale wash of the 
 
 A single phone-width column. On phones it is the screen; on web and tablets it is capped at 480px and centred on the same ground, and the web header sits inside that column rather than spanning the browser. Screens pad 16px and gap 16px; cards sit 16px from the edges with 12px between them. Section headers inset slightly further (20px) than cards so the label aligns with card content. Spacing runs on a 4px base: 4, 8, 12, 16, 24, 32.
 
-The list screen ends in a bottom sheet holding the next job and its action, so the one action sits in the thumb zone; the details screen ends in the same sheet treatment. By day the sheet sits below the content; at night it floats over it as frosted glass, and the list or details pad their bottom by the sheet's height so the last card scrolls clear. Day headers stick to the top of the list: solid ground by day, frosted at night. Snackbars float 16px above the bottom safe area and any bottom bar.
+The list screen ends in a bottom sheet holding the next job and its action, so the one action sits in the thumb zone; the details screen ends in the same sheet treatment. By day the sheet sits below the content; at night it floats over it as frosted glass, and the list or details pad their bottom by the sheet's height so the last card scrolls clear. Day headers are plain labels on the ground, with no band, and scroll away with the list. Snackbars float 16px above the bottom safe area and any bottom bar.
 
 Tap targets are 48px minimum and 56px for primary rows and inputs; the action button is 60px tall. At system text 1.3x and above, rows that sit side by side (time and plate, time and place) stack so text keeps its full width.
 
@@ -272,7 +272,7 @@ Tap targets are 48px minimum and 56px for primary rows and inputs; the action bu
 
 A soft, lifted system: white surfaces sit on the grey-green ground with a two-layer offset shadow, small and close plus wide and faint, tinted with ink rather than pure black in light mode. There are only two levels. Cards, the snackbar, the avatar button and the selected segment use the card shadow; the bottom sheet uses an upward sheet shadow. Inside a card, separation is a 1px rule-grey hairline, never a nested shadow.
 
-At night the same two levels become material. The ground carries the ambient glow; cards are translucent navy with a 1px light hairline edge and keep a black card shadow; the Next up sheet, the details action bar and the sticky day headers are frosted glass: a system blur (expo-blur, dark tint, intensity 50) under the translucent night sheet tint, clipped to the shape, with a hairline along the sheet's top and the sheet shadow still cast upward. On Android the blur samples only the list or details content registered as its blur target; without a target it keeps the plain tint.
+At night the same two levels become material. The ground carries the ambient glow; cards are translucent navy with a 1px light hairline edge and keep a black card shadow; the Next up sheet and the details action bar are frosted glass: a system blur (expo-blur, dark tint, intensity 50) under the translucent night sheet tint, clipped to the shape, with a hairline along the sheet's top and the sheet shadow still cast upward. On Android the blur samples only the list or details content registered as its blur target; without a target it keeps the plain tint.
 
 ### Shadow Vocabulary
 
@@ -289,7 +289,7 @@ At night the same two levels become material. The ground carries the ambient glo
 
 **The Two Levels Rule.** Card or sheet; there is no third elevation. Shadows always have an offset and a blur, never a zero-offset halo and never a hard, unblurred offset. The night glow is ground, not a level.
 
-**The Frost Where It Scrolls Rule.** Blur is only for surfaces content scrolls beneath: the Next up sheet, the details action bar, sticky day headers. Cards are translucent, never blurred.
+**The Frost Where It Scrolls Rule.** Blur is only for surfaces content scrolls beneath: the Next up sheet, the details action bar. Cards are translucent, never blurred.
 
 ## Shapes
 

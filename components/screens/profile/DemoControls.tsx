@@ -19,6 +19,9 @@ export function DemoControls({ onResult }: DemoControlsProps) {
   const theme = useTheme();
   const action = useDemoAction();
   const offline = useDemoOffline();
+  // The mock answers after 250-600 ms; until it does, show the position the driver chose.
+  const pendingOffline =
+    action.isPending && action.variables.type === 'offline' ? action.variables.enabled : undefined;
 
   const run = (type: 'dispatchChange' | 'reset' | 'empty') =>
     action.mutate(
@@ -53,7 +56,7 @@ export function DemoControls({ onResult }: DemoControlsProps) {
           accessory={
             <Switch
               accessibilityLabel={t('demo.offline')}
-              value={offline.data ?? false}
+              value={pendingOffline ?? offline.data ?? false}
               onValueChange={(enabled) => action.mutate({ type: 'offline', enabled })}
               trackColor={{ true: theme.colors.primary, false: theme.colors.border }}
             />

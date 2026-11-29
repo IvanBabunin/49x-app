@@ -24,14 +24,18 @@ export function useDemoAction() {
         case 'empty':
           await demoApi.empty();
           return undefined;
-        case 'offline':
-          await demoApi.setOffline(action.enabled);
+        case 'offline': {
+          const { offline } = await demoApi.setOffline(action.enabled);
+          queryClient.setQueryData(queryKeys.demo.offline(), offline);
           return undefined;
+        }
       }
     },
-    onSettled: async () => {
-      await queryClient.invalidateQueries({ queryKey: queryKeys.demo.offline() });
-      await queryClient.invalidateQueries({ queryKey: queryKeys.assignments.all() });
+    // Not awaited: the controls are free again as soon as the server answers. Awaiting kept
+    // them disabled through the schedule refetch, seconds of retries with "no signal" on.
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.demo.offline() });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.assignments.all() });
     },
   });
 }

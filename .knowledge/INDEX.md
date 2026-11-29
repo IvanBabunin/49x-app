@@ -47,6 +47,7 @@ Last updated: 2026-11-29
 
 ## Mistakes
 
+- [Controlled switch waited for the server](mistakes/controlled-switch-waits-for-server.md) — show the mutation's pending value (`isPending` + `variables`) until the server answers.
 - [Offline schedule dropped after a failed refresh](mistakes/offline-cache-dropped-after-failed-refresh.md) — persist queries that have data, not only `status: 'success'`.
 
 ## Sessions

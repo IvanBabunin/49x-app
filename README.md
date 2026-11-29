@@ -43,6 +43,10 @@ a development build, not Expo Go, because MMKV is a native module:
 npx expo run:ios        # or: npx expo run:android
 ```
 
+The fonts are built into the app (expo-font config plugin), so after pulling a change to fonts or
+other native config, regenerate the native folders first: `npx expo prebuild --clean`. On Android
+the first build downloads NDK 27.1 and SDK platform 36 if they are missing.
+
 **Checks:**
 
 ```bash
@@ -50,7 +54,8 @@ npm run ci   # lint, formatting, types, tests in random order, audit
 npm test     # tests only
 ```
 
-The tests run in the `America/New_York` time zone on purpose. If a time leaks from the device
+The app has been run on the iOS simulator (iPhone, iOS 27), an Android emulator (Pixel 9) and in
+a browser. The tests run in the `America/New_York` time zone on purpose. If a time leaks from the device
 time zone instead of the operator's, a test fails.
 
 ## What it does
@@ -131,21 +136,36 @@ These stand in for the dispatcher and the network:
 - **Design: the route strip.** The look borrows from the line diagram above a bus's doors,
   which shows every stop and where you are. It is calm and light, with a night theme of the same
   design:
-  - White cards on a soft grey-green ground; one green for progress and the single primary
-    button; a soft red only for dispatcher changes and cancellations.
+  - Translucent white cards on a soft grey-green ground with a faint two-colour glow; one
+    green for progress and the single primary button, in both themes; a soft red only for
+    dispatcher changes and cancellations.
+  - Native first: on iOS the headers are transparent with the system's glass, and "My shifts"
+    and the driver's name are large titles that collapse on scroll; Android keeps its solid
+    header. The bottom sheets are frosted glass in both themes, and the theme picker is the
+    platform's own segmented control. Getting the large title to collapse meant painting the
+    background and glow in the navigator rather than in each screen (details in
+    `.knowledge/discoveries/large-title-collapse-needs-unpainted-chain.md`).
   - One typeface, Atkinson Hyperlegible Next, designed for legibility, with fixed-width digits
     for every time.
   - Each job's stops are drawn as a strip that fills as the job progresses; the details screen
     shows the same strip vertically as the itinerary. Colour is never the only signal: the
     strip has a spoken summary, and statuses also have labels.
   - Rows carry less: no badges, IDs or icons on the list.
-  - Tap targets are at least 48 pt; the status button is full width in the thumb zone.
+  - Tap targets are 44 pt or more (48 pt for rows and buttons); the status button is full width
+    in the thumb zone. Reduce Transparency turns the frosted sheets solid, and at large system
+    text the rows stack instead of truncating.
+  - Portrait only, on purpose: the phone sits in a cradle on the dashboard.
   - An earlier version was a dark "departure board" with amber and condensed type. I replaced
     it because it read as a generic template.
 - **One action per screen.** The status button is the only large control at the bottom. Calling
   dispatch is a separate icon at the top, so a gloved mis-tap cannot place a call.
 - **English only.** I removed the template's second language; every string still goes through
   i18n.
+- **Performance, measured rather than guessed.** Render counters on the iOS simulator showed one
+  status tap re-rendering every card on the list six times. React Compiler plus a memoised row
+  that opens by id brought that down to only the changed card (48 card renders to 12); scrolling
+  causes no re-renders. Fonts are built into the binary instead of loaded at startup, and the dev
+  tools are dropped from production bundles (checked in an `expo export`).
 
 ### Changes to the data shape in the brief
 
@@ -183,8 +203,6 @@ types/models/             the API contract (hand-written)
 
 - A real backend, real authentication and push notifications.
 - Offline writes: a status tap made without signal is rolled back, not queued.
-- Measured Android verification: the app was run in a browser and on the iOS simulator. Android
-  uses the same code, but I have not run it on an emulator yet.
 - Screen-level tests for the list's empty and error states. The logic under them is tested, and
   both states were checked by hand.
 - A dispatcher UI.

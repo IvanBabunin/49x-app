@@ -2,7 +2,7 @@ import { BlurTargetView } from 'expo-blur';
 import { useRouter } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { InlineNotice } from '@/components/screens/assignments/InlineNotice';
@@ -47,7 +47,7 @@ export default function AssignmentsScreen() {
 
   if (list.isPending) {
     return (
-      <Screen padded={false}>
+      <Screen scroll padded={false}>
         <ScheduleSkeleton />
       </Screen>
     );
@@ -55,7 +55,7 @@ export default function AssignmentsScreen() {
 
   if (!list.data) {
     return (
-      <Screen>
+      <Screen scroll>
         <ErrorState message={t('loadError')} onRetry={() => void list.refetch()} />
       </Screen>
     );
@@ -63,7 +63,7 @@ export default function AssignmentsScreen() {
 
   if (list.data.length === 0) {
     return (
-      <Screen>
+      <Screen scroll>
         <EmptyState
           title={t('empty.title')}
           description={t('empty.description')}
@@ -116,7 +116,8 @@ export default function AssignmentsScreen() {
               ) : null}
             </>
           }
-          bottomInset={floating ? barHeight + insets.bottom : 0}
+          // iOS already adds the home-indicator inset to the list (automatic inset adjustment).
+          bottomInset={floating ? barHeight + (Platform.OS === 'ios' ? 0 : insets.bottom) : 0}
         />
       </BlurTargetView>
       {nextUp ? (

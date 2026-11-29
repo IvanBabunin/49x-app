@@ -34,6 +34,8 @@ const palette = {
   nightNoticeWash: '#2A1A1F',
   nightGlowBlue: '#2B3F6B',
   nightGlowTeal: '#3D5C5C',
+  dayGlowGreen: '#CFE8DD',
+  dayGlowSky: '#D9E4F2',
 };
 
 export const lightColors = {
@@ -132,21 +134,23 @@ type Hairline = { width: number; color: string };
 const lightHairline: Hairline = { width: 0, color: 'transparent' };
 const darkHairline: Hairline = { width: 1, color: palette.nightHairline };
 
+/** Two soft colour fields on the ground behind the content, in both themes. */
+export type Glow = { colors: readonly [string, string]; opacity: number };
+
+const lightGlow: Glow = { colors: [palette.dayGlowGreen, palette.dayGlowSky], opacity: 0.7 };
+const darkGlow: Glow = { colors: [palette.nightGlowBlue, palette.nightGlowTeal], opacity: 0.4 };
+
 /**
- * Night-only atmosphere; `null` by day. Two soft colour fields drift behind the content,
- * sheets blur what scrolls under them, and a small light rides the stop strip.
+ * Night-only atmosphere; `null` by day. Sheets blur what scrolls under them, and a small
+ * light rides the stop strip.
  */
 export type Ambient = {
-  glow: readonly [string, string];
-  glowOpacity: number;
   /** expo-blur `intensity` for bottom sheets. */
   sheetBlur: number;
   busLight: string;
 };
 
 const darkAmbient: Ambient = {
-  glow: [palette.nightGlowBlue, palette.nightGlowTeal],
-  glowOpacity: 0.4,
   sheetBlur: 50,
   busLight: palette.white,
 };
@@ -243,6 +247,7 @@ export type Theme = {
   status: StatusColors;
   shadows: Shadows;
   hairline: Hairline;
+  glow: Glow;
   ambient: Ambient | null;
   spacing: typeof spacing;
   radius: typeof radius;
@@ -259,6 +264,7 @@ export const lightTheme: Theme = {
   status: lightStatus,
   shadows: lightShadows,
   hairline: lightHairline,
+  glow: lightGlow,
   ambient: null,
   ...shared,
 };
@@ -268,6 +274,7 @@ export const darkTheme: Theme = {
   status: darkStatus,
   shadows: darkShadows,
   hairline: darkHairline,
+  glow: darkGlow,
   ambient: darkAmbient,
   ...shared,
 };

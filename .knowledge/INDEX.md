@@ -10,7 +10,7 @@ Categories: `decisions/` `discoveries/` `mistakes/` `modules/` `patterns/` `sess
 The entries below came with the template (learned on earlier apps); they apply to any Expo
 SDK 57 project. Add this app's own entries next to them.
 
-Last updated: 2026-11-27
+Last updated: 2026-11-29
 
 ## Decisions
 
@@ -18,6 +18,7 @@ Last updated: 2026-11-27
 - [EAS Update](decisions/eas-update-fingerprint.md) — fingerprint runtime, apply on next cold start or banner Restart, manual publishing.
 - [FlashList v2 for long lists](decisions/flashlist-for-long-lists.md) — when to add it; v2 traps: scroll anchoring, no `gap`, recycling.
 - [Switch on @expo/ui](decisions/switch-on-expo-ui.md) — no community switch in 57.0.26; SwiftUI Toggle on iOS, Compose Switch on Android.
+- [Transparent header on iOS only](decisions/transparent-header-ios-only.md) — system glass/blur header, ground and static glow painted by the stack's `contentStyle`, app theme passed to UIKit.
 
 ## Discoveries
 
@@ -26,6 +27,7 @@ Last updated: 2026-11-27
 - [`distribution: internal` is AdHoc](discoveries/development-profile-builds-are-adhoc.md) — both `development` and `preview` are AdHoc; whether TestFlight takes them is unknown.
 - [@expo/ui community components](discoveries/expo-ui-community-components.md) — Picker, BottomSheet, PagerView (iOS 17), SegmentedControl quirks and Jest stubs.
 - [@expo/ui sheet: multiline input width](discoveries/expo-ui-sheet-multiline-width.md) — multiline TextInput grows to its text inside a BottomSheet; numeric `maxWidth` fixes it.
+- [Large title needs an unpainted chain](discoveries/large-title-collapse-needs-unpainted-chain.md) — a painted wrapper or a view before the list stops the iOS large title collapsing; test with cold launches.
 
 ## Modules
 

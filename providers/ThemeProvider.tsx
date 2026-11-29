@@ -1,6 +1,6 @@
 import { StatusBar } from 'expo-status-bar';
-import type { ReactNode } from 'react';
-import { useColorScheme } from 'react-native';
+import { useEffect, type ReactNode } from 'react';
+import { Appearance, Platform, useColorScheme } from 'react-native';
 import {
   DarkTheme,
   DefaultTheme,
@@ -15,6 +15,12 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const mode = useSettingsStore((s) => s.themeMode);
   const isDark = mode === 'system' ? system === 'dark' : mode === 'dark';
   const theme = isDark ? darkTheme : lightTheme;
+
+  // Native materials (header glass and blur, alerts, pickers) follow UIKit's appearance, so a
+  // forced app theme is passed down. react-native-web has no setColorScheme.
+  useEffect(() => {
+    if (Platform.OS !== 'web') Appearance.setColorScheme(mode === 'system' ? 'unspecified' : mode);
+  }, [mode]);
 
   // The navigation theme (headers, tab bar) takes its colors from our tokens.
   const base = isDark ? DarkTheme : DefaultTheme;

@@ -2,7 +2,7 @@ import { BlurTargetView } from 'expo-blur';
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { ActivityIndicator, Platform, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AssignmentDetails } from '@/components/screens/assignments/AssignmentDetails';
@@ -44,7 +44,7 @@ export default function AssignmentScreen() {
 
   if (list.isPending) {
     return (
-      <Screen contentStyle={styles.center}>
+      <Screen scroll contentStyle={styles.center}>
         {header}
         <ActivityIndicator size="large" />
       </Screen>
@@ -53,7 +53,7 @@ export default function AssignmentScreen() {
 
   if (!list.data) {
     return (
-      <Screen>
+      <Screen scroll>
         {header}
         <ErrorState message={t('loadError')} onRetry={() => void list.refetch()} />
       </Screen>
@@ -62,7 +62,7 @@ export default function AssignmentScreen() {
 
   if (!assignment) {
     return (
-      <Screen>
+      <Screen scroll>
         {header}
         <EmptyState
           title={t('notFound.title')}
@@ -91,6 +91,8 @@ export default function AssignmentScreen() {
   const hasBar = assignment.status !== 'cancelled';
   // At night the bar is frosted glass, so it floats over the details instead of below them.
   const floating = !!ambient && hasBar;
+  // iOS already adds the home-indicator inset to the scroll view (automatic inset adjustment).
+  const scrollInset = barHeight + (Platform.OS === 'ios' ? 0 : insets.bottom);
 
   return (
     // The bar's white sheet runs under the home indicator, so it takes the bottom inset itself.
@@ -98,11 +100,12 @@ export default function AssignmentScreen() {
       {header}
       <BlurTargetView ref={blurTarget} style={styles.fill}>
         <ScrollView
+          contentInsetAdjustmentBehavior="automatic"
           contentContainerStyle={[
             styles.content,
-            floating && { paddingBottom: styles.content.paddingBottom + barHeight + insets.bottom },
+            floating && { paddingBottom: styles.content.paddingBottom + scrollInset },
           ]}
-          scrollIndicatorInsets={floating ? { bottom: barHeight + insets.bottom } : undefined}
+          scrollIndicatorInsets={floating ? { bottom: scrollInset } : undefined}
         >
           {change ? (
             <ChangeBanner

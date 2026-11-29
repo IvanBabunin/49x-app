@@ -9,16 +9,16 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 
 import { DevMenu } from '@/components/screens/dev/DevMenu';
-import { EmptyState, Screen } from '@/components/shared/layout';
+import { EmptyState, groundStyle, Screen } from '@/components/shared/layout';
 import { Button, UpdateBanner } from '@/components/shared/ui';
 import { useRestoreSession } from '@/hooks/api/auth/useRestoreSession';
 import { useAppUpdate } from '@/hooks/utils/useAppUpdate';
 import { AppProviders } from '@/providers/AppProviders';
 import { useAuthStore } from '@/store/auth';
-import { makeStyles } from '@/theme';
+import { makeStyles, useTheme } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
 
@@ -46,6 +46,7 @@ export default function RootLayout() {
 function RootNavigator() {
   const { t } = useTranslation();
   const styles = useStyles();
+  const theme = useTheme();
   const restore = useRestoreSession();
   const status = useAuthStore((s) => s.status);
   const update = useAppUpdate();
@@ -58,30 +59,34 @@ function RootNavigator() {
   // Covered by the splash on launch; visible on a retry after the splash is gone.
   if (status === 'restoring') {
     return (
-      <Screen edges={['top', 'bottom']} contentStyle={styles.center}>
-        <ActivityIndicator size="large" />
-      </Screen>
+      <View style={[styles.fill, groundStyle(theme)]}>
+        <Screen edges={['top', 'bottom']} contentStyle={styles.center}>
+          <ActivityIndicator size="large" />
+        </Screen>
+      </View>
     );
   }
 
   // Offline or a server error while checking a stored session: keep the tokens, offer a retry.
   if (status === 'restoreFailed') {
     return (
-      <Screen edges={['top', 'bottom']}>
-        <EmptyState
-          title={t('errors.network')}
-          action={
-            <>
-              <Button title={t('actions.retry')} onPress={() => void restore()} />
-              <Button
-                title={t('actions.signOut')}
-                variant="ghost"
-                onPress={() => void useAuthStore.getState().signOut()}
-              />
-            </>
-          }
-        />
-      </Screen>
+      <View style={[styles.fill, groundStyle(theme)]}>
+        <Screen edges={['top', 'bottom']}>
+          <EmptyState
+            title={t('errors.network')}
+            action={
+              <>
+                <Button title={t('actions.retry')} onPress={() => void restore()} />
+                <Button
+                  title={t('actions.signOut')}
+                  variant="ghost"
+                  onPress={() => void useAuthStore.getState().signOut()}
+                />
+              </>
+            }
+          />
+        </Screen>
+      </View>
     );
   }
 
@@ -114,5 +119,7 @@ function RootNavigator() {
 }
 
 const useStyles = makeStyles(() => ({
+  // Outside the navigators nothing paints the ground, so these states paint it themselves.
+  fill: { flex: 1 },
   center: { justifyContent: 'center', alignItems: 'center' },
 }));

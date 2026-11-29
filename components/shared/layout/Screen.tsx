@@ -4,7 +4,7 @@ import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { contentMaxWidth, makeStyles } from '@/theme';
 
-import { NightGlow } from './NightGlow';
+import { GroundGlow } from './GroundGlow';
 
 type ScreenProps = {
   children: ReactNode;
@@ -27,11 +27,11 @@ export function Screen({
 
   return (
     <View style={styles.backdrop}>
-      <NightGlow />
+      <GroundGlow />
       <SafeAreaView edges={edges} style={styles.root}>
         {scroll ? (
           <ScrollView
-            contentContainerStyle={content}
+            contentContainerStyle={[styles.grow, ...content]}
             keyboardShouldPersistTaps="handled"
             contentInsetAdjustmentBehavior="automatic"
           >
@@ -46,9 +46,9 @@ export function Screen({
 }
 
 const useStyles = makeStyles((t) => ({
-  // On wide screens (web, tablets) the app sits in a phone-width column on the same ground,
-  // so the column is transparent and the night glow can spread past its edges.
-  backdrop: { flex: 1, backgroundColor: t.colors.background },
+  // Transparent: the navigator paints the ground (`groundStyle`). A painted view here would
+  // stop iOS from collapsing the large title. On wide screens the column sits on that ground.
+  backdrop: { flex: 1 },
   root: {
     flex: 1,
     width: '100%',
@@ -56,5 +56,7 @@ const useStyles = makeStyles((t) => ({
     alignSelf: 'center',
   },
   fill: { flex: 1 },
+  // Lets centred states (EmptyState, ErrorState) fill the height inside the scroll view.
+  grow: { flexGrow: 1 },
   padded: { padding: t.spacing.lg, gap: t.spacing.lg },
 }));

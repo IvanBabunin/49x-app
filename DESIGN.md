@@ -29,6 +29,8 @@ colors:
   night-glow-blue: '#2B3F6B'
   night-glow-teal: '#3D5C5C'
   night-bus-light: '#FFFFFF'
+  day-glow-green: '#CFE8DD'
+  day-glow-sky: '#D9E4F2'
 typography:
   time:
     fontFamily: 'Atkinson Hyperlegible Next, system-ui, sans-serif'
@@ -181,7 +183,7 @@ components:
 
 The line diagram above a bus door, carried into a phone. Every job is a calm white card on a soft grey-green ground, and every card ends in its own stop strip: hollow dots on a grey line that ring, fill and turn green as the driver reports progress. The strip is the status; the driver reads where each job stands without parsing a badge. The same strip, larger and vertical, becomes the itinerary on the details screen, and the same dot-and-rail grammar draws the route in a dispatcher change diff.
 
-The world is light, airy and native. Density is deliberately low: a card shows a big time range, a plate, one "from → to" line, one muted client line, and the strip; nothing else is stacked on the row. Colour is restrained to one green for progress, selection and the single primary action, and one quiet brick red for anything dispatch changed, cancelled, or got wrong. Night is Moonlight: the same structure rendered on a navy ground, with a faint blue and slate glow drifting slowly behind translucent navy cards, frosted glass wherever content scrolls under a sheet or header, pale sky blue in place of the green, and a small light riding the active job's strip. The app follows the system theme by default, and day carries none of the night atmosphere.
+The world is light, airy and native. Density is deliberately low: a card shows a big time range, a plate, one "from → to" line, one muted client line, and the strip; nothing else is stacked on the row. Colour is restrained to one green for progress, selection and the single primary action, and one quiet brick red for anything dispatch changed, cancelled, or got wrong. Night is Moonlight: the same structure rendered on a navy ground, with a faint blue and slate glow behind translucent navy cards, frosted glass wherever content scrolls under a sheet or header, pale sky blue in place of the green, and a small light riding the active job's strip. The app follows the system theme by default. Day shares only the ground glow, in pale green and sky; the rest of the night atmosphere stays at night.
 
 Type is one family, Atkinson Hyperlegible Next, at four weights, with tabular figures on every time. Times are the loudest thing on any screen and are capped against system text scaling so they never wrap; reading text keeps growing, and side-by-side rows stack once system text passes 1.3x.
 
@@ -189,7 +191,7 @@ Type is one family, Atkinson Hyperlegible Next, at four weights, with tabular fi
 
 - White cards (16px radius, continuous corners) with a soft, two-layer offset shadow on a grey-green ground.
 - The stop strip on every job: 14px dots, 3px ring, 3px line; filled green as progress, struck red when cancelled.
-- Night as Moonlight: navy ground under a slow ambient glow, translucent cards with a 1px light hairline, frosted bottom sheets and day headers, pale sky-blue progress.
+- Night as Moonlight: navy ground under an ambient glow, translucent cards with a 1px light hairline, frosted bottom sheets and day headers, pale sky-blue progress.
 - One green action per screen, full width, in the thumb zone of a bottom sheet.
 - Red only for dispatcher changes, cancellations and errors, always quiet: red text on a pale wash.
 - One family, tabular times, sentence case everywhere.
@@ -217,7 +219,7 @@ A near-neutral grey-green paper world with exactly two voices: green for forward
 - **Rule Grey** (`rule`): the unfilled strip line and hollow dot rings, hairline dividers inside cards, secondary-button and input borders.
 - Night neutrals map one to one in navy: `night-ground`, `night-card`, `night-card-muted`, `night-ink`, `night-ink-muted`, `night-rule`, plus `night-card-raised` so the selected segment still lifts off its track in the dark.
 - **Night Card** (`night-card`) is translucent so the glow shows through cards; **Night Card Solid** (`night-card-solid`) is its opaque twin, used only to fill hollow strip dots so the line never shows through them. **Night Sheet** (`night-sheet`) is the translucent tint laid over the blur on sheets and day headers, and **Night Hairline** (`night-hairline`) is the 1px edge on cards and along the sheet's top. By day these resolve to card white and a zero-width edge.
-- **Night atmosphere** (`night-glow-blue`, `night-glow-teal`, `night-bus-light`): the two ambient glow fields behind the content and the bus light on the strip. They live on the ground and the strip only, never on text, buttons or card fills, and have no day counterpart.
+- **Glow** (`day-glow-green`, `day-glow-sky` by day; `night-glow-blue`, `night-glow-teal` at night) and **Night bus light** (`night-bus-light`): the two glow fields on the ground behind the content, and the bus light on the strip (night only). They live on the ground and the strip only, never on text, buttons or card fills.
 
 Status pills use a quiet per-status tint pair (foreground on a pale wash of the same hue), green family by day and sky family at night for active states, grey for not started and completed, brick for cancelled; the values live in the sidecar.
 
@@ -227,7 +229,7 @@ Status pills use a quiet per-status tint pair (foreground on a pale wash of the 
 
 **The One Green Button Rule.** At most one filled primary action per screen (green by day, sky at night). Everything else is secondary (white with a rule border), ghost, or a row.
 
-**The Moonlight Rule.** Night is a distinct navy rendition of the same world, not a second layout: every light role has a night twin, and type, spacing, shapes, components and the strip stay identical. Night alone adds atmosphere (the ambient glow, frosted sheets and day headers, hairline edges, the bus light), and each of those renders nothing by day.
+**The Moonlight Rule.** Night is a distinct navy rendition of the same world, not a second layout: every light role has a night twin, and type, spacing, shapes, components and the strip stay identical. Night alone adds atmosphere (frosted sheets and day headers, hairline edges, the bus light), and each of those renders nothing by day. The ground glow is the one exception: day has it too, in its own pale colours.
 
 ## Typography
 
@@ -277,10 +279,11 @@ At night the same two levels become material. The ground carries the ambient glo
 - **Card** (`0px 1px 2px rgba(23, 33, 29, 0.06), 0px 4px 12px rgba(23, 33, 29, 0.06)`; night `0px 1px 2px rgba(0, 0, 0, 0.35), 0px 4px 12px rgba(0, 0, 0, 0.25)`): every card and floating control.
 - **Sheet** (`0px -2px 6px rgba(23, 33, 29, 0.05), 0px -8px 24px rgba(23, 33, 29, 0.08)`; night `0px -2px 6px rgba(0, 0, 0, 0.3), 0px -8px 24px rgba(0, 0, 0, 0.35)`): the bottom sheet only, cast upward.
 
-### Ambient Glow (night only)
+### Ground Glow (day and night)
 
-- **Glow fields** (two 380px circles at 40% opacity): night glow blue at upper left (4% down), night glow teal at right (48% down), each set a third of its size past the column edge. Soft-edged by a radial fade to transparent on native and an 80px blur on web. Anchored to the 480px column but free to bleed past it on wide screens; never interactive, hidden from assistive tech.
-- **Drift** (26s and 32s, ease-in-out, infinite, alternating in opposite directions; to a 40px right, 30px up shift at 1.08 scale): slow enough to read as weather, not animation. Static under reduced motion.
+- **Glow fields** (two 380px circles; 70% opacity by day, 40% at night): the first colour at upper left (4% down), the second at right (48% down), each set a third of its size past the screen edge. Soft-edged by a radial fade to transparent.
+- **On iOS and Android** the fields are still radial gradients (380px background tiles, positioned as above) painted with the ground by the navigator itself (`groundStyle` as the stack's `contentStyle`). Nothing may be painted above or before a screen's list, or iOS stops collapsing the large title, so the glow cannot be a view inside the screen and does not drift.
+- **On web** the fields are blurred views (80px) anchored to the 480px column but free to bleed past it on wide screens, drifting 26s and 32s (ease-in-out, infinite, alternating in opposite directions; to a 40px right, 30px up shift at 1.08 scale). Static under reduced motion. Never interactive, hidden from assistive tech.
 
 ### Named Rules
 
@@ -327,7 +330,7 @@ Quiet and solid; one of them is big.
 
 ### Navigation
 
-Native stack headers on the ground colour with no shadow, a green back chevron, and a Subtitle title; the schedule uses the iOS large title ("My shifts") that collapses on scroll. The web build mirrors this with its own header inside the 480px column, using Large Title type on top-level screens. The driver's initials sit in a 40px white circle with the card shadow at the right of the large title.
+On iOS, native stack headers are transparent: content scrolls beneath them and the system draws the material (Liquid Glass scroll-edge effect on iOS 26+, a system chrome blur below that, matched to the app theme). No shadow, a green back chevron, and a Subtitle title; the schedule uses the iOS large title ("My shifts") that collapses on scroll. Android keeps a solid header on the ground colour. The web build mirrors this with its own header inside the 480px column, using Large Title type on top-level screens. The driver's initials sit in a 40px white circle with the card shadow at the right of the large title.
 
 ### Segmented control
 
@@ -362,7 +365,7 @@ The job's stops as a horizontal line diagram at the foot of every schedule card.
 - **Do** keep one full-width green action per screen, in the bottom sheet, 60px tall.
 - **Do** set every time in Atkinson Hyperlegible Next with tabular figures, and cap big times at 1.2x to 1.3x of system text.
 - **Do** mark dispatcher changes with brick red text on the notice wash, quietly.
-- **Do** give every new colour role a navy Moonlight twin, and keep night atmosphere (glow, frost, hairline, bus light) out of the day theme.
+- **Do** give every new colour role a navy Moonlight twin, and keep night atmosphere (frost, hairline, bus light) out of the day theme; the ground glow is the only shared atmosphere.
 - **Do** stop every ambient motion (glow drift, bus light, strip pulse) under reduced motion; the glow stays as a still field.
 - **Do** keep content inside the 480px column on wide screens, on the same ground.
 - **Do** stack side-by-side rows from 1.3x system text rather than truncating places.

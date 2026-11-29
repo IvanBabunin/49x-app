@@ -18,7 +18,7 @@ colors:
   night-card-muted: '#1C2331'
   night-card-raised: '#323C50'
   night-sheet: 'rgba(12, 16, 24, 0.64)'
-  day-sheet: 'rgba(255, 255, 255, 0.55)'
+  day-sheet: 'rgba(255, 255, 255, 0.25)'
   night-hairline: 'rgba(255, 255, 255, 0.08)'
   night-ink: '#EEF1F6'
   night-ink-muted: '#A1A9B8'
@@ -262,7 +262,7 @@ Tap targets are 48px minimum and 56px for primary rows and inputs; the action bu
 
 A soft, lifted system: white surfaces sit on the grey-green ground with a two-layer offset shadow, small and close plus wide and faint, tinted with ink rather than pure black in light mode. There are only two levels. Cards, the snackbar, the avatar button and the selected segment use the card shadow; the bottom sheet uses an upward sheet shadow. Inside a card, separation is a 1px rule-grey hairline, never a nested shadow.
 
-At night the same two levels become material. The ground carries the ambient glow; cards are translucent navy with a 1px light hairline edge and keep a black card shadow; the Next up sheet and the details action bar are frosted glass: a system blur (expo-blur, dark tint, intensity 50) under the translucent night sheet tint, clipped to the shape, with a hairline along the sheet's top and the sheet shadow still cast upward. By day the same sheets are light frost: a system blur (light tint, intensity 50) under a 55% white tint. With Reduce Transparency on, the frost becomes a solid card fill in either theme. On Android the blur samples only the list or details content registered as its blur target; without a target it keeps the plain tint.
+At night the same two levels become material. The ground carries the ambient glow; cards are translucent navy with a 1px light hairline edge and keep a black card shadow; the Next up sheet and the details action bar are frosted glass: a system blur (expo-blur, dark tint, intensity 50) under the translucent night sheet tint, clipped to the shape, with a hairline along the sheet's top and the sheet shadow still cast upward. By day the same sheets are light frost: a stronger system blur (light tint, intensity 80) under a 25% white tint, so cards and text passing under the sheet show as a soft haze. With Reduce Transparency on, the frost becomes a solid card fill in either theme. On Android the blur samples only the list or details content registered as its blur target; without a target it keeps the plain tint.
 
 ### Shadow Vocabulary
 

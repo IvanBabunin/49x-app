@@ -24,7 +24,7 @@ const palette = {
   nightCardMuted: '#1C2331',
   nightCardRaised: '#323C50',
   nightSheet: 'rgba(12, 16, 24, 0.64)',
-  daySheet: 'rgba(255, 255, 255, 0.55)',
+  daySheet: 'rgba(255, 255, 255, 0.25)',
   nightHairline: 'rgba(255, 255, 255, 0.08)',
   nightInk: '#EEF1F6',
   nightInkMuted: '#A1A9B8',
@@ -142,7 +142,7 @@ const darkGlow: Glow = { colors: [palette.nightGlowBlue, palette.nightGlowTeal],
 /** The system blur under bottom sheets (expo-blur `tint` and `intensity`), in both themes. */
 export type Frost = { tint: 'light' | 'dark'; intensity: number };
 
-const lightFrost: Frost = { tint: 'light', intensity: 50 };
+const lightFrost: Frost = { tint: 'light', intensity: 80 };
 const darkFrost: Frost = { tint: 'dark', intensity: 50 };
 
 /** Night-only atmosphere; `null` by day. A small light rides the stop strip. */

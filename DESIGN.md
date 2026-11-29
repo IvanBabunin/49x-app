@@ -155,15 +155,6 @@ components:
     typography: '{typography.small}'
     rounded: '{rounded.full}'
     padding: '4px 12px'
-  segmented-track:
-    backgroundColor: '{colors.card-muted}'
-    rounded: '{rounded.md}'
-    padding: '4px'
-  segmented-selected:
-    backgroundColor: '{colors.card}'
-    textColor: '{colors.ink}'
-    rounded: '{rounded.sm}'
-    height: '44px'
   snackbar:
     backgroundColor: '{colors.ink}'
     textColor: '{colors.card}'
@@ -270,7 +261,7 @@ Tap targets are 48px minimum and 56px for primary rows and inputs; the action bu
 
 A soft, lifted system: white surfaces sit on the grey-green ground with a two-layer offset shadow, small and close plus wide and faint, tinted with ink rather than pure black in light mode. There are only two levels. Cards, the snackbar, the avatar button and the selected segment use the card shadow; the bottom sheet uses an upward sheet shadow. Inside a card, separation is a 1px rule-grey hairline, never a nested shadow.
 
-At night the same two levels become material. The ground carries the ambient glow; cards are translucent navy with a 1px light hairline edge and keep a black card shadow; the Next up sheet and the details action bar are frosted glass: a system blur (expo-blur, dark tint, intensity 50) under the translucent night sheet tint, clipped to the shape, with a hairline along the sheet's top and the sheet shadow still cast upward. On Android the blur samples only the list or details content registered as its blur target; without a target it keeps the plain tint.
+At night the same two levels become material. The ground carries the ambient glow; cards are translucent navy with a 1px light hairline edge and keep a black card shadow; the Next up sheet and the details action bar are frosted glass: a system blur (expo-blur, dark tint, intensity 50) under the translucent night sheet tint, clipped to the shape, with a hairline along the sheet's top and the sheet shadow still cast upward. With Reduce Transparency on, the frost becomes a solid night card fill. On Android the blur samples only the list or details content registered as its blur target; without a target it keeps the plain tint.
 
 ### Shadow Vocabulary
 
@@ -332,7 +323,7 @@ On iOS, native stack headers are transparent: content scrolls beneath them and t
 
 ### Segmented control
 
-A card-muted track (12px radius, 4px padding) with segments that lift to card white (night card raised) with the card shadow when selected; used for the theme switch.
+The system control (`@expo/ui` `SegmentedControl`, a native UISegmentedControl on iOS), told the app theme so it matches a forced Day or Night; used for the theme switch. Not restyled: its look is the platform's.
 
 ### Snackbar and update banner
 
@@ -340,7 +331,7 @@ Inverted: route ink fill with card white text, 16px radius, card shadow, floatin
 
 ### Bottom sheet
 
-The Next up sheet and the details action bar: 24px top corners, the upward sheet shadow, the one action inside. By day an opaque card-white sheet below the content; at night frosted glass floating over it, with a hairline top edge (see Elevation).
+The Next up sheet and the details action bar: 24px top corners, the upward sheet shadow, the one action inside. By day an opaque card-white sheet below the content; at night frosted glass floating over it, with a hairline top edge (see Elevation). From 1.3x system text the Next up sheet stacks and drops the drop-off line (it is one tap away in the details), so it never covers most of the schedule.
 
 ### Stop Strip (signature)
 

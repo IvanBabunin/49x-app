@@ -667,9 +667,8 @@
     },
     {
       "name": "Segmented Control",
-      "kind": "custom",
-      "refersTo": "segmented-track",
-      "description": "Theme switch: selected segment lifts to white with the card shadow.",
+      "kind": "native",
+      "description": "Theme switch: the system segmented control (@expo/ui SegmentedControl), told the app theme. The preview below only approximates it.",
       "html": "<div class=\"ds-seg\" role=\"radiogroup\"><button class=\"ds-seg-opt ds-seg-on\" role=\"radio\" aria-checked=\"true\">System</button><button class=\"ds-seg-opt\" role=\"radio\" aria-checked=\"false\">Light</button><button class=\"ds-seg-opt\" role=\"radio\" aria-checked=\"false\">Dark</button></div>",
       "css": ".ds-seg{display:flex;gap:4px;padding:4px;border-radius:12px;background:#E8EDEA;font-family:'Atkinson Hyperlegible Next', system-ui, sans-serif}.ds-seg-opt{flex:1;min-height:44px;border:none;border-radius:8px;background:transparent;color:#17211D;font:600 15px/20px 'Atkinson Hyperlegible Next', system-ui, sans-serif;cursor:pointer}.ds-seg-opt:hover{background:rgba(255,255,255,.5)}.ds-seg-on,.ds-seg-on:hover{background:#FFFFFF;box-shadow:0px 1px 2px rgba(23,33,29,.06),0px 4px 12px rgba(23,33,29,.06)}.ds-seg-opt:focus-visible{outline:3px solid #0F7B5F;outline-offset:1px}"
     },

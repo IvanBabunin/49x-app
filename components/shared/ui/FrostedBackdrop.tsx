@@ -1,6 +1,6 @@
 import { BlurView } from 'expo-blur';
-import type { RefObject } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { useEffect, useState, type RefObject } from 'react';
+import { AccessibilityInfo, Platform, StyleSheet, View } from 'react-native';
 
 import { makeStyles, useTheme } from '@/theme';
 
@@ -11,12 +11,24 @@ type FrostedBackdropProps = {
 
 /**
  * Night only: a system blur tinted with the translucent sheet colour, filling its parent.
- * Put it first inside a clear, clipped container. Renders nothing by day.
+ * Put it first inside a clear, clipped container. Renders nothing by day. With Reduce
+ * Transparency on it is a solid fill instead.
  */
 export function FrostedBackdrop({ blurTarget }: FrostedBackdropProps) {
   const { ambient } = useTheme();
   const styles = useStyles();
+  const [solid, setSolid] = useState(false);
+
+  useEffect(() => {
+    // react-native-web has no Reduce Transparency query.
+    if (Platform.OS === 'web') return;
+    void AccessibilityInfo.isReduceTransparencyEnabled().then(setSolid);
+    const sub = AccessibilityInfo.addEventListener('reduceTransparencyChanged', setSolid);
+    return () => sub.remove();
+  }, []);
+
   if (!ambient) return null;
+  if (solid) return <View style={[StyleSheet.absoluteFill, styles.solid]} />;
 
   return (
     <>
@@ -35,4 +47,5 @@ export function FrostedBackdrop({ blurTarget }: FrostedBackdropProps) {
 
 const useStyles = makeStyles((t) => ({
   tint: { backgroundColor: t.colors.sheet },
+  solid: { backgroundColor: t.colors.surfaceSolid },
 }));

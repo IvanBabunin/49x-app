@@ -48,7 +48,8 @@ export function NextUpCard({
   const minutes = Math.round((Date.parse(start.time) - now.getTime()) / MINUTE_MS);
   const id = assignment.id.toUpperCase();
   const endOffset = dayDiff(start.time, end.time);
-  // Large system text: the time sits above the place, and place and drop-off wrap in full.
+  // Large system text: the time sits above the place, and the drop-off line (one tap away in
+  // the details) is left out so the sheet does not cover the schedule.
   const stacked = useWindowDimensions().fontScale >= stackedFontScale;
 
   const when = isActive(assignment.status)
@@ -91,9 +92,11 @@ export function NextUpCard({
           <Text variant="subtitle" numberOfLines={stacked ? undefined : 2}>
             {start.place}
           </Text>
-          <Text variant="caption" color="textMuted" numberOfLines={stacked ? undefined : 1}>
-            {`→ ${formatClock(end.time)}${endOffset > 0 ? ` +${endOffset}` : ''} · ${end.place}`}
-          </Text>
+          {stacked ? null : (
+            <Text variant="caption" color="textMuted" numberOfLines={1}>
+              {`→ ${formatClock(end.time)}${endOffset > 0 ? ` +${endOffset}` : ''} · ${end.place}`}
+            </Text>
+          )}
           {pendingChange ? <ChangedBadge kind={pendingChange.kind} /> : null}
         </View>
       </Pressable>

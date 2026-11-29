@@ -29,6 +29,9 @@ export const persistOptions: Omit<PersistQueryClientOptions, 'queryClient'> = {
   buster: Constants.expoConfig?.version ?? '',
   dehydrateOptions: {
     shouldDehydrateQuery: (query) =>
-      PERSISTED_QUERY_ROOTS.includes(String(query.queryKey[0])) && query.state.status === 'success',
+      PERSISTED_QUERY_ROOTS.includes(String(query.queryKey[0])) &&
+      // A failed refresh (no signal) turns the status to 'error' but keeps the last data: that
+      // data is exactly what a cold start without signal needs.
+      query.state.data !== undefined,
   },
 };

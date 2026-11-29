@@ -47,6 +47,8 @@ Last updated: 2026-11-29
 
 ## Mistakes
 
+- [Offline schedule dropped after a failed refresh](mistakes/offline-cache-dropped-after-failed-refresh.md) — persist queries that have data, not only `status: 'success'`.
+
 ## Sessions
 
 ## Tech debt

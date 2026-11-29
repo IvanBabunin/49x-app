@@ -5,7 +5,7 @@ import type { TextStyle } from 'react-native';
  * Direction: "Route Strip" — calm white cards on a soft grey-green ground, one green for
  * progress, selection and the single primary button, a quiet red for dispatcher changes.
  * Night is "Moonlight": a navy ground under a slow ambient glow, translucent cards with a
- * hairline edge, frosted sheets, and pale sky blue in place of the green.
+ * hairline edge, frosted sheets, and the same route green.
  */
 const palette = {
   ground: '#F4F6F5',
@@ -28,8 +28,6 @@ const palette = {
   nightInk: '#EEF1F6',
   nightInkMuted: '#A1A9B8',
   nightRule: '#343D4F',
-  nightSky: '#8FB8FF',
-  nightOnSky: '#0A1A33',
   nightNoticeRed: '#F4A08C',
   nightNoticeWash: '#2A1A1F',
   nightGlowBlue: '#2B3F6B',
@@ -77,8 +75,8 @@ export const darkColors: Colors = {
   text: palette.nightInk,
   textMuted: palette.nightInkMuted,
   border: palette.nightRule,
-  primary: palette.nightSky,
-  onPrimary: palette.nightOnSky,
+  primary: palette.green,
+  onPrimary: palette.white,
   notice: palette.nightNoticeRed,
   noticeSurface: palette.nightNoticeWash,
   inverse: palette.nightInk,
@@ -108,9 +106,9 @@ const lightStatus: StatusColors = {
 
 const darkStatus: StatusColors = {
   not_started: { fg: '#B4BCCB', bg: '#1C2331' },
-  on_the_way: { fg: '#A9C8FF', bg: '#17243D' },
-  arrived_at_pickup: { fg: '#A9C8FF', bg: '#1A2B4A' },
-  in_progress: { fg: '#B9D2FF', bg: '#1E3257' },
+  on_the_way: { fg: '#8CD3B8', bg: '#132A25' },
+  arrived_at_pickup: { fg: '#8CD3B8', bg: '#163229' },
+  in_progress: { fg: '#A3E0C8', bg: '#1A3B30' },
   completed: { fg: '#A1A9B8', bg: '#161B25' },
   cancelled: { fg: palette.nightNoticeRed, bg: palette.nightNoticeWash },
 };

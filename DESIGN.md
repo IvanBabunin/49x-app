@@ -22,8 +22,6 @@ colors:
   night-ink: '#EEF1F6'
   night-ink-muted: '#A1A9B8'
   night-rule: '#343D4F'
-  night-sky: '#8FB8FF'
-  night-on-sky: '#0A1A33'
   night-notice-red: '#F4A08C'
   night-notice-wash: '#2A1A1F'
   night-glow-blue: '#2B3F6B'
@@ -183,7 +181,7 @@ components:
 
 The line diagram above a bus door, carried into a phone. Every job is a calm white card on a soft grey-green ground, and every card ends in its own stop strip: hollow dots on a grey line that ring, fill and turn green as the driver reports progress. The strip is the status; the driver reads where each job stands without parsing a badge. The same strip, larger and vertical, becomes the itinerary on the details screen, and the same dot-and-rail grammar draws the route in a dispatcher change diff.
 
-The world is light, airy and native. Density is deliberately low: a card shows a big time range, a plate, one "from → to" line, one muted client line, and the strip; nothing else is stacked on the row. Colour is restrained to one green for progress, selection and the single primary action, and one quiet brick red for anything dispatch changed, cancelled, or got wrong. Night is Moonlight: the same structure rendered on a navy ground, with a faint blue and slate glow behind translucent navy cards, frosted glass wherever content scrolls under a sheet or header, pale sky blue in place of the green, and a small light riding the active job's strip. The app follows the system theme by default. Day shares only the ground glow, in pale green and sky; the rest of the night atmosphere stays at night.
+The world is light, airy and native. Density is deliberately low: a card shows a big time range, a plate, one "from → to" line, one muted client line, and the strip; nothing else is stacked on the row. Colour is restrained to one green for progress, selection and the single primary action, and one quiet brick red for anything dispatch changed, cancelled, or got wrong. Night is Moonlight: the same structure rendered on a navy ground, with a faint blue and slate glow behind translucent navy cards, frosted glass wherever content scrolls under a sheet or header, the same route green, and a small light riding the active job's strip. The app follows the system theme by default. Day shares only the ground glow, in pale green and sky; the rest of the night atmosphere stays at night.
 
 Type is one family, Atkinson Hyperlegible Next, at four weights, with tabular figures on every time. Times are the loudest thing on any screen and are capped against system text scaling so they never wrap; reading text keeps growing, and side-by-side rows stack once system text passes 1.3x.
 
@@ -191,7 +189,7 @@ Type is one family, Atkinson Hyperlegible Next, at four weights, with tabular fi
 
 - White cards (16px radius, continuous corners) with a soft, two-layer offset shadow on a grey-green ground.
 - The stop strip on every job: 14px dots, 3px ring, 3px line; filled green as progress, struck red when cancelled.
-- Night as Moonlight: navy ground under an ambient glow, translucent cards with a 1px light hairline, frosted bottom sheets, pale sky-blue progress.
+- Night as Moonlight: navy ground under an ambient glow, translucent cards with a 1px light hairline, frosted bottom sheets, the same route green for progress.
 - One green action per screen, full width, in the thumb zone of a bottom sheet.
 - Red only for dispatcher changes, cancellations and errors, always quiet: red text on a pale wash.
 - One family, tabular times, sentence case everywhere.
@@ -203,7 +201,7 @@ A near-neutral grey-green paper world with exactly two voices: green for forward
 
 ### Primary
 
-- **Route Green** (`green`): the filled part of the stop strip, the reached and current dots, the full-width action button, focus borders on inputs, the text cursor, header back chevrons, and the completed check. On night, **Moonlight Sky** (`night-sky`) carries the same roles with **Night Sky Ink** (`night-on-sky`), a deep navy, as its label colour, so the action stays legible on a pale fill.
+- **Route Green** (`green`): the filled part of the stop strip, the reached and current dots, the full-width action button, focus borders on inputs, the text cursor, header back chevrons, and the completed check. Night uses the same green with white labels: one primary colour in both themes.
 
 ### Secondary
 
@@ -221,13 +219,13 @@ A near-neutral grey-green paper world with exactly two voices: green for forward
 - **Night Card** (`night-card`) is translucent so the glow shows through cards; **Night Card Solid** (`night-card-solid`) is its opaque twin, used only to fill hollow strip dots so the line never shows through them. **Night Sheet** (`night-sheet`) is the translucent tint laid over the blur on sheets, and **Night Hairline** (`night-hairline`) is the 1px edge on cards and along the sheet's top. By day these resolve to card white and a zero-width edge.
 - **Glow** (`day-glow-green`, `day-glow-sky` by day; `night-glow-blue`, `night-glow-teal` at night) and **Night bus light** (`night-bus-light`): the two glow fields on the ground behind the content, and the bus light on the strip (night only). They live on the ground and the strip only, never on text, buttons or card fills.
 
-Status pills use a quiet per-status tint pair (foreground on a pale wash of the same hue), green family by day and sky family at night for active states, grey for not started and completed, brick for cancelled; the values live in the sidecar.
+Status pills use a quiet per-status tint pair (foreground on a pale wash of the same hue), green family in both themes for active states (pale washes by day, deep green washes at night), grey for not started and completed, brick for cancelled; the values live in the sidecar.
 
 ### Named Rules
 
-**The Two Voices Rule.** The primary (route green by day, moonlight sky at night) means progress or the one thing to do next; red means dispatch changed something. No third accent, no amber, no decorative colour on content; the night glow is atmosphere on the ground, not a voice.
+**The Two Voices Rule.** The primary (route green in both themes) means progress or the one thing to do next; red means dispatch changed something. No third accent, no amber, no decorative colour on content; the night glow is atmosphere on the ground, not a voice.
 
-**The One Green Button Rule.** At most one filled primary action per screen (green by day, sky at night). Everything else is secondary (white with a rule border), ghost, or a row.
+**The One Green Button Rule.** At most one filled primary action per screen (route green in both themes). Everything else is secondary (white with a rule border), ghost, or a row.
 
 **The Moonlight Rule.** Night is a distinct navy rendition of the same world, not a second layout: every light role has a night twin, and type, spacing, shapes, components and the strip stay identical. Night alone adds atmosphere (frosted sheets, hairline edges, the bus light), and each of those renders nothing by day. The ground glow is the one exception: day has it too, in its own pale colours.
 
@@ -354,7 +352,7 @@ The job's stops as a horizontal line diagram at the foot of every schedule card.
 - **In progress:** the line fills green to the last passed stop; the next stop rings green.
 - **Completed:** the whole strip green.
 - **Cancelled:** red line, red-ringed dots, stop names struck through.
-- **At night:** fill and rings are moonlight sky; hollow dots fill with the opaque night card solid so the line never shows through a translucent card. While on the way or in progress, an 8px bus light (night bus light) rides the filled line from the first dot to just short of the last filled stop: fades in over the first 15%, holds, fades out after 80%, 3.2s ease-in-out, looping. Off by day, under reduced motion, and while nothing is filled.
+- **At night:** fill and rings stay route green; hollow dots fill with the opaque night card solid so the line never shows through a translucent card. While on the way or in progress, an 8px bus light (night bus light) rides the filled line from the first dot to just short of the last filled stop: fades in over the first 15%, holds, fades out after 80%, 3.2s ease-in-out, looping. Off by day, under reduced motion, and while nothing is filled.
   The details screen draws the same states vertically as the route itinerary with 18px dots, and the change diff reuses the vertical rail with green rings for moved stops and red for removed ones.
 
 ## Do's and Don'ts

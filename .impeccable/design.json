@@ -308,38 +308,6 @@
           "oklch(95% 0.034 264)"
         ]
       },
-      "night-sky": {
-        "role": "primary",
-        "displayName": "Moonlight Sky",
-        "canonical": "#8FB8FF",
-        "oklch": "oklch(78.1% 0.111 261)",
-        "tonalRamp": [
-          "oklch(15% 0.111 261)",
-          "oklch(26% 0.111 261)",
-          "oklch(38% 0.111 261)",
-          "oklch(49% 0.111 261)",
-          "oklch(61% 0.111 261)",
-          "oklch(72% 0.111 261)",
-          "oklch(84% 0.111 261)",
-          "oklch(95% 0.111 261)"
-        ]
-      },
-      "night-on-sky": {
-        "role": "primary",
-        "displayName": "Night Sky Ink",
-        "canonical": "#0A1A33",
-        "oklch": "oklch(21.9% 0.054 259)",
-        "tonalRamp": [
-          "oklch(15% 0.054 259)",
-          "oklch(26% 0.054 259)",
-          "oklch(38% 0.054 259)",
-          "oklch(49% 0.054 259)",
-          "oklch(61% 0.054 259)",
-          "oklch(72% 0.054 259)",
-          "oklch(84% 0.054 259)",
-          "oklch(95% 0.054 259)"
-        ]
-      },
       "night-notice-red": {
         "role": "secondary",
         "displayName": "Night Dispatch Brick",
@@ -524,16 +492,16 @@
           "bg": "#1C2331"
         },
         "on_the_way": {
-          "fg": "#A9C8FF",
-          "bg": "#17243D"
+          "fg": "#8CD3B8",
+          "bg": "#132A25"
         },
         "arrived_at_pickup": {
-          "fg": "#A9C8FF",
-          "bg": "#1A2B4A"
+          "fg": "#8CD3B8",
+          "bg": "#163229"
         },
         "in_progress": {
-          "fg": "#B9D2FF",
-          "bg": "#1E3257"
+          "fg": "#A3E0C8",
+          "bg": "#1A3B30"
         },
         "completed": {
           "fg": "#A1A9B8",
@@ -679,7 +647,7 @@
       "refersTo": "sheet",
       "description": "The night rendition: frosted sheet with a hairline top floating over translucent cards and the ambient glow.",
       "html": "<div class=\"ds-moon\"><i class=\"ds-moon-glow ds-moon-g1\"></i><i class=\"ds-moon-glow ds-moon-g2\"></i><article class=\"ds-moon-card\"><div class=\"ds-moon-time\">07:45</div><div class=\"ds-moon-rail\"><i class=\"ds-moon-fill\"></i><i class=\"ds-moon-bus\"></i><b class=\"ds-moon-dot ds-moon-on\" style=\"left:0%\"></b><b class=\"ds-moon-dot ds-moon-cur\" style=\"left:50%\"></b><b class=\"ds-moon-dot\" style=\"left:100%\"></b></div></article><section class=\"ds-moon-sheet\"><span class=\"ds-moon-hero\">15:40</span><button class=\"ds-moon-btn\">Arrived at pickup</button></section></div>",
-      "css": ".ds-moon{position:relative;overflow:hidden;min-height:320px;background:#0B0F17;color:#EEF1F6;font-family:'Atkinson Hyperlegible Next', system-ui, sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding-top:16px}.ds-moon-glow{position:absolute;width:380px;height:380px;border-radius:50%;opacity:.4;filter:blur(80px);animation:ds-moon-drift 26s ease-in-out infinite alternate}.ds-moon-g1{background:#2B3F6B;left:-127px;top:4%}.ds-moon-g2{background:#3D5C5C;right:-127px;top:48%;animation-duration:32s;animation-direction:alternate-reverse}@keyframes ds-moon-drift{to{transform:translate(40px,-30px) scale(1.08)}}.ds-moon-card{position:relative;margin:0 16px;padding:16px;border-radius:16px;background:rgba(22,28,40,.55);border:1px solid rgba(255,255,255,.08);box-shadow:0px 1px 2px rgba(0,0,0,.35),0px 4px 12px rgba(0,0,0,.25)}.ds-moon-time{font:800 28px/34px 'Atkinson Hyperlegible Next', system-ui, sans-serif;letter-spacing:-.3px;font-variant-numeric:tabular-nums;margin-bottom:12px}.ds-moon-rail{position:relative;height:14px;margin:0 7px}.ds-moon-rail::before{content:\"\";position:absolute;left:0;right:0;top:5.5px;height:3px;border-radius:3px;background:#343D4F}.ds-moon-fill{position:absolute;left:0;top:5.5px;width:50%;height:3px;border-radius:3px;background:#8FB8FF}.ds-moon-bus{position:absolute;left:0;top:3px;width:8px;height:8px;border-radius:4px;background:#FFFFFF;animation:ds-moon-ride 3.2s ease-in-out infinite}@keyframes ds-moon-ride{from{transform:translateX(0);opacity:0}15%{opacity:1}80%{opacity:1}to{transform:translateX(120px);opacity:0}}.ds-moon-dot{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;box-sizing:border-box;border-radius:50%;border:3px solid #343D4F;background:#121722}.ds-moon-on{border-color:#8FB8FF;background:#8FB8FF}.ds-moon-cur{border-color:#8FB8FF}.ds-moon-sheet{position:relative;display:flex;flex-direction:column;gap:16px;padding:24px 16px 16px;border-radius:24px 24px 0 0;background:rgba(12,16,24,.64);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.08);box-shadow:0px -2px 6px rgba(0,0,0,.3),0px -8px 24px rgba(0,0,0,.35)}.ds-moon-hero{font:800 52px/58px 'Atkinson Hyperlegible Next', system-ui, sans-serif;letter-spacing:-1px;font-variant-numeric:tabular-nums}.ds-moon-btn{min-height:60px;border:none;border-radius:16px;background:#8FB8FF;color:#0A1A33;font:700 18px/24px 'Atkinson Hyperlegible Next', system-ui, sans-serif;cursor:pointer}.ds-moon-btn:active{opacity:.8}.ds-moon-btn:focus-visible{outline:3px solid #8FB8FF;outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-moon-glow{animation:none}.ds-moon-bus{display:none}}"
+      "css": ".ds-moon{position:relative;overflow:hidden;min-height:320px;background:#0B0F17;color:#EEF1F6;font-family:'Atkinson Hyperlegible Next', system-ui, sans-serif;display:flex;flex-direction:column;justify-content:space-between;padding-top:16px}.ds-moon-glow{position:absolute;width:380px;height:380px;border-radius:50%;opacity:.4;filter:blur(80px);animation:ds-moon-drift 26s ease-in-out infinite alternate}.ds-moon-g1{background:#2B3F6B;left:-127px;top:4%}.ds-moon-g2{background:#3D5C5C;right:-127px;top:48%;animation-duration:32s;animation-direction:alternate-reverse}@keyframes ds-moon-drift{to{transform:translate(40px,-30px) scale(1.08)}}.ds-moon-card{position:relative;margin:0 16px;padding:16px;border-radius:16px;background:rgba(22,28,40,.55);border:1px solid rgba(255,255,255,.08);box-shadow:0px 1px 2px rgba(0,0,0,.35),0px 4px 12px rgba(0,0,0,.25)}.ds-moon-time{font:800 28px/34px 'Atkinson Hyperlegible Next', system-ui, sans-serif;letter-spacing:-.3px;font-variant-numeric:tabular-nums;margin-bottom:12px}.ds-moon-rail{position:relative;height:14px;margin:0 7px}.ds-moon-rail::before{content:\"\";position:absolute;left:0;right:0;top:5.5px;height:3px;border-radius:3px;background:#343D4F}.ds-moon-fill{position:absolute;left:0;top:5.5px;width:50%;height:3px;border-radius:3px;background:#0F7B5F}.ds-moon-bus{position:absolute;left:0;top:3px;width:8px;height:8px;border-radius:4px;background:#FFFFFF;animation:ds-moon-ride 3.2s ease-in-out infinite}@keyframes ds-moon-ride{from{transform:translateX(0);opacity:0}15%{opacity:1}80%{opacity:1}to{transform:translateX(120px);opacity:0}}.ds-moon-dot{position:absolute;top:0;width:14px;height:14px;margin-left:-7px;box-sizing:border-box;border-radius:50%;border:3px solid #343D4F;background:#121722}.ds-moon-on{border-color:#0F7B5F;background:#0F7B5F}.ds-moon-cur{border-color:#0F7B5F}.ds-moon-sheet{position:relative;display:flex;flex-direction:column;gap:16px;padding:24px 16px 16px;border-radius:24px 24px 0 0;background:rgba(12,16,24,.64);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid rgba(255,255,255,.08);box-shadow:0px -2px 6px rgba(0,0,0,.3),0px -8px 24px rgba(0,0,0,.35)}.ds-moon-hero{font:800 52px/58px 'Atkinson Hyperlegible Next', system-ui, sans-serif;letter-spacing:-1px;font-variant-numeric:tabular-nums}.ds-moon-btn{min-height:60px;border:none;border-radius:16px;background:#0F7B5F;color:#FFFFFF;font:700 18px/24px 'Atkinson Hyperlegible Next', system-ui, sans-serif;cursor:pointer}.ds-moon-btn:active{opacity:.8}.ds-moon-btn:focus-visible{outline:3px solid #0F7B5F;outline-offset:3px}@media (prefers-reduced-motion:reduce){.ds-moon-glow{animation:none}.ds-moon-bus{display:none}}"
     },
     {
       "name": "Notice Row",

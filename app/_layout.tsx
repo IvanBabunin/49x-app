@@ -4,14 +4,13 @@ import {
   AtkinsonHyperlegibleNext_700Bold,
   AtkinsonHyperlegibleNext_800ExtraBold,
 } from '@expo-google-fonts/atkinson-hyperlegible-next';
-import { useFonts } from 'expo-font';
+import { useFonts, type FontSource } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, Platform, View } from 'react-native';
 
-import { DevMenu } from '@/components/screens/dev/DevMenu';
 import { EmptyState, groundStyle, Screen } from '@/components/shared/layout';
 import { Button, UpdateBanner } from '@/components/shared/ui';
 import { useRestoreSession } from '@/hooks/api/auth/useRestoreSession';
@@ -22,16 +21,30 @@ import { makeStyles, useTheme } from '@/theme';
 
 void SplashScreen.preventAutoHideAsync();
 
+type DevMenuModule = typeof import('@/components/screens/dev/DevMenu');
+
+// Dev tools stay out of store builds: with __DEV__ false Metro folds this branch away, and the
+// require with it, before the bundle is built. A static import would ship them in every build.
+const DevMenu: () => ReactNode = __DEV__
+  ? // eslint-disable-next-line @typescript-eslint/no-require-imports
+    (require('@/components/screens/dev/DevMenu') as DevMenuModule).DevMenu
+  : () => null;
+
+// iOS and Android embed the fonts at build time (expo-font plugin in app.config.ts). Web loads
+// them here under the family names in `fonts` (theme/tokens.ts), icons included.
+const WEB_FONTS: Record<string, FontSource> =
+  Platform.OS === 'web'
+    ? {
+        AtkinsonHyperlegibleNext_400Regular,
+        AtkinsonHyperlegibleNext_600SemiBold,
+        AtkinsonHyperlegibleNext_700Bold,
+        AtkinsonHyperlegibleNext_800ExtraBold,
+        MaterialDesignIcons: require('@react-native-vector-icons/material-design-icons/fonts/MaterialDesignIcons.ttf'),
+      }
+    : {};
+
 export default function RootLayout() {
-  // Keys are the family names in `fonts` (theme/tokens.ts). The icon font is loaded here so
-  // icons render on web before first paint.
-  const [fontsLoaded, fontError] = useFonts({
-    AtkinsonHyperlegibleNext_400Regular,
-    AtkinsonHyperlegibleNext_600SemiBold,
-    AtkinsonHyperlegibleNext_700Bold,
-    AtkinsonHyperlegibleNext_800ExtraBold,
-    MaterialDesignIcons: require('@react-native-vector-icons/material-design-icons/fonts/MaterialDesignIcons.ttf'),
-  });
+  const [fontsLoaded, fontError] = useFonts(WEB_FONTS);
 
   // The splash stays up until fonts are ready; on a font error the app falls back to system fonts.
   if (!fontsLoaded && !fontError) return null;

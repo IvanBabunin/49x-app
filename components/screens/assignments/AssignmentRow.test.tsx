@@ -9,13 +9,14 @@ import type { Assignment } from '@/types/models/assignment';
 import { AssignmentRow } from './AssignmentRow';
 
 const NOW = new Date('2026-12-02T04:55:00+01:00');
-const renderRow = (assignment: Assignment, onPress = jest.fn()) =>
-  render(<AssignmentRow assignment={assignment} now={NOW} onPress={onPress} />);
+const renderRow = (assignment: Assignment, onOpen = jest.fn()) =>
+  render(<AssignmentRow assignment={assignment} now={NOW} onOpen={onOpen} />);
 
 describe('AssignmentRow', () => {
   it('shows the time range, plate, route, client, passengers and status strip', () => {
-    const onPress = jest.fn();
-    renderRow(makeAssignment(), onPress);
+    const onOpen = jest.fn();
+    const assignment = makeAssignment();
+    renderRow(assignment, onOpen);
 
     expect(screen.getByText('05:20')).toBeTruthy();
     expect(screen.getByText('– 06:10')).toBeTruthy();
@@ -24,7 +25,7 @@ describe('AssignmentRow', () => {
     expect(screen.getByLabelText(/^Route from .*Not started$/)).toBeTruthy();
     expect(screen.getByTestId('stop-dot-0-upcoming')).toBeTruthy();
     fireEvent.press(screen.getByText('Central Bus Station, Bay 4 → Northfield Plant, Gate 2'));
-    expect(onPress).toHaveBeenCalled();
+    expect(onOpen).toHaveBeenCalledWith(assignment.id);
   });
 
   it('marks an end time after midnight with +1', () => {

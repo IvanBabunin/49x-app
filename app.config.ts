@@ -92,9 +92,24 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     // (.knowledge/solutions/ios27-sdk-uiscene-launch-crash.md). Expo SDK 58+ is expected to
     // ship it by default — remove it then.
     ['expo-build-properties', { ios: { enableSceneSupport: true } }],
+    // Fonts ship inside the binary, so the splash does not wait for them to load. Web still
+    // loads them at runtime (app/_layout.tsx).
+    [
+      'expo-font',
+      {
+        fonts: [
+          './node_modules/@expo-google-fonts/atkinson-hyperlegible-next/400Regular/AtkinsonHyperlegibleNext_400Regular.ttf',
+          './node_modules/@expo-google-fonts/atkinson-hyperlegible-next/600SemiBold/AtkinsonHyperlegibleNext_600SemiBold.ttf',
+          './node_modules/@expo-google-fonts/atkinson-hyperlegible-next/700Bold/AtkinsonHyperlegibleNext_700Bold.ttf',
+          './node_modules/@expo-google-fonts/atkinson-hyperlegible-next/800ExtraBold/AtkinsonHyperlegibleNext_800ExtraBold.ttf',
+          './node_modules/@react-native-vector-icons/material-design-icons/fonts/MaterialDesignIcons.ttf',
+        ],
+      },
+    ],
   ],
   experiments: {
     typedRoutes: true,
+    reactCompiler: true,
   },
   // fingerprint, not appVersion: build numbers come from EAS (appVersionSource: remote), so a
   // native change without a version bump would let a JS update land on a binary that can't

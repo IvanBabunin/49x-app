@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 
@@ -18,11 +19,17 @@ type AssignmentRowProps = {
   now: Date;
   /** Rows outside their day section (Needs attention) carry their date. */
   showDay?: boolean;
-  onPress: () => void;
+  /** Stable across renders (it takes the id), so unchanged rows skip re-rendering. */
+  onOpen: (id: string) => void;
 };
 
 /** One job card: time range and bus, from → to, client and load, then its stop strip. */
-export function AssignmentRow({ assignment, now, showDay = false, onPress }: AssignmentRowProps) {
+export const AssignmentRow = memo(function AssignmentRow({
+  assignment,
+  now,
+  showDay = false,
+  onOpen,
+}: AssignmentRowProps) {
   const { t } = useTranslation(['assignments', 'common']);
   const styles = useStyles();
   const { start, end, status, pendingChange } = assignment;
@@ -48,7 +55,7 @@ export function AssignmentRow({ assignment, now, showDay = false, onPress }: Ass
         client: assignment.client,
         status: t(`common:status.${status}`),
       })}
-      onPress={onPress}
+      onPress={() => onOpen(assignment.id)}
       style={({ pressed }) => [styles.root, pressed && styles.pressed]}
     >
       <View style={[styles.topLine, stacked && styles.stacked]}>
@@ -83,7 +90,7 @@ export function AssignmentRow({ assignment, now, showDay = false, onPress }: Ass
       </View>
     </Pressable>
   );
-}
+});
 
 const useStyles = makeStyles((t) => ({
   root: {

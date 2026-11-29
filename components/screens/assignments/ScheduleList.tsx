@@ -88,12 +88,7 @@ export function ScheduleList({
         )
       }
       renderItem={({ item, section }) => (
-        <AssignmentRow
-          assignment={item}
-          now={now}
-          showDay={section.urgent}
-          onPress={() => onOpen(item.id)}
-        />
+        <AssignmentRow assignment={item} now={now} showDay={section.urgent} onOpen={onOpen} />
       )}
       refreshControl={
         <RefreshControl

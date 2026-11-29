@@ -1,4 +1,4 @@
-import type { TextStyle } from 'react-native';
+import { Platform, type TextStyle } from 'react-native';
 
 /**
  * Design tokens. Components take colors and spacing ONLY from here.
@@ -180,13 +180,25 @@ export const stopStrip = { dot: 14, dotLarge: 18, ring: 3, line: 3, bus: 8 } as 
 /** Width of the phone column on web and tablets. */
 export const contentMaxWidth = 480;
 
-/** Family names are the keys `useFonts` registers in `app/_layout.tsx`. */
-export const fonts = {
-  regular: 'AtkinsonHyperlegibleNext_400Regular',
-  medium: 'AtkinsonHyperlegibleNext_600SemiBold',
-  bold: 'AtkinsonHyperlegibleNext_700Bold',
-  heavy: 'AtkinsonHyperlegibleNext_800ExtraBold',
-} as const;
+/**
+ * Family names. The fonts are embedded by the expo-font config plugin: iOS finds them by the
+ * PostScript name inside the file, Android by the file name. Web registers the file names with
+ * `useFonts` in `app/_layout.tsx`.
+ */
+export const fonts = Platform.select({
+  ios: {
+    regular: 'AtkinsonHyperlegibleNext-Regular',
+    medium: 'AtkinsonHyperlegibleNext-SemiBold',
+    bold: 'AtkinsonHyperlegibleNext-Bold',
+    heavy: 'AtkinsonHyperlegibleNext-ExtraBold',
+  },
+  default: {
+    regular: 'AtkinsonHyperlegibleNext_400Regular',
+    medium: 'AtkinsonHyperlegibleNext_600SemiBold',
+    bold: 'AtkinsonHyperlegibleNext_700Bold',
+    heavy: 'AtkinsonHyperlegibleNext_800ExtraBold',
+  },
+});
 
 const tabularNums: TextStyle['fontVariant'] = ['tabular-nums'];
 

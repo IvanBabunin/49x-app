@@ -18,6 +18,7 @@ Last updated: 2026-11-29
 - [EAS Update](decisions/eas-update-fingerprint.md) — fingerprint runtime, apply on next cold start or banner Restart, manual publishing.
 - [FlashList v2 for long lists](decisions/flashlist-for-long-lists.md) — when to add it; v2 traps: scroll anchoring, no `gap`, recycling.
 - [Switch on @expo/ui](decisions/switch-on-expo-ui.md) — no community switch in 57.0.26; SwiftUI Toggle on iOS, Compose Switch on Android.
+- [React Compiler on, schedule rows memoised](decisions/react-compiler-and-memo-rows.md) — measured render counts before and after; memo rows take `onOpen(id)`.
 - [Transparent header on iOS only](decisions/transparent-header-ios-only.md) — system glass/blur header, ground and static glow painted by the stack's `contentStyle`, app theme passed to UIKit.
 
 ## Discoveries
@@ -40,6 +41,7 @@ Last updated: 2026-11-29
 
 ## Warnings
 
+- [Embedded font family names differ per platform](warnings/embedded-font-family-names.md) — iOS PostScript names, Android file names, web `useFonts`; rebuild after changing fonts.
 - [`CI=1` disables Metro file watching](warnings/ci-env-disables-metro-file-watching.md) — background Metro with `< /dev/null`, not `CI=1`.
 - [Metro serves a stale barrel after a move](warnings/metro-stale-barrel-after-move.md) — "got: undefined" right after moving a file: re-save the importer or `expo start --clear`.
 

@@ -10,6 +10,7 @@ import type { TextStyle } from 'react-native';
 const palette = {
   ground: '#F4F6F5',
   card: '#FFFFFF',
+  dayCard: 'rgba(255, 255, 255, 0.7)',
   cardMuted: '#E8EDEA',
   ink: '#17211D',
   inkMuted: '#5E6B66',
@@ -40,8 +41,8 @@ const palette = {
 export const lightColors = {
   /** The ground every screen sits on, also around the phone column on web. */
   background: palette.ground,
-  /** Cards and inputs. Translucent at night so the ambient glow shows through. */
-  surface: palette.card,
+  /** Cards and inputs. Translucent in both themes so the ground glow shows through. */
+  surface: palette.dayCard,
   /** An opaque `surface` for hollow dots that sit on a line. */
   surfaceSolid: palette.card,
   /** Placeholders and pressed rows on a card. */
@@ -143,7 +144,7 @@ const darkGlow: Glow = { colors: [palette.nightGlowBlue, palette.nightGlowTeal],
 export type Frost = { tint: 'light' | 'dark'; intensity: number };
 
 const lightFrost: Frost = { tint: 'light', intensity: 80 };
-const darkFrost: Frost = { tint: 'dark', intensity: 50 };
+const darkFrost: Frost = { tint: 'dark', intensity: 80 };
 
 /** Night-only atmosphere; `null` by day. A small light rides the stop strip. */
 export type Ambient = {

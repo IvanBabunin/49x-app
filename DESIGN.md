@@ -4,6 +4,7 @@ description: A coach and shuttle driver's day as calm white cards on a soft grey
 colors:
   ground: '#F4F6F5'
   card: '#FFFFFF'
+  day-card: 'rgba(255, 255, 255, 0.7)'
   card-muted: '#E8EDEA'
   ink: '#17211D'
   ink-muted: '#5E6B66'
@@ -202,7 +203,7 @@ A near-neutral grey-green paper world with exactly two voices: green for forward
 ### Neutral
 
 - **Grey-Green Ground** (`ground`): the background of every screen and the area around the phone column on web.
-- **Card White** (`card`): cards, the bottom sheet, inputs, the selected segment, the avatar button.
+- **Card White** (`card`): the opaque white behind hollow strip dots and the Reduce Transparency fallback. **Day Card** (`day-card`), card white at 70%, fills cards, inputs and the avatar button, so the ground glow shows through them as it does at night.
 - **Card Muted** (`card-muted`): segmented-control tracks, pressed rows, skeleton placeholders, the neutral inline notice, the blocked-action note.
 - **Route Ink** (`ink`): primary text; also the snackbar and update banner fill, with card white text on it.
 - **Muted Ink** (`ink-muted`): plates, end times, client lines, stop names, section dates and counts, field labels.
@@ -305,7 +306,7 @@ Quiet and solid; one of them is big.
 ### Cards / Containers
 
 - **Corner Style:** 16px, continuous.
-- **Background:** card white by day; translucent night card at night, so the glow shows through.
+- **Background:** translucent in both themes, day card by day and night card at night, so the glow shows through.
 - **Shadow Strategy:** the card shadow (see Elevation).
 - **Border:** none by day, a 1px night hairline edge at night; internal 1px rule hairlines divide rows (trip times, facts, profile, settings).
 - **Internal Padding:** 16px; row gaps 4px.

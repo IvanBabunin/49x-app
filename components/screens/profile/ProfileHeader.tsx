@@ -19,28 +19,22 @@ export function ProfileHeader({ user }: ProfileHeaderProps) {
   ] as const;
 
   return (
-    <View style={styles.root}>
-      <Text variant="largeTitle" accessibilityRole="header">
-        {user.name}
-      </Text>
-      <View style={styles.card}>
-        {rows.map(([label, value], index) => (
-          <View key={label} style={[styles.row, index > 0 && styles.divided]}>
-            <Text variant="label" color="textMuted">
-              {label}
-            </Text>
-            <Text variant="label" selectable style={styles.value} numberOfLines={1}>
-              {value}
-            </Text>
-          </View>
-        ))}
-      </View>
+    <View style={styles.card}>
+      {rows.map(([label, value], index) => (
+        <View key={label} style={[styles.row, index > 0 && styles.divided]}>
+          <Text variant="label" color="textMuted">
+            {label}
+          </Text>
+          <Text variant="label" selectable style={styles.value} numberOfLines={1}>
+            {value}
+          </Text>
+        </View>
+      ))}
     </View>
   );
 }
 
 const useStyles = makeStyles((t) => ({
-  root: { gap: t.spacing.lg, paddingTop: t.spacing.sm },
   card: {
     paddingHorizontal: t.spacing.lg,
     borderRadius: t.radius.lg,

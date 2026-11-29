@@ -4,7 +4,7 @@ import type { TextStyle } from 'react-native';
  * Design tokens. Components take colors and spacing ONLY from here.
  * Direction: "Route Strip" — calm white cards on a soft grey-green ground, one green for
  * progress, selection and the single primary button, a quiet red for dispatcher changes.
- * Night is "Moonlight": a navy ground under a slow ambient glow, translucent cards with a
+ * Night is "Moonlight": a navy ground under an ambient glow, translucent cards with a
  * hairline edge, frosted sheets, and the same route green.
  */
 const palette = {

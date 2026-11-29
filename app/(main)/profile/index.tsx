@@ -1,3 +1,4 @@
+import { Stack } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -42,6 +43,10 @@ export default function ProfileScreen() {
   return (
     <>
       <Screen scroll contentStyle={styles.content}>
+        {/* The driver's name is the screen title: a large title that collapses on scroll. */}
+        <Stack.Screen
+          options={{ title: user?.name ?? t('title'), headerLargeTitleEnabled: true }}
+        />
         {user ? <ProfileHeader user={user} /> : null}
         <View style={styles.section}>
           <Text variant="small" color="textMuted" accessibilityRole="header" style={styles.inset}>

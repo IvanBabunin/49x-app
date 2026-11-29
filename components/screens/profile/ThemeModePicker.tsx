@@ -20,7 +20,6 @@ export function ThemeModePicker() {
       onChange={(e) => setMode(MODES[e.nativeEvent.selectedSegmentIndex])}
       // The native control follows the system scheme unless told otherwise.
       appearance={theme.dark ? 'dark' : 'light'}
-      tintColor={theme.colors.primary}
     />
   );
 }

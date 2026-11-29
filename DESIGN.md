@@ -273,7 +273,7 @@ At night the same two levels become material. The ground carries the ambient glo
 ### Ground Glow (day and night)
 
 - **Glow fields** (two 380px circles; 70% opacity by day, 40% at night): the first colour at upper left (4% down), the second at right (48% down), each set a third of its size past the screen edge. Soft-edged by a radial fade to transparent.
-- **On iOS and Android** the fields are still radial gradients (380px background tiles, positioned as above) painted with the ground by the navigator itself (`groundStyle` as the stack's `contentStyle`). Nothing may be painted above or before a screen's list, or iOS stops collapsing the large title, so the glow cannot be a view inside the screen and does not drift.
+- **On iOS and Android** the fields are still radial gradients (380px background tiles, positioned as above). On iOS the navigator paints them with the ground (`groundStyle` as the stack's `contentStyle`): nothing may be painted above or before a screen's list, or iOS stops collapsing the large title. Android has no large title, and its stack wrapper cannot draw background images, so there `Screen`'s backdrop paints them (`glowStyle`). Neither drifts.
 - **On web** the fields are blurred views (80px) anchored to the 480px column but free to bleed past it on wide screens, drifting 26s and 32s (ease-in-out, infinite, alternating in opposite directions; to a 40px right, 30px up shift at 1.08 scale). Static under reduced motion. Never interactive, hidden from assistive tech.
 
 ### Named Rules

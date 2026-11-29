@@ -21,19 +21,27 @@ const alphaHex = (opacity: number) =>
     .padStart(2, '0');
 
 /**
- * The ground every screen sits on: the background colour plus, on iOS and Android, the two
- * glow fields as still gradients. Native-stack paints it as `contentStyle`, because any view
- * painted above or before the list stops iOS from collapsing the large title.
+ * The ground every screen sits on, as the stack's `contentStyle`: the background colour plus,
+ * on iOS, the two glow fields as still gradients. iOS needs them here because any view painted
+ * above or before the list stops it collapsing the large title.
  */
 export function groundStyle(t: Theme): ViewStyle {
-  if (Platform.OS === 'web') return { backgroundColor: t.colors.background };
+  return Platform.OS === 'ios'
+    ? { backgroundColor: t.colors.background, ...glowStyle(t) }
+    : { backgroundColor: t.colors.background };
+}
+
+/**
+ * The two glow fields as still gradients. Android paints them on `Screen`'s backdrop instead:
+ * its native-stack content wrapper is not a React Native view and ignores background images.
+ */
+export function glowStyle(t: Theme): ViewStyle {
   const alpha = alphaHex(t.glow.opacity);
   const fields = t.glow.colors.map((color) => {
     const c = `${color}${alpha}`;
     return `radial-gradient(circle closest-side, ${c} 0%, ${c} 35%, transparent 100%)`;
   });
   return {
-    backgroundColor: t.colors.background,
     experimental_backgroundImage: fields.join(', '),
     experimental_backgroundSize: NATIVE_SIZE,
     experimental_backgroundPosition: NATIVE_POSITION,

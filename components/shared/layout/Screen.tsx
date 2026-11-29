@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import { ScrollView, View, type ViewStyle } from 'react-native';
+import { Platform, ScrollView, View, type ViewStyle } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 
 import { contentMaxWidth, makeStyles } from '@/theme';
 
-import { GroundGlow } from './GroundGlow';
+import { glowStyle, GroundGlow } from './GroundGlow';
 
 type ScreenProps = {
   children: ReactNode;
@@ -46,9 +46,10 @@ export function Screen({
 }
 
 const useStyles = makeStyles((t) => ({
-  // Transparent: the navigator paints the ground (`groundStyle`). A painted view here would
-  // stop iOS from collapsing the large title. On wide screens the column sits on that ground.
-  backdrop: { flex: 1 },
+  // The navigator paints the ground (`groundStyle`); a painted view here would stop iOS from
+  // collapsing the large title. Android has no large title and its stack cannot draw the glow,
+  // so the glow lives here on Android only. On wide screens the column sits on that ground.
+  backdrop: { flex: 1, ...(Platform.OS === 'android' && glowStyle(t)) },
   root: {
     flex: 1,
     width: '100%',

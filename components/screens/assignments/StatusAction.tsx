@@ -3,8 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { Button, Text } from '@/components/shared/ui';
-import { canAdvance } from '@/helpers/assignment/status';
+import { canAdvance, nextStep } from '@/helpers/assignment/status';
 import { formatClock } from '@/helpers/format/assignment-time';
+import { shortStopName } from '@/helpers/format/stop-name';
 import { makeStyles, useTheme } from '@/theme';
 import type { Assignment } from '@/types/models/assignment';
 
@@ -55,10 +56,15 @@ export function StatusAction({
 
   const check = canAdvance(assignment, all);
   if (check.ok) {
+    // In progress, every middle stop gets its own tap before "Complete".
+    const next = nextStep(assignment);
+    const stop = next?.stop ? assignment.itinerary[next.stop] : undefined;
     return (
       <Button
         variant="action"
-        title={t(`action.${status}`)}
+        title={
+          stop ? t('action.arriveAt', { stop: shortStopName(stop.stop) }) : t(`action.${status}`)
+        }
         loading={loading}
         onPress={onAdvance}
       />

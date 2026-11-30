@@ -11,14 +11,15 @@ type RouteLineProps = {
   /** Start of the job: a stop on a later operator day gets `+1`. */
   startTime: string;
   status: AssignmentStatus;
-  now: Date;
+  /** In progress: the last stop the driver reported (0 is the pickup). */
+  reached?: number;
 };
 
 /** The itinerary as the vertical stop strip: same dots, same green fill, same red strike. */
-export function RouteLine({ stops, startTime, status, now }: RouteLineProps) {
+export function RouteLine({ stops, startTime, status, reached }: RouteLineProps) {
   const { t } = useTranslation(['assignments', 'common']);
   const styles = useStyles();
-  const { states, filledTo, passed } = stopProgress(stops, status, now);
+  const { states, filledTo, passed } = stopProgress(stops, status, reached);
   const cancelled = status === 'cancelled';
   const dotStyle: Record<StopState, object | null> = {
     upcoming: null,

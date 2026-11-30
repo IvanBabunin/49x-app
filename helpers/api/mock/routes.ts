@@ -1,5 +1,5 @@
 import { ENDPOINTS } from '@/helpers/api/endpoints';
-import { canAdvance, canUndo, nextStatus, previousStatus } from '@/helpers/assignment/status';
+import { applyStep, canAdvance, canUndo, nextStep, sameStep } from '@/helpers/assignment/status';
 import { toOperatorIso } from '@/helpers/format/assignment-time';
 import type { AcknowledgeRequest, AssignmentStatusUpdate } from '@/types/models/assignment';
 
@@ -111,25 +111,25 @@ export function createMockServer({ store, now }: { store: KeyValueStore; now: ()
     if (verb === 'GET' && !action) return ok(assignment);
 
     if (verb === 'POST' && action === 'status') {
-      const { status, from } = data as Partial<AssignmentStatusUpdate>;
+      const { status, from, stop } = data as Partial<AssignmentStatusUpdate>;
       if (from !== assignment.status) {
         return error(409, 'STALE_STATUS', 'Status changed in the meantime');
       }
-      const forward = status === nextStatus(assignment.status);
-      const back = status === previousStatus(assignment.status);
-      if (!status || (!forward && !back)) {
+      const at = toOperatorIso(now());
+      const to = { status: status ?? from, stop };
+      const updated = status ? applyStep(assignment, to, at) : null;
+      if (!updated) {
         return error(422, 'INVALID_TRANSITION', `Cannot go from ${from} to ${status}`);
       }
-      const check = forward
-        ? canAdvance(assignment, state.assignments)
-        : canUndo(assignment, state.assignments);
+      const next = nextStep(assignment);
+      const check =
+        next && sameStep(to, next)
+          ? canAdvance(assignment, state.assignments)
+          : canUndo(assignment, state.assignments);
       if (!check.ok) return error(409, check.reason, 'Transition not allowed');
 
-      const at = toOperatorIso(now());
-      assignment.status = status;
-      assignment.statusHistory = forward
-        ? [...assignment.statusHistory, { status, at }]
-        : assignment.statusHistory.slice(0, -1);
+      assignment.status = updated.status;
+      assignment.statusHistory = updated.statusHistory;
       assignment.updatedAt = at;
       db.save(state);
       return ok(assignment);

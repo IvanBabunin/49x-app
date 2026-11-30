@@ -8,9 +8,8 @@ import type { Assignment } from '@/types/models/assignment';
 
 import { AssignmentRow } from './AssignmentRow';
 
-const NOW = new Date('2026-12-02T04:55:00+01:00');
 const renderRow = (assignment: Assignment, onOpen = jest.fn()) =>
-  render(<AssignmentRow assignment={assignment} now={NOW} onOpen={onOpen} />);
+  render(<AssignmentRow assignment={assignment} onOpen={onOpen} />);
 
 describe('AssignmentRow', () => {
   it('shows the time range, plate, route, client, passengers and status strip', () => {

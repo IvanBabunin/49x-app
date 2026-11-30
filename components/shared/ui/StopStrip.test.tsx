@@ -22,7 +22,6 @@ const STOPS: ItineraryStop[] = [
   { time: '2026-12-02T09:40:00+01:00', stop: 'Zaanse Schans' },
   { time: '2026-12-02T11:30:00+01:00', stop: 'Keukenhof' },
 ];
-const BEFORE = new Date('2026-12-02T07:00:00+01:00');
 const ROUTE = 'Route from Hotel Krasnapolsky to Keukenhof, 4 stops.';
 
 const dots = () =>
@@ -41,7 +40,7 @@ const shownLabels = () =>
 
 describe('StopStrip', () => {
   it('shows first and last stop names before it is measured', () => {
-    render(<StopStrip stops={STOPS} status="not_started" now={BEFORE} />);
+    render(<StopStrip stops={STOPS} status="not_started" />);
 
     expect(screen.getByText('Hotel Krasnapolsky')).toBeTruthy();
     expect(screen.getByText('Keukenhof')).toBeTruthy();
@@ -53,7 +52,7 @@ describe('StopStrip', () => {
       { time: '2026-12-02T05:40:00+01:00', stop: 'Market Square' },
       { time: '2026-12-02T06:10:00+01:00', stop: 'Northfield Plant, Gate 2' },
     ];
-    render(<StopStrip stops={stops} status="not_started" now={BEFORE} />);
+    render(<StopStrip stops={stops} status="not_started" />);
     layout(900);
 
     expect(shownLabels()).toEqual(['Central Bus Station', 'Market Square', 'Northfield Plant']);
@@ -65,28 +64,28 @@ describe('StopStrip', () => {
   });
 
   it('shows every stop name when the strip is wide enough', () => {
-    render(<StopStrip stops={STOPS} status="not_started" now={BEFORE} />);
+    render(<StopStrip stops={STOPS} status="not_started" />);
     layout(1100);
 
     expect(shownLabels()).toEqual(STOPS.map((s) => s.stop));
   });
 
   it('drops middle names that do not fit whole instead of cutting them', () => {
-    render(<StopStrip stops={STOPS} status="not_started" now={BEFORE} />);
+    render(<StopStrip stops={STOPS} status="not_started" />);
     layout(640);
 
     expect(shownLabels()).toEqual(['Hotel Krasnapolsky', 'Zaanse Schans', 'Keukenhof']);
   });
 
   it('keeps only first and last on a narrow strip', () => {
-    render(<StopStrip stops={STOPS} status="not_started" now={BEFORE} />);
+    render(<StopStrip stops={STOPS} status="not_started" />);
     layout(400);
 
     expect(shownLabels()).toEqual(['Hotel Krasnapolsky', 'Keukenhof']);
   });
 
   it('not started: grey line, every dot hollow', () => {
-    render(<StopStrip stops={STOPS} status="not_started" now={BEFORE} />);
+    render(<StopStrip stops={STOPS} status="not_started" />);
 
     expect(dots()).toEqual([
       'stop-dot-0-upcoming',
@@ -94,12 +93,12 @@ describe('StopStrip', () => {
       'stop-dot-2-upcoming',
       'stop-dot-3-upcoming',
     ]);
-    expect(screen.queryByTestId('stop-strip-fill')).toBeNull();
+    expect(fillWidth()).toBe('0%');
     expect(screen.getByLabelText(`${ROUTE} Not started`)).toBeTruthy();
   });
 
   it('on the way: the first dot rings green', () => {
-    render(<StopStrip stops={STOPS} status="on_the_way" now={BEFORE} />);
+    render(<StopStrip stops={STOPS} status="on_the_way" />);
 
     expect(dots()[0]).toBe('stop-dot-0-current');
     expect(
@@ -107,12 +106,12 @@ describe('StopStrip', () => {
         .slice(1)
         .every((id) => id.endsWith('upcoming')),
     ).toBe(true);
-    expect(screen.queryByTestId('stop-strip-fill')).toBeNull();
+    expect(fillWidth()).toBe('0%');
     expect(screen.getByLabelText(`${ROUTE} Heading to Hotel Krasnapolsky`)).toBeTruthy();
   });
 
   it('arrived at pickup: the first dot fills', () => {
-    render(<StopStrip stops={STOPS} status="arrived_at_pickup" now={BEFORE} />);
+    render(<StopStrip stops={STOPS} status="arrived_at_pickup" />);
 
     expect(dots()[0]).toBe('stop-dot-0-reached');
     expect(
@@ -123,10 +122,8 @@ describe('StopStrip', () => {
     expect(screen.getByLabelText(`${ROUTE} At Hotel Krasnapolsky`)).toBeTruthy();
   });
 
-  it('in progress: fills to the last passed stop and rings the next one', () => {
-    render(
-      <StopStrip stops={STOPS} status="in_progress" now={new Date('2026-12-02T09:00:00+01:00')} />,
-    );
+  it('in progress: fills to the last reported stop and rings the next one', () => {
+    render(<StopStrip stops={STOPS} status="in_progress" reached={1} />);
 
     expect(dots()).toEqual([
       'stop-dot-0-reached',
@@ -138,17 +135,15 @@ describe('StopStrip', () => {
     expect(screen.getByLabelText(`${ROUTE} Next stop Zaanse Schans`)).toBeTruthy();
   });
 
-  it('in progress past every stop time: the drop-off stays the next stop', () => {
-    render(
-      <StopStrip stops={STOPS} status="in_progress" now={new Date('2026-12-02T12:00:00+01:00')} />,
-    );
+  it('in progress after the last middle stop: the drop-off is the next stop', () => {
+    render(<StopStrip stops={STOPS} status="in_progress" reached={2} />);
 
     expect(dots()[3]).toBe('stop-dot-3-current');
     expect(dots()[2]).toBe('stop-dot-2-reached');
   });
 
   it('completed: the whole strip is green', () => {
-    render(<StopStrip stops={STOPS} status="completed" now={BEFORE} />);
+    render(<StopStrip stops={STOPS} status="completed" />);
 
     expect(dots().every((id) => id.endsWith('reached'))).toBe(true);
     expect(fillWidth()).toBe('100%');
@@ -156,7 +151,7 @@ describe('StopStrip', () => {
   });
 
   it('cancelled: red dots and struck stop names', () => {
-    render(<StopStrip stops={STOPS} status="cancelled" now={BEFORE} />);
+    render(<StopStrip stops={STOPS} status="cancelled" />);
 
     expect(dots().every((id) => id.endsWith('cancelled'))).toBe(true);
     expect(StyleSheet.flatten(screen.getByText('Keukenhof').props.style)).toMatchObject({
@@ -166,12 +161,11 @@ describe('StopStrip', () => {
   });
 
   describe('bus light', () => {
-    const IN_PROGRESS = new Date('2026-12-02T09:00:00+01:00');
     afterEach(() => {
       mockReduceMotion = false;
     });
     const renderAt = (status: 'in_progress' | 'arrived_at_pickup', dark: boolean) => {
-      const strip = <StopStrip stops={STOPS} status={status} now={IN_PROGRESS} />;
+      const strip = <StopStrip stops={STOPS} status={status} reached={1} />;
       render(
         dark ? <ThemeContext.Provider value={darkTheme}>{strip}</ThemeContext.Provider> : strip,
       );

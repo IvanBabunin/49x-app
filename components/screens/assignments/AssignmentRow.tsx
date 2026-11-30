@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 
 import { BigTime, StopStrip, Text } from '@/components/shared/ui';
+import { reachedStop } from '@/helpers/assignment/status';
 import {
   dayDiff,
   formatClock,
@@ -16,7 +17,6 @@ import { ChangedBadge } from './ChangedBadge';
 
 type AssignmentRowProps = {
   assignment: Assignment;
-  now: Date;
   /** Rows outside their day section (Needs attention) carry their date. */
   showDay?: boolean;
   /** Stable across renders (it takes the id), so unchanged rows skip re-rendering. */
@@ -26,7 +26,6 @@ type AssignmentRowProps = {
 /** One job card: time range and bus, from → to, client and load, then its stop strip. */
 export const AssignmentRow = memo(function AssignmentRow({
   assignment,
-  now,
   showDay = false,
   onOpen,
 }: AssignmentRowProps) {
@@ -86,7 +85,7 @@ export const AssignmentRow = memo(function AssignmentRow({
       </View>
       {tag ? <ChangedBadge kind={tag} /> : null}
       <View style={styles.strip}>
-        <StopStrip stops={assignment.itinerary} status={status} now={now} />
+        <StopStrip stops={assignment.itinerary} status={status} reached={reachedStop(assignment)} />
       </View>
     </Pressable>
   );

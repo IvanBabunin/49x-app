@@ -13,8 +13,8 @@ import { Text } from './Text';
 type StopStripProps = {
   stops: readonly ItineraryStop[];
   status: AssignmentStatus;
-  /** Decides which stops are behind the bus while in progress. */
-  now: Date;
+  /** In progress: the last stop the driver reported (0 is the pickup). */
+  reached?: number;
 };
 
 /**
@@ -23,12 +23,16 @@ type StopStripProps = {
  */
 const GLYPH_EM = 0.56;
 
+// Starts invisible, so a ring that appears on a new stop fades in instead of popping.
 const PULSE: CSSAnimationKeyframes = {
-  from: { transform: [{ scale: 1 }], opacity: 0.6 },
+  from: { transform: [{ scale: 1 }], opacity: 0 },
+  '20%': { transform: [{ scale: 1.3 }], opacity: 0.6 },
   to: { transform: [{ scale: 2.4 }], opacity: 0 },
 };
 const PULSE_MS = 1800;
 const RIDE_MS = 3200;
+/** A status step moves the green line and recolours the dots over this time. */
+const STEP_MS = 450;
 
 type LabelBox = { index: number; left: number; width: number; wrap?: boolean };
 
@@ -86,37 +90,39 @@ function labelBoxes(
  * The signature move: the job's stops as the line diagram above bus doors. The line fills
  * green as the driver reports progress; cancelled strikes the whole strip in red.
  */
-export function StopStrip({ stops, status, now }: StopStripProps) {
+export function StopStrip({ stops, status, reached }: StopStripProps) {
   const { t } = useTranslation();
   const styles = useStyles();
   const reduceMotion = useReducedMotion();
   const { ambient } = useTheme();
   const [width, setWidth] = useState(0);
   const [measured, setMeasured] = useState<(number | undefined)[]>([]);
-  const { states, filledTo } = stopProgress(stops, status, now);
+  const { states, filledTo } = stopProgress(stops, status, reached);
   const last = stops.length - 1;
   const cancelled = status === 'cancelled';
   const fraction = (i: number) => (last > 0 ? i / last : 0);
 
-  // Night: a small light rides the filled line toward the current stop while the bus moves.
-  const rideTo = fraction(filledTo) * (width - stopStrip.dot) - stopStrip.bus;
+  const current = states.indexOf('current');
+  // Night: a small light rides from the last reached stop toward the current one while the job
+  // is in progress. The keyframes change only when that stretch does, so the loop never
+  // restarts on an unrelated render.
+  const span = width - stopStrip.dot;
+  const rideFrom = Math.round(fraction(Math.max(filledTo, 0)) * span);
+  const rideLength = Math.round(fraction(current) * span) - rideFrom - stopStrip.bus;
   const riding =
-    !!ambient &&
-    !reduceMotion &&
-    (status === 'on_the_way' || status === 'in_progress') &&
-    filledTo > 0 &&
-    rideTo > 0;
+    !!ambient && !reduceMotion && status === 'in_progress' && current > 0 && rideLength > 0;
   const ride = useMemo<CSSAnimationKeyframes>(
     () => ({
       from: { transform: [{ translateX: 0 }], opacity: 0 },
       '15%': { opacity: 1 },
       '80%': { opacity: 1 },
-      to: { transform: [{ translateX: rideTo }], opacity: 0 },
+      to: { transform: [{ translateX: rideLength }], opacity: 0 },
     }),
-    [rideTo],
+    [rideLength],
   );
+  const step = reduceMotion ? 0 : STEP_MS;
 
-  const target = stops[states.indexOf('current')] ?? stops[Math.max(filledTo, 0)];
+  const target = stops[current] ?? stops[Math.max(filledTo, 0)];
   const progress = t(`strip.progress.${status}`, { stop: target?.stop ?? '' });
   const label = t('strip.a11y', {
     first: stops[0]?.stop ?? '',
@@ -147,12 +153,19 @@ export function StopStrip({ stops, status, now }: StopStripProps) {
     >
       <View style={styles.rail}>
         <View style={[styles.line, cancelled && styles.lineCancelled]} />
-        {filledTo > 0 ? (
-          <View
-            testID="stop-strip-fill"
-            style={[styles.fill, { width: `${fraction(filledTo) * 100}%` }]}
-          />
-        ) : null}
+        {/* Always mounted, so a step grows the line from where it was. */}
+        <Animated.View
+          testID="stop-strip-fill"
+          style={[
+            styles.fill,
+            {
+              width: `${fraction(Math.max(filledTo, 0)) * 100}%`,
+              transitionProperty: 'width',
+              transitionDuration: step,
+              transitionTimingFunction: 'ease-out',
+            },
+          ]}
+        />
         {riding && ambient ? (
           <Animated.View
             testID="stop-strip-bus"
@@ -160,6 +173,7 @@ export function StopStrip({ stops, status, now }: StopStripProps) {
             style={[
               styles.bus,
               {
+                left: rideFrom,
                 backgroundColor: ambient.busLight,
                 animationName: ride,
                 animationDuration: RIDE_MS,
@@ -192,7 +206,17 @@ export function StopStrip({ stops, status, now }: StopStripProps) {
                   ]}
                 />
               ) : null}
-              <View style={[styles.dot, dotStyle[state]]} />
+              <Animated.View
+                style={[
+                  styles.dot,
+                  dotStyle[state],
+                  {
+                    transitionProperty: ['borderColor', 'backgroundColor'],
+                    transitionDuration: step,
+                    transitionTimingFunction: 'ease-out',
+                  },
+                ]}
+              />
             </View>
           );
         })}

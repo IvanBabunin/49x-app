@@ -4,16 +4,24 @@ import { useTranslation } from 'react-i18next';
 
 import { isApiError } from '@/helpers/api/errors';
 import { queryKeys } from '@/helpers/api/query-keys';
-import { canUndo, nextStatus, previousStatus } from '@/helpers/assignment/status';
+import {
+  canUndo,
+  currentStep,
+  nextStep,
+  previousStep,
+  sameStep,
+  type Step,
+} from '@/helpers/assignment/status';
+import { shortStopName } from '@/helpers/format/stop-name';
 import { useSetStatus } from '@/hooks/api/assignments/useSetStatus';
-import type { Assignment, AssignmentStatus } from '@/types/models/assignment';
+import type { Assignment } from '@/types/models/assignment';
 
 /** How long a finished step can be undone, and how long any step message stays. */
 export const UNDO_WINDOW_MS = 5000;
 
 type Notice =
-  | { kind: 'done'; id: string; status: AssignmentStatus }
-  | { kind: 'offline'; id: string; status: AssignmentStatus }
+  | { kind: 'done'; id: string; step: Step; label: string }
+  | { kind: 'offline'; id: string; step: Step }
   | { kind: 'message'; message: string };
 
 const ERROR_KEY = {
@@ -43,26 +51,34 @@ export function useStatusStep(all: readonly Assignment[]) {
 
   const latest = (id: string) => all.find((a) => a.id === id);
 
-  const run = (assignment: Assignment, status: AssignmentStatus, undoable: boolean) => {
+  // A stop arrival is named by its stop, every other step by its status.
+  const stepLabel = (assignment: Assignment, step: Step) => {
+    const stop = step.stop ? assignment.itinerary[step.stop]?.stop : undefined;
+    return stop
+      ? t('step.arrivedAt', { stop: shortStopName(stop) })
+      : t(`common:status.${step.status}`);
+  };
+
+  const run = (assignment: Assignment, step: Step, undoable: boolean) => {
     setNotice(null);
     setStatus.mutate(
-      { assignment, status },
+      { assignment, ...step },
       {
         onSuccess: (saved) =>
           setNotice(
             undoable
-              ? { kind: 'done', id: saved.id, status: saved.status }
+              ? { kind: 'done', id: saved.id, step, label: stepLabel(saved, step) }
               : {
                   kind: 'message',
                   message: t('step.undone', {
-                    status: t(`common:status.${saved.status}`),
+                    status: stepLabel(saved, currentStep(saved)),
                     id: saved.id.toUpperCase(),
                   }),
                 },
           ),
         onError: (error) => {
           if (isApiError(error) && error.isNetwork) {
-            setNotice({ kind: 'offline', id: assignment.id, status });
+            setNotice({ kind: 'offline', id: assignment.id, step });
             return;
           }
           const code = isApiError(error) ? error.code : '';
@@ -78,16 +94,16 @@ export function useStatusStep(all: readonly Assignment[]) {
   };
 
   const advance = (assignment: Assignment) => {
-    const status = nextStatus(assignment.status);
-    if (status) run(assignment, status, true);
+    const step = nextStep(assignment);
+    if (step) run(assignment, step, true);
   };
 
-  const undo = (id: string, status: AssignmentStatus) => {
+  const undo = (id: string, step: Step) => {
     const current = latest(id);
     // Moved on elsewhere since (e.g. another screen): this Undo no longer describes it.
-    if (!current || current.status !== status) return setNotice(null);
+    if (!current || !sameStep(currentStep(current), step)) return setNotice(null);
     const check = canUndo(current, all);
-    const target = previousStatus(current.status);
+    const target = previousStep(current);
     if (!check.ok || !target) {
       return setNotice({
         kind: 'message',
@@ -97,9 +113,9 @@ export function useStatusStep(all: readonly Assignment[]) {
     run(current, target, false);
   };
 
-  const retry = (id: string, status: AssignmentStatus) => {
+  const retry = (id: string, step: Step) => {
     const current = latest(id);
-    if (current) run(current, status, true);
+    if (current) run(current, step, true);
   };
 
   const snackbar = !notice
@@ -107,19 +123,16 @@ export function useStatusStep(all: readonly Assignment[]) {
     : notice.kind === 'done'
       ? {
           visible: true,
-          message: t('step.done', {
-            status: t(`common:status.${notice.status}`),
-            id: notice.id.toUpperCase(),
-          }),
+          message: t('step.done', { status: notice.label, id: notice.id.toUpperCase() }),
           actionLabel: t('step.undo'),
-          onAction: () => undo(notice.id, notice.status),
+          onAction: () => undo(notice.id, notice.step),
         }
       : notice.kind === 'offline'
         ? {
             visible: true,
             message: t('step.noSignal'),
             actionLabel: t('step.retry'),
-            onAction: () => retry(notice.id, notice.status),
+            onAction: () => retry(notice.id, notice.step),
           }
         : { visible: true, message: notice.message };
 

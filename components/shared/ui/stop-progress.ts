@@ -10,7 +10,7 @@ export type StopProgress = {
   states: StopState[];
   /** Index of the stop the green line reaches; -1 when the line is all grey. */
   filledTo: number;
-  /** In progress: stops whose time is behind `now`. */
+  /** Stops behind the bus: the ones the driver reported, or all once completed. */
   passed: boolean[];
 };
 
@@ -18,7 +18,8 @@ export type StopProgress = {
 export function stopProgress(
   stops: readonly ItineraryStop[],
   status: AssignmentStatus,
-  now: Date,
+  /** In progress: the last stop the driver reported (0 is the pickup). */
+  reached = 0,
 ): StopProgress {
   const last = stops.length - 1;
   const fill = (filledTo: number, current: number | null): StopProgress => ({
@@ -39,10 +40,9 @@ export function stopProgress(
     case 'arrived_at_pickup':
       return fill(0, null);
     case 'in_progress': {
-      // The last stop is the drop-off: reached only when the driver completes the job.
-      const behind = stops.map((stop, i) => i < last && Date.parse(stop.time) < now.getTime());
-      const lastPassed = Math.max(0, behind.lastIndexOf(true));
-      return { ...fill(lastPassed, Math.min(lastPassed + 1, last)), passed: behind };
+      // The drop-off is reached only by "Complete"; a dispatcher edit can shorten the route.
+      const at = Math.min(reached, Math.max(last - 1, 0));
+      return { ...fill(at, Math.min(at + 1, last)), passed: stops.map((_, i) => i <= at) };
     }
     default:
       return fill(-1, null);

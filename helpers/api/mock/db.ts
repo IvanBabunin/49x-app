@@ -70,7 +70,7 @@ const fixtureSchema = z.object({
       passengers: z.number().int().nonnegative(),
       itinerary: z.array(z.object({ time: iso, stop: z.string() })),
       status,
-      statusHistory: z.array(z.object({ status, at: iso })),
+      statusHistory: z.array(z.object({ status, at: iso, stop: z.number().int().optional() })),
       revision: z.number().int().positive(),
       pendingChange: z
         .object({

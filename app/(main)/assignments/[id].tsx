@@ -17,7 +17,6 @@ import { ROUTES } from '@/helpers/routes';
 import { useAcknowledgeChange } from '@/hooks/api/assignments/useAcknowledgeChange';
 import { useAssignments } from '@/hooks/api/assignments/useAssignments';
 import { useStatusStep } from '@/hooks/ui/useStatusStep';
-import { useNow } from '@/hooks/utils/useNow';
 import { makeStyles } from '@/theme';
 
 export default function AssignmentScreen() {
@@ -28,7 +27,6 @@ export default function AssignmentScreen() {
   const list = useAssignments();
   const all = useMemo(() => list.data ?? [], [list.data]);
   const assignment = all.find((a) => a.id === id) ?? null;
-  const now = useNow();
   const step = useStatusStep(all);
   const acknowledge = useAcknowledgeChange();
   const [barHeight, setBarHeight] = useState(0);
@@ -117,7 +115,7 @@ export default function AssignmentScreen() {
               }
             />
           ) : null}
-          <AssignmentDetails assignment={assignment} now={now} />
+          <AssignmentDetails assignment={assignment} />
         </ScrollView>
       </BlurTargetView>
       {hasBar ? (

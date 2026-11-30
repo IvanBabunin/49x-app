@@ -1,6 +1,17 @@
 import type { PendingChange } from '@/types/models/assignment';
 
-import { canAdvance, canUndo, isActive, nextStatus, previousStatus } from './status';
+import {
+  applyStep,
+  canAdvance,
+  canUndo,
+  currentStep,
+  isActive,
+  nextStatus,
+  nextStep,
+  previousStatus,
+  previousStep,
+  reachedStop,
+} from './status';
 import { makeAssignment } from './test-utils';
 
 const change: PendingChange = {
@@ -94,6 +105,56 @@ describe('canUndo', () => {
       ok: false,
       reason: 'ANOTHER_ASSIGNMENT_ACTIVE',
       blockingId: 'asg-b',
+    });
+  });
+});
+
+describe('stop steps', () => {
+  const stops = [
+    { time: '2026-12-02T09:00:00+01:00', stop: 'Cruise Terminal' },
+    { time: '2026-12-02T10:00:00+01:00', stop: 'Zaanse Schans' },
+    { time: '2026-12-02T12:00:00+01:00', stop: 'Edam' },
+    { time: '2026-12-02T17:30:00+01:00', stop: 'Cruise Terminal' },
+  ];
+  const at = '2026-12-02T09:05:00+01:00';
+  const started = makeAssignment({
+    itinerary: stops,
+    status: 'in_progress',
+    statusHistory: [{ status: 'in_progress', at }],
+  });
+
+  it('in progress, each middle stop is a step before Complete', () => {
+    expect(nextStep(started)).toEqual({ status: 'in_progress', stop: 1 });
+    const atOne = applyStep(started, { status: 'in_progress', stop: 1 }, at)!;
+    expect(reachedStop(atOne)).toBe(1);
+    const atTwo = applyStep(atOne, { status: 'in_progress', stop: 2 }, at)!;
+    expect(nextStep(atTwo)).toEqual({ status: 'completed' });
+  });
+
+  it('two stops only: Start job is followed by Complete, as before', () => {
+    const short = makeAssignment({
+      status: 'in_progress',
+      statusHistory: [{ status: 'in_progress', at }],
+    });
+    expect(nextStep(short)).toEqual({ status: 'completed' });
+  });
+
+  it('cannot skip a stop or go straight to Complete', () => {
+    expect(applyStep(started, { status: 'in_progress', stop: 2 }, at)).toBeNull();
+    expect(applyStep(started, { status: 'completed' }, at)).toBeNull();
+  });
+
+  it('undo goes back one stop, and from Complete to the last stop reached', () => {
+    const atOne = applyStep(started, { status: 'in_progress', stop: 1 }, at)!;
+    expect(previousStep(atOne)).toEqual({ status: 'in_progress' });
+    expect(applyStep(atOne, { status: 'in_progress' }, at)).toEqual(started);
+
+    const atTwo = applyStep(atOne, { status: 'in_progress', stop: 2 }, at)!;
+    const done = applyStep(atTwo, { status: 'completed' }, at)!;
+    expect(previousStep(done)).toEqual({ status: 'in_progress', stop: 2 });
+    expect(currentStep(applyStep(done, { status: 'in_progress', stop: 2 }, at)!)).toEqual({
+      status: 'in_progress',
+      stop: 2,
     });
   });
 });

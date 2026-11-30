@@ -15,23 +15,14 @@ const STOPS: ItineraryStop[] = [
 
 describe('RouteLine', () => {
   it('marks only the stop after midnight with +1', () => {
-    render(
-      <RouteLine stops={STOPS} startTime={START} status="not_started" now={new Date(START)} />,
-    );
+    render(<RouteLine stops={STOPS} startTime={START} status="not_started" />);
 
     expect(screen.getAllByText('+1')).toHaveLength(1);
     expect(screen.getByLabelText('00:20, Harbor Depot, next day')).toBeTruthy();
   });
 
-  it('greys the stops already behind the bus while in progress', () => {
-    render(
-      <RouteLine
-        stops={STOPS}
-        startTime={START}
-        status="in_progress"
-        now={new Date('2026-12-03T00:05:00+01:00')}
-      />,
-    );
+  it('greys the stops the driver has reported while in progress', () => {
+    render(<RouteLine stops={STOPS} startTime={START} status="in_progress" reached={1} />);
 
     expect(screen.getByLabelText('23:40, Central Bus Station, passed')).toBeTruthy();
     expect(screen.getByLabelText('23:58, Ring Road Hub, passed')).toBeTruthy();
@@ -39,14 +30,7 @@ describe('RouteLine', () => {
   });
 
   it('greys nothing before the job starts', () => {
-    render(
-      <RouteLine
-        stops={STOPS}
-        startTime={START}
-        status="on_the_way"
-        now={new Date('2026-12-03T00:05:00+01:00')}
-      />,
-    );
+    render(<RouteLine stops={STOPS} startTime={START} status="on_the_way" />);
     expect(screen.queryByLabelText(/passed/)).toBeNull();
   });
 });

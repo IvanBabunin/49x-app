@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking, View } from 'react-native';
 
 import { StatusPill, Text } from '@/components/shared/ui';
+import { reachedStop } from '@/helpers/assignment/status';
 import { formatDayLabel, operatorDayKey } from '@/helpers/format/assignment-time';
 import { mapsUrl } from '@/helpers/links';
 import { makeStyles } from '@/theme';
@@ -14,11 +15,10 @@ import { TripTimes } from './TripTimes';
 
 type AssignmentDetailsProps = {
   assignment: Assignment;
-  now: Date;
 };
 
 /** Everything about one job, top to bottom in the order a driver needs it. */
-export function AssignmentDetails({ assignment, now }: AssignmentDetailsProps) {
+export function AssignmentDetails({ assignment }: AssignmentDetailsProps) {
   const { t } = useTranslation('assignments');
   const styles = useStyles();
   const openPlace = (place: string) => void Linking.openURL(mapsUrl(place));
@@ -42,11 +42,11 @@ export function AssignmentDetails({ assignment, now }: AssignmentDetailsProps) {
             stops={assignment.itinerary}
             startTime={assignment.start.time}
             status={assignment.status}
-            now={now}
+            reached={reachedStop(assignment)}
           />
         </View>
       </View>
-      <StatusLog events={assignment.statusHistory} />
+      <StatusLog events={assignment.statusHistory} stops={assignment.itinerary} />
     </View>
   );
 }

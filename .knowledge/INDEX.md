@@ -10,7 +10,7 @@ Categories: `decisions/` `discoveries/` `mistakes/` `modules/` `patterns/` `sess
 The entries below came with the template (learned on earlier apps); they apply to any Expo
 SDK 57 project. Add this app's own entries next to them.
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 ## Decisions
 
@@ -48,6 +48,7 @@ Last updated: 2026-11-29
 ## Mistakes
 
 - [Controlled switch waited for the server](mistakes/controlled-switch-waits-for-server.md) — show the mutation's pending value (`isPending` + `variables`) until the server answers.
+- [Stop strip filled by clock time](mistakes/stop-strip-progress-by-clock.md) — a late start jumped the strip, one Complete ended every stop; each middle stop is now a step stored in the history.
 - [Offline schedule dropped after a failed refresh](mistakes/offline-cache-dropped-after-failed-refresh.md) — persist queries that have data, not only `status: 'success'`.
 
 ## Sessions

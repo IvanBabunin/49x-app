@@ -32,6 +32,7 @@
     "on_the_way": "Arrived at pickup",
     "arrived_at_pickup": "Start job",
     "in_progress": "Complete",
+    "arriveAt": "Arrived at {{stop}}",
     "reviewChange": "Review change",
     "finishFirst": "Finish {{id}} first",
     "reviewFirst": "Review the dispatcher change first",
@@ -48,7 +49,8 @@
     "anotherActive": "Another job is already active",
     "changeFirst": "Review the dispatcher change first",
     "outdated": "This job changed elsewhere. Pull to refresh.",
-    "failed": "Status not saved. Try again."
+    "failed": "Status not saved. Try again.",
+    "arrivedAt": "Arrived at {{stop}}"
   },
   "offline": "No signal · showing schedule from {{time}}",
   "notice": {
@@ -77,7 +79,8 @@
       "transfer": "Transfer"
     },
     "stopA11y": "{{time}}, {{stop}}",
-    "passed": "passed"
+    "passed": "passed",
+    "arrivedAt": "Arrived at {{stop}}"
   },
   "notFound": {
     "title": "Assignment not found",

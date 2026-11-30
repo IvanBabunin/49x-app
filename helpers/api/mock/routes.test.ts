@@ -27,8 +27,13 @@ function signIn() {
 let token: string;
 const list = () => data<Assignment[]>({ method: 'get', path: '/assignments', token });
 const find = (id: string) => list().find((a) => a.id === id)!;
-const setStatus = (id: string, from: string, status: string) =>
-  call({ method: 'post', path: `/assignments/${id}/status`, body: { from, status }, token });
+const setStatus = (id: string, from: string, status: string, stop?: number) =>
+  call({ method: 'post', path: `/assignments/${id}/status`, body: { from, status, stop }, token });
+const startJob = (id: string) => {
+  setStatus(id, 'not_started', 'on_the_way');
+  setStatus(id, 'on_the_way', 'arrived_at_pickup');
+  setStatus(id, 'arrived_at_pickup', 'in_progress');
+};
 
 beforeEach(() => {
   now = new Date('2026-12-02T03:00:00Z');
@@ -134,17 +139,39 @@ describe('status', () => {
     expect(find('asg-1042')).toMatchObject({ status: 'not_started', statusHistory: [] });
   });
 
+  it('takes one step per middle stop before Complete', () => {
+    startJob('asg-1042'); // Central Bus Station → Market Square → Northfield Plant
+    expect(setStatus('asg-1042', 'in_progress', 'completed').data).toMatchObject({
+      code: 'INVALID_TRANSITION',
+    });
+    expect(setStatus('asg-1042', 'in_progress', 'in_progress', 1).status).toBe(200);
+    expect(find('asg-1042').statusHistory.at(-1)).toEqual({
+      status: 'in_progress',
+      at: '2026-12-02T04:00:00+01:00',
+      stop: 1,
+    });
+    expect(setStatus('asg-1042', 'in_progress', 'completed').status).toBe(200);
+  });
+
+  it('undoes a stop arrival, then the completion back to the last stop', () => {
+    startJob('asg-1042');
+    setStatus('asg-1042', 'in_progress', 'in_progress', 1);
+    setStatus('asg-1042', 'in_progress', 'completed');
+    expect(setStatus('asg-1042', 'completed', 'in_progress', 1).status).toBe(200);
+    expect(setStatus('asg-1042', 'in_progress', 'in_progress').status).toBe(200);
+    expect(find('asg-1042').statusHistory.map((e) => e.stop ?? e.status)).toEqual([
+      'on_the_way',
+      'arrived_at_pickup',
+      'in_progress',
+    ]);
+  });
+
   it('refuses to reopen a completed job while another one is active', () => {
-    for (const [from, to] of [
-      ['not_started', 'on_the_way'],
-      ['on_the_way', 'arrived_at_pickup'],
-      ['arrived_at_pickup', 'in_progress'],
-      ['in_progress', 'completed'],
-    ]) {
-      setStatus('asg-1042', from, to);
-    }
+    startJob('asg-1042');
+    setStatus('asg-1042', 'in_progress', 'in_progress', 1);
+    setStatus('asg-1042', 'in_progress', 'completed');
     setStatus('asg-1043', 'not_started', 'on_the_way');
-    expect(setStatus('asg-1042', 'completed', 'in_progress').data).toMatchObject({
+    expect(setStatus('asg-1042', 'completed', 'in_progress', 1).data).toMatchObject({
       code: 'ANOTHER_ASSIGNMENT_ACTIVE',
     });
   });

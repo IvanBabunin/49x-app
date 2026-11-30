@@ -15,7 +15,8 @@ export type TimePlace = { time: string; place: string };
 /** Full ISO timestamp (not "HH:mm" as in the brief) so stops after midnight are unambiguous. */
 export type ItineraryStop = { time: string; stop: string };
 
-export type StatusEvent = { status: AssignmentStatus; at: string };
+/** `stop`: the driver arrived at this middle stop of the itinerary (only while in progress). */
+export type StatusEvent = { status: AssignmentStatus; at: string; stop?: number };
 
 /** Fields dispatch can change; the driver acknowledges changes to these only. */
 export type ChangeField =
@@ -60,5 +61,10 @@ export type Assignment = {
   updatedAt: string;
 };
 
-export type AssignmentStatusUpdate = { status: AssignmentStatus; from: AssignmentStatus };
+/** `stop`: the middle stop the step arrives at (or goes back to), see `Step`. */
+export type AssignmentStatusUpdate = {
+  status: AssignmentStatus;
+  from: AssignmentStatus;
+  stop?: number;
+};
 export type AcknowledgeRequest = { revision: number };

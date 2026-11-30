@@ -79,11 +79,13 @@ time zone instead of the operator's, a test fails.
   - the bus plate;
   - passengers against seats;
   - the client;
-  - the itinerary as a route line (passed stops are greyed out while a job is in progress);
+  - the itinerary as a route line (stops the driver has passed are greyed out);
   - a log of status changes with times;
   - a call-dispatch button.
 - **Live status:** Not started → On the way → Arrived at pickup → In progress → Completed. One
-  large button names the next step. After each step there is a 5-second **Undo** for mis-taps.
+  large button names the next step. While in progress, each middle stop is its own tap
+  ("Arrived at Market Square"), so the stop strip follows the bus and "Complete" comes only at
+  the drop-off. After each step there is a 5-second **Undo** for mis-taps.
 - **Dispatcher changes:** a changed job gets a CHANGED badge, and the list shows a notice when a
   change arrives. The details screen shows each changed field, the old value struck through next
   to the new one, and an **Acknowledge** button. A changed job cannot be started until the change
@@ -173,7 +175,7 @@ These stand in for the dispatcher and the network:
 | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
 | `itinerary[].time` is a full ISO timestamp instead of `"HH:mm"`                      | `"00:10"` cannot say which day it belongs to; stops after midnight need a date                                 |
 | `status` can also be `cancelled`                                                     | Dispatch can cancel a job; the driver never sets it                                                            |
-| `statusHistory: { status, at }[]`                                                    | When each step happened, shown in the status log                                                               |
+| `statusHistory: { status, at, stop? }[]`                                             | When each step happened, shown in the status log; `stop` marks the arrival at a middle stop                    |
 | `revision`                                                                           | Increases with each dispatcher change, never with the driver's own updates                                     |
 | `pendingChange: { revision, changedAt, kind, changes[{ field, from, to }] } \| null` | What changed since the driver last acknowledged; the server works it out, so the app does not compare versions |
 | `driver.phone`, `driver.email`, `driver.dispatchPhone`                               | Sign-in and "Call dispatch"                                                                                    |

@@ -1,4 +1,5 @@
-import { Pressable, View } from 'react-native';
+import { Pressable } from 'react-native';
+import Animated, { FadeInDown, FadeOutDown, useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { makeStyles, spacing } from '@/theme';
@@ -18,10 +19,13 @@ type SnackbarProps = {
 export function Snackbar({ visible, message, actionLabel, onAction, offset = 0 }: SnackbarProps) {
   const styles = useStyles();
   const insets = useSafeAreaInsets();
+  const reduceMotion = useReducedMotion();
   if (!visible) return null;
 
   return (
-    <View
+    <Animated.View
+      entering={reduceMotion ? undefined : FadeInDown.duration(MOTION_MS)}
+      exiting={reduceMotion ? undefined : FadeOutDown.duration(MOTION_MS)}
       accessibilityRole="alert"
       accessibilityLiveRegion="polite"
       style={[styles.root, { bottom: insets.bottom + spacing.lg + offset }]}
@@ -41,9 +45,11 @@ export function Snackbar({ visible, message, actionLabel, onAction, offset = 0 }
           </Text>
         </Pressable>
       ) : null}
-    </View>
+    </Animated.View>
   );
 }
+
+const MOTION_MS = 200;
 
 const useStyles = makeStyles((t) => ({
   root: {

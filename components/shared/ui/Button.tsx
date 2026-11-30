@@ -1,4 +1,5 @@
-import { ActivityIndicator, Pressable, type PressableProps } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, type PressableProps } from 'react-native';
+import Animated, { useReducedMotion } from 'react-native-reanimated';
 
 import { makeStyles, useTheme, type Colors } from '@/theme';
 
@@ -28,7 +29,15 @@ export function Button({
 }: ButtonProps) {
   const styles = useStyles();
   const theme = useTheme();
+  const reduceMotion = useReducedMotion();
   const isDisabled = disabled || loading;
+  // Label and spinner cross-fade in place; the label keeps its space, so the button never
+  // changes size.
+  const fade = (visible: boolean) => ({
+    opacity: visible ? 1 : 0,
+    transitionProperty: 'opacity' as const,
+    transitionDuration: reduceMotion ? 0 : FADE_MS,
+  });
   const textColor = TEXT_COLOR[variant];
 
   return (
@@ -45,9 +54,7 @@ export function Button({
       ]}
       {...props}
     >
-      {loading ? (
-        <ActivityIndicator color={theme.colors[textColor]} />
-      ) : (
+      <Animated.View style={fade(!loading)}>
         <Text
           variant={variant === 'action' ? 'actionLabel' : 'subtitle'}
           color={textColor}
@@ -55,10 +62,15 @@ export function Button({
         >
           {title}
         </Text>
-      )}
+      </Animated.View>
+      <Animated.View style={[styles.spinner, fade(loading)]} pointerEvents="none">
+        {loading ? <ActivityIndicator color={theme.colors[textColor]} /> : null}
+      </Animated.View>
     </Pressable>
   );
 }
+
+const FADE_MS = 150;
 
 const useStyles = makeStyles((t) => ({
   base: {
@@ -83,6 +95,7 @@ const useStyles = makeStyles((t) => ({
     borderRadius: t.radius.lg,
     backgroundColor: t.colors.primary,
   },
+  spinner: { ...StyleSheet.absoluteFill, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.8 },
   disabled: { opacity: 0.45 },
 }));

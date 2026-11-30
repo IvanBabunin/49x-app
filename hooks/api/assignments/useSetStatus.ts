@@ -2,9 +2,11 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { assignmentsApi } from '@/api/assignments';
 import { queryKeys } from '@/helpers/api/query-keys';
-import type { Assignment, AssignmentStatus } from '@/types/models/assignment';
+import { applyStep, type Step } from '@/helpers/assignment/status';
+import { toOperatorIso } from '@/helpers/format/assignment-time';
+import type { Assignment } from '@/types/models/assignment';
 
-type Variables = { assignment: Assignment; status: AssignmentStatus };
+type Variables = Step & { assignment: Assignment };
 
 const replace = (list: Assignment[] | undefined, next: Assignment) =>
   list?.map((a) => (a.id === next.id ? next : a));
@@ -18,13 +20,18 @@ export function useSetStatus() {
   const key = queryKeys.assignments.list();
 
   return useMutation({
-    mutationFn: ({ assignment, status }: Variables) =>
-      assignmentsApi.setStatus(assignment.id, { from: assignment.status, status }),
-    onMutate: async ({ assignment, status }) => {
+    mutationFn: ({ assignment, status, stop }: Variables) =>
+      assignmentsApi.setStatus(assignment.id, {
+        from: assignment.status,
+        status,
+        ...(stop ? { stop } : {}),
+      }),
+    onMutate: async ({ assignment, status, stop }) => {
       await queryClient.cancelQueries({ queryKey: key });
       const previous = queryClient.getQueryData<Assignment[]>(key);
+      const optimistic = applyStep(assignment, { status, stop }, toOperatorIso(new Date()));
       queryClient.setQueryData<Assignment[]>(key, (list) =>
-        replace(list, { ...assignment, status }),
+        replace(list, optimistic ?? { ...assignment, status }),
       );
       return { previous };
     },
